@@ -46,9 +46,9 @@ companion_previous: 9e759fba10f1ec17fe4b851ed53e8703d06b644b
 
 ## השינויים בקוד
 
-### `RazorTaba/Content/care.md`
+### `Content/care.md`
 
-קובץ חדש. צרו את `RazorTaba/Content/care.md` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Content/care.md` והדביקו את התוכן הבא:
 
 ````markdown
 # לפני שמאמצים, לומדים

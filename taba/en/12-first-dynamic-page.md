@@ -48,7 +48,7 @@ On a touchscreen, swipe right for the next lesson and left for the previous less
 Open the correct project folder. Make sure your work from the previous session is saved both in the files and in a Commit, and that there are no pending changes in Source Control or Git Changes. Now **Pull**. If Git reports a conflict, ask the teacher; do not delete work or Force Push.
 
 {: .box-note}
-`RazorTaba` is an example name in this lesson too. Use your own project folder, and replace this prefix in `namespace` and the name after `@model` with the prefix before `.Pages` in your existing `Pages/Index.cshtml.cs`. Do not create a new project or an extra `RazorTaba` folder.
+In the code examples, replace `YourProject` with your project's namespace prefix. Find it before `.Pages` on the `namespace` line in `Pages/Index.cshtml.cs`.
 
 ## Connect knowledge we already have
 
@@ -58,13 +58,13 @@ This example uses no database. Every GET request runs `OnGet` again and recreate
 
 ## Code changes
 
-### `RazorTaba/Pages/Discover.cshtml`
+### `Pages/Discover.cshtml`
 
-New file. Create `RazorTaba/Pages/Discover.cshtml` and paste in the following content:
+New file. Create `Pages/Discover.cshtml` and paste in the following content:
 
 ````cshtml
 @page
-@model RazorTaba.Pages.DiscoverModel
+@model YourProject.Pages.DiscoverModel
 @{
     ViewData["Title"] = "מגלים";
 }
@@ -84,14 +84,14 @@ else
 }
 ````
 
-### `RazorTaba/Pages/Discover.cshtml.cs`
+### `Pages/Discover.cshtml.cs`
 
-New file. Create `RazorTaba/Pages/Discover.cshtml.cs` and paste in the following content:
+New file. Create `Pages/Discover.cshtml.cs` and paste in the following content:
 
 ````csharp
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace RazorTaba.Pages;
+namespace YourProject.Pages;
 
 /// <summary>דוגמה ראשונה להעברת נתונים מ־C# לדף; אין כאן מסד נתונים.</summary>
 public class DiscoverModel : PageModel
@@ -108,7 +108,7 @@ public class DiscoverModel : PageModel
 }
 ````
 
-### `RazorTaba/Pages/Shared/_Layout.cshtml`
+### `Pages/Shared/_Layout.cshtml`
 
 Make the following change in the existing file. The `+` and `-` signs show changes and are not part of the code:
 

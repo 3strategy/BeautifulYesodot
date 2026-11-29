@@ -39,7 +39,7 @@ companion_previous: 2307d2e1aa18db15dd9675c618ace510fe87528c
 פתחו את תיקיית הפרויקט הנכונה. ודאו שהעבודה מהמפגש הקודם שמורה בקבצים וב־Commit, ושאין שינויים ממתינים ב־Source Control או ב־Git Changes. כעת הפעילו **Pull**. אם Git מציג התנגשות, פנו למורה; אל תמחקו עבודה ואל תבצעו Force Push.
 
 {: .box-note}
-גם בשיעור הזה `RazorTaba` הוא שם לדוגמה. השתמשו בתיקיית הפרויקט שלכם, והחליפו את הקידומת הזאת ב־`namespace` ובשם שאחרי `@model` בקידומת שמופיעה לפני `.Pages` בקובץ הקיים `Pages/Index.cshtml.cs`. אין ליצור פרויקט חדש או תיקיית `RazorTaba` נוספת.
+בקטעי הקוד החליפו את `YourProject` בקידומת מרחב השמות של הפרויקט שלכם. תמצאו אותה לפני `.Pages` בשורת `namespace` שבקובץ `Pages/Index.cshtml.cs`.
 
 ## מחברים ידע שכבר יש לנו
 
@@ -47,13 +47,13 @@ companion_previous: 2307d2e1aa18db15dd9675c618ace510fe87528c
 
 ## השינויים בקוד
 
-### `RazorTaba/Pages/Discover.cshtml`
+### `Pages/Discover.cshtml`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Discover.cshtml` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Discover.cshtml` והדביקו את התוכן הבא:
 
 ````cshtml
 @page
-@model RazorTaba.Pages.DiscoverModel
+@model YourProject.Pages.DiscoverModel
 @{
     ViewData["Title"] = "מגלים";
 }
@@ -73,14 +73,14 @@ else
 }
 ````
 
-### `RazorTaba/Pages/Discover.cshtml.cs`
+### `Pages/Discover.cshtml.cs`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Discover.cshtml.cs` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Discover.cshtml.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace RazorTaba.Pages;
+namespace YourProject.Pages;
 
 /// <summary>דוגמה ראשונה להעברת נתונים מ־C# לדף; אין כאן מסד נתונים.</summary>
 public class DiscoverModel : PageModel
@@ -97,7 +97,7 @@ public class DiscoverModel : PageModel
 }
 ````
 
-### `RazorTaba/Pages/Shared/_Layout.cshtml`
+### `Pages/Shared/_Layout.cshtml`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 

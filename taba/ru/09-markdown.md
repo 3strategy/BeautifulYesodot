@@ -55,9 +55,9 @@ main {
 
 ## Изменения в коде
 
-### `RazorTaba/Content/care.md`
+### `Content/care.md`
 
-Новый файл. Создайте `RazorTaba/Content/care.md` и вставьте следующий текст:
+Новый файл. Создайте `Content/care.md` и вставьте следующий текст:
 
 ````markdown
 # לפני שמאמצים, לומדים

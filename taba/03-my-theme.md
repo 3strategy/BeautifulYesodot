@@ -47,7 +47,7 @@ companion_previous: 4ba9f9dd7bf4b634ba111f8bbbb55756bdfb91b2
 
 ## השינויים בקוד
 
-### `RazorTaba/Pages/Index.cshtml`
+### `Pages/Index.cshtml`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 

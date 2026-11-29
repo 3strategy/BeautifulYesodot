@@ -47,9 +47,9 @@ companion_previous: fd6683d2c183607a7a808b053c0887256179d66e
 
 ## השינויים בקוד
 
-### `RazorTaba/Pages/Contact.cshtml`
+### `Pages/Contact.cshtml`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Contact.cshtml` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Contact.cshtml` והדביקו את התוכן הבא:
 
 ````cshtml
 @page
@@ -67,7 +67,7 @@ companion_previous: fd6683d2c183607a7a808b053c0887256179d66e
 </form>
 ````
 
-### `RazorTaba/Pages/Shared/_Layout.cshtml`
+### `Pages/Shared/_Layout.cshtml`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 

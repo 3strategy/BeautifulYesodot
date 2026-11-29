@@ -50,23 +50,26 @@ Authorize דורש כניסה. בכל GET ו־POST של Edit ו־Delete בודק
 
 ### פקודות השלב
 
-הפקודות מורצות משורש המאגר, שבו נמצאת התיקייה `RazorTaba`, בטרמינל של Visual Studio או VS Code.
+אחרי שינויי הקוד, פתחו טרמינל בתיקיית הפרויקט שלכם, שבה נמצא קובץ ה־`.csproj`, והריצו משם את הפקודות.
 
 ```shell
-dotnet ef migrations add RecordOwnership --context AppDbContext --project RazorTaba
-dotnet ef database update --context AppDbContext --project RazorTaba
+dotnet ef migrations add RecordOwnership --context AppDbContext
+dotnet ef database update --context AppDbContext
 ```
 
 ## השינויים בקוד
 
-### `RazorTaba/Models/Animal.cs`
+{: .box-note}
+בקטעי הקוד החליפו את `YourProject` בקידומת מרחב השמות של הפרויקט שלכם. תמצאו אותה לפני `.Pages` בשורת `namespace` שבקובץ `Pages/Index.cshtml.cs`.
+
+### `Models/Animal.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Models/Animal.cs
-+++ b/RazorTaba/Models/Animal.cs
-@@ -5,8 +5,10 @@ namespace RazorTaba.Models;
+--- a/Models/Animal.cs
++++ b/Models/Animal.cs
+@@ -5,8 +5,10 @@ namespace YourProject.Models;
  /// <summary>חיה אחת באתר, הנשמרת כרשומה בטבלת Animals.</summary>
  public class Animal
  {
@@ -79,14 +82,14 @@ dotnet ef database update --context AppDbContext --project RazorTaba
      public Keeper? Keeper { get; set; }
 ````
 
-### `RazorTaba/Models/Keeper.cs`
+### `Models/Keeper.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Models/Keeper.cs
-+++ b/RazorTaba/Models/Keeper.cs
-@@ -5,8 +5,10 @@ namespace RazorTaba.Models;
+--- a/Models/Keeper.cs
++++ b/Models/Keeper.cs
+@@ -5,8 +5,10 @@ namespace YourProject.Models;
  /// <summary>מטפל עסקי, שאינו חשבון כניסה לאתר.</summary>
  public class Keeper
  {
@@ -99,13 +102,13 @@ dotnet ef database update --context AppDbContext --project RazorTaba
  }
 ````
 
-### `RazorTaba/Pages/Animals/Create.cshtml.cs`
+### `Pages/Animals/Create.cshtml.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Pages/Animals/Create.cshtml.cs
-+++ b/RazorTaba/Pages/Animals/Create.cshtml.cs
+--- a/Pages/Animals/Create.cshtml.cs
++++ b/Pages/Animals/Create.cshtml.cs
 @@ -1,4 +1,6 @@
 +using System.Security.Claims;
 +using Microsoft.AspNetCore.Authorization;
@@ -113,9 +116,9 @@ dotnet ef database update --context AppDbContext --project RazorTaba
  using Microsoft.AspNetCore.Mvc.RazorPages;
  using Microsoft.AspNetCore.Mvc.Rendering;
  using Microsoft.EntityFrameworkCore;
-@@ -7,8 +9,9 @@ using RazorTaba.Models;
+@@ -7,8 +9,9 @@ using YourProject.Models;
 
- namespace RazorTaba.Pages.Animals;
+ namespace YourProject.Pages.Animals;
 
  /// <summary>מציג טופס ומוסיף רשומה תקינה למסד.</summary>
 +[Authorize]
@@ -135,13 +138,13 @@ dotnet ef database update --context AppDbContext --project RazorTaba
              KeeperId = Animal.KeeperId
 ````
 
-### `RazorTaba/Pages/Animals/Edit.cshtml.cs`
+### `Pages/Animals/Edit.cshtml.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Pages/Animals/Edit.cshtml.cs
-+++ b/RazorTaba/Pages/Animals/Edit.cshtml.cs
+--- a/Pages/Animals/Edit.cshtml.cs
++++ b/Pages/Animals/Edit.cshtml.cs
 @@ -1,4 +1,6 @@
 +using System.Security.Claims;
 +using Microsoft.AspNetCore.Authorization;
@@ -149,9 +152,9 @@ dotnet ef database update --context AppDbContext --project RazorTaba
  using Microsoft.AspNetCore.Mvc.RazorPages;
  using Microsoft.AspNetCore.Mvc.Rendering;
  using Microsoft.EntityFrameworkCore;
-@@ -7,8 +9,9 @@ using RazorTaba.Models;
+@@ -7,8 +9,9 @@ using YourProject.Models;
 
- namespace RazorTaba.Pages.Animals;
+ namespace YourProject.Pages.Animals;
 
  /// <summary>טוען רשומה קיימת ומעדכן רק את שדות התוכן שלה.</summary>
 +[Authorize]
@@ -181,22 +184,22 @@ dotnet ef database update --context AppDbContext --project RazorTaba
          if (!ModelState.IsValid) return Page();
 ````
 
-### `RazorTaba/Pages/Animals/Delete.cshtml.cs`
+### `Pages/Animals/Delete.cshtml.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Pages/Animals/Delete.cshtml.cs
-+++ b/RazorTaba/Pages/Animals/Delete.cshtml.cs
+--- a/Pages/Animals/Delete.cshtml.cs
++++ b/Pages/Animals/Delete.cshtml.cs
 @@ -1,28 +1,33 @@
 +using System.Security.Claims;
 +using Microsoft.AspNetCore.Authorization;
  using Microsoft.AspNetCore.Mvc;
  using Microsoft.AspNetCore.Mvc.RazorPages;
- using RazorTaba.Data;
- using RazorTaba.Models;
+ using YourProject.Data;
+ using YourProject.Models;
 
- namespace RazorTaba.Pages.Animals;
+ namespace YourProject.Pages.Animals;
 
  /// <summary>מציג אישור ב־GET ומוחק רק ב־POST.</summary>
 +[Authorize]
@@ -224,22 +227,22 @@ dotnet ef database update --context AppDbContext --project RazorTaba
      }
 ````
 
-### `RazorTaba/Pages/Keepers/Create.cshtml.cs`
+### `Pages/Keepers/Create.cshtml.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Pages/Keepers/Create.cshtml.cs
-+++ b/RazorTaba/Pages/Keepers/Create.cshtml.cs
+--- a/Pages/Keepers/Create.cshtml.cs
++++ b/Pages/Keepers/Create.cshtml.cs
 @@ -1,12 +1,15 @@
 +using System.Security.Claims;
 +using Microsoft.AspNetCore.Authorization;
  using Microsoft.AspNetCore.Mvc;
  using Microsoft.AspNetCore.Mvc.RazorPages;
- using RazorTaba.Data;
- using RazorTaba.Models;
+ using YourProject.Data;
+ using YourProject.Models;
 
- namespace RazorTaba.Pages.Keepers;
+ namespace YourProject.Pages.Keepers;
 
  /// <summary>הוספת מטפל באמצעות אותו דפוס טופס שכבר למדנו.</summary>
 +[Authorize]
@@ -260,22 +263,22 @@ dotnet ef database update --context AppDbContext --project RazorTaba
  }
 ````
 
-### `RazorTaba/Pages/Keepers/Edit.cshtml.cs`
+### `Pages/Keepers/Edit.cshtml.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Pages/Keepers/Edit.cshtml.cs
-+++ b/RazorTaba/Pages/Keepers/Edit.cshtml.cs
+--- a/Pages/Keepers/Edit.cshtml.cs
++++ b/Pages/Keepers/Edit.cshtml.cs
 @@ -1,20 +1,24 @@
 +using System.Security.Claims;
 +using Microsoft.AspNetCore.Authorization;
  using Microsoft.AspNetCore.Mvc;
  using Microsoft.AspNetCore.Mvc.RazorPages;
- using RazorTaba.Data;
- using RazorTaba.Models;
+ using YourProject.Data;
+ using YourProject.Models;
 
- namespace RazorTaba.Pages.Keepers;
+ namespace YourProject.Pages.Keepers;
 
  /// <summary>עריכת מטפל באמצעות אותו דפוס טופס שכבר למדנו.</summary>
 +[Authorize]
@@ -305,23 +308,23 @@ dotnet ef database update --context AppDbContext --project RazorTaba
      }
 ````
 
-### `RazorTaba/Pages/Keepers/Delete.cshtml.cs`
+### `Pages/Keepers/Delete.cshtml.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Pages/Keepers/Delete.cshtml.cs
-+++ b/RazorTaba/Pages/Keepers/Delete.cshtml.cs
+--- a/Pages/Keepers/Delete.cshtml.cs
++++ b/Pages/Keepers/Delete.cshtml.cs
 @@ -1,4 +1,6 @@
 +using System.Security.Claims;
 +using Microsoft.AspNetCore.Authorization;
  using Microsoft.AspNetCore.Mvc;
  using Microsoft.AspNetCore.Mvc.RazorPages;
  using Microsoft.EntityFrameworkCore;
- using RazorTaba.Data;
-@@ -6,23 +8,26 @@ using RazorTaba.Models;
+ using YourProject.Data;
+@@ -6,23 +8,26 @@ using YourProject.Models;
 
- namespace RazorTaba.Pages.Keepers;
+ namespace YourProject.Pages.Keepers;
 
  /// <summary>מוחק מטפל רק אם אין חיות שמפנות אליו.</summary>
 +[Authorize]
@@ -348,13 +351,13 @@ dotnet ef database update --context AppDbContext --project RazorTaba
              ModelState.AddModelError("", "למטפל יש חיות. העבירו אותן למטפל אחר לפני מחיקה.");
 ````
 
-### `RazorTaba/Pages/Animals/Index.cshtml`
+### `Pages/Animals/Index.cshtml`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Pages/Animals/Index.cshtml
-+++ b/RazorTaba/Pages/Animals/Index.cshtml
+--- a/Pages/Animals/Index.cshtml
++++ b/Pages/Animals/Index.cshtml
 @@ -23,12 +23,15 @@
              <div class="card-body">
                  <h2 class="h4">@animal.Name</h2>
@@ -373,13 +376,13 @@ dotnet ef database update --context AppDbContext --project RazorTaba
  }
 ````
 
-### `RazorTaba/Pages/Keepers/Index.cshtml`
+### `Pages/Keepers/Index.cshtml`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Pages/Keepers/Index.cshtml
-+++ b/RazorTaba/Pages/Keepers/Index.cshtml
+--- a/Pages/Keepers/Index.cshtml
++++ b/Pages/Keepers/Index.cshtml
 @@ -7,9 +7,12 @@
  @foreach (var keeper in Model.Keepers)
  {
@@ -395,15 +398,15 @@ dotnet ef database update --context AppDbContext --project RazorTaba
  </ul>
 ````
 
-### `RazorTaba/Pages/_ViewImports.cshtml`
+### `Pages/_ViewImports.cshtml`
 
 השאירו את שלוש השורות הקיימות ללא שינוי. בסוף הקובץ הוסיפו שורה ריקה ואחריה `@using System.Security.Claims`, כדי שנוכל לקרוא את מזהה המשתמש בדפי Razor:
 
 ````diff
---- a/RazorTaba/Pages/_ViewImports.cshtml
-+++ b/RazorTaba/Pages/_ViewImports.cshtml
+--- a/Pages/_ViewImports.cshtml
++++ b/Pages/_ViewImports.cshtml
 @@ -2,2 +2,4 @@
- @namespace RazorTaba.Pages
+ @namespace YourProject.Pages
  @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 +
 +@using System.Security.Claims

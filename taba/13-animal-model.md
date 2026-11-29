@@ -44,12 +44,15 @@ companion_previous: 98ed9acb039c2d584629f2f45eeb1b0660e931f2
 
 ## השינויים בקוד
 
-### `RazorTaba/Models/Animal.cs`
+{: .box-note}
+בקטעי הקוד החליפו את `YourProject` בקידומת מרחב השמות של הפרויקט שלכם. תמצאו אותה לפני `.Pages` בשורת `namespace` שבקובץ `Pages/Index.cshtml.cs`.
 
-קובץ חדש. צרו את `RazorTaba/Models/Animal.cs` והדביקו את התוכן הבא:
+### `Models/Animal.cs`
+
+קובץ חדש. צרו את `Models/Animal.cs` והדביקו את התוכן הבא:
 
 ````csharp
-namespace RazorTaba.Models;
+namespace YourProject.Models;
 
 /// <summary>חיה אחת באתר. בשלב זה האובייקטים קיימים רק בזיכרון.</summary>
 public class Animal
@@ -61,13 +64,13 @@ public class Animal
 }
 ````
 
-### `RazorTaba/Pages/Animals/Index.cshtml`
+### `Pages/Animals/Index.cshtml`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Animals/Index.cshtml` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Animals/Index.cshtml` והדביקו את התוכן הבא:
 
 ````cshtml
 @page
-@model RazorTaba.Pages.Animals.IndexModel
+@model YourProject.Pages.Animals.IndexModel
 @{
     ViewData["Title"] = "החיות";
 }
@@ -92,15 +95,15 @@ public class Animal
 </div>
 ````
 
-### `RazorTaba/Pages/Animals/Index.cshtml.cs`
+### `Pages/Animals/Index.cshtml.cs`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Animals/Index.cshtml.cs` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Animals/Index.cshtml.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using RazorTaba.Models;
+using YourProject.Models;
 
-namespace RazorTaba.Pages.Animals;
+namespace YourProject.Pages.Animals;
 
 /// <summary>מציג כרטיסים מתוך אובייקטים של Animal.</summary>
 public class IndexModel : PageModel
@@ -118,7 +121,7 @@ public class IndexModel : PageModel
 }
 ````
 
-### `RazorTaba/Pages/Shared/_Layout.cshtml`
+### `Pages/Shared/_Layout.cshtml`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 

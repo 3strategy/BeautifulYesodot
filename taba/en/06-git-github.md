@@ -51,7 +51,10 @@ Add the teacher as a Collaborator so they can download the code, run the website
 
 </div>
 
-### Choose the website we will keep developing
+{: .box-note}
+Give your site its own name, content, and design. From here on, make the code changes in lesson order and check that your site runs at the end of each lesson. You will reuse the pages, classes, and settings you add in later lessons. For now, keep the file and class names from the examples and use your own project's namespace prefix where shown. Once your core site works, you can add features of your own. When you choose an extension, complete the earlier lessons it builds on.
+
+### Choose the website you will keep developing
 
 Open the website you styled and run it. Choose the project whose content and styling you want to keep developing.
 

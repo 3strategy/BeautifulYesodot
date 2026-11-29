@@ -53,23 +53,26 @@ SelectList מייצר אפשרויות מתוך טבלת Keepers. אחרי שג�
 
 ### פקודות השלב
 
-הפקודות מורצות משורש המאגר, שבו נמצאת התיקייה `RazorTaba`, בטרמינל של Visual Studio או VS Code.
+אחרי שינויי הקוד, פתחו טרמינל בתיקיית הפרויקט שלכם, שבה נמצא קובץ ה־`.csproj`, והריצו משם את הפקודות.
 
 ```shell
-dotnet ef migrations add AddKeepers --project RazorTaba
-dotnet ef database update --project RazorTaba
+dotnet ef migrations add AddKeepers
+dotnet ef database update
 ```
 
 ## השינויים בקוד
 
-### `RazorTaba/Models/Keeper.cs`
+{: .box-note}
+בקטעי הקוד החליפו את `YourProject` בקידומת מרחב השמות של הפרויקט שלכם. תמצאו אותה לפני `.Pages` בשורת `namespace` שבקובץ `Pages/Index.cshtml.cs`.
 
-קובץ חדש. צרו את `RazorTaba/Models/Keeper.cs` והדביקו את התוכן הבא:
+### `Models/Keeper.cs`
+
+קובץ חדש. צרו את `Models/Keeper.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using System.ComponentModel.DataAnnotations;
 
-namespace RazorTaba.Models;
+namespace YourProject.Models;
 
 /// <summary>מטפל עסקי, שאינו חשבון כניסה לאתר.</summary>
 public class Keeper
@@ -81,14 +84,14 @@ public class Keeper
 }
 ````
 
-### `RazorTaba/Models/Animal.cs`
+### `Models/Animal.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Models/Animal.cs
-+++ b/RazorTaba/Models/Animal.cs
-@@ -5,8 +5,12 @@ namespace RazorTaba.Models;
+--- a/Models/Animal.cs
++++ b/Models/Animal.cs
+@@ -5,8 +5,12 @@ namespace YourProject.Models;
  /// <summary>חיה אחת באתר, הנשמרת כרשומה בטבלת Animals.</summary>
  public class Animal
  {
@@ -103,14 +106,14 @@ public class Keeper
      [Required(ErrorMessage = "כתבו תיאור"), StringLength(6000)]
 ````
 
-### `RazorTaba/Data/AppDbContext.cs`
+### `Data/AppDbContext.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Data/AppDbContext.cs
-+++ b/RazorTaba/Data/AppDbContext.cs
-@@ -6,5 +6,15 @@ namespace RazorTaba.Data;
+--- a/Data/AppDbContext.cs
++++ b/Data/AppDbContext.cs
+@@ -6,5 +6,15 @@ namespace YourProject.Data;
  /// <summary>החיבור בין אובייקטי האתר לבין טבלאות מסד הנתונים.</summary>
  public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
  {
@@ -128,22 +131,22 @@ public class Keeper
  }
 ````
 
-### `RazorTaba/Pages/Animals/Create.cshtml.cs`
+### `Pages/Animals/Create.cshtml.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Pages/Animals/Create.cshtml.cs
-+++ b/RazorTaba/Pages/Animals/Create.cshtml.cs
+--- a/Pages/Animals/Create.cshtml.cs
++++ b/Pages/Animals/Create.cshtml.cs
 @@ -1,29 +1,42 @@
  using Microsoft.AspNetCore.Mvc;
  using Microsoft.AspNetCore.Mvc.RazorPages;
 +using Microsoft.AspNetCore.Mvc.Rendering;
 +using Microsoft.EntityFrameworkCore;
- using RazorTaba.Data;
- using RazorTaba.Models;
+ using YourProject.Data;
+ using YourProject.Models;
 
- namespace RazorTaba.Pages.Animals;
+ namespace YourProject.Pages.Animals;
 
  /// <summary>מציג טופס ומוסיף רשומה תקינה למסד.</summary>
  public class CreateModel(AppDbContext db) : PageModel
@@ -182,13 +185,13 @@ public class Keeper
          return RedirectToPage("Index");
 ````
 
-### `RazorTaba/Pages/Animals/Create.cshtml`
+### `Pages/Animals/Create.cshtml`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Pages/Animals/Create.cshtml
-+++ b/RazorTaba/Pages/Animals/Create.cshtml
+--- a/Pages/Animals/Create.cshtml
++++ b/Pages/Animals/Create.cshtml
 @@ -11,7 +11,11 @@
      <label asp-for="Animal.Description" class="form-label"></label>
      <textarea asp-for="Animal.Description" class="form-control mb-3" rows="7"></textarea>
@@ -203,22 +206,22 @@ public class Keeper
  </form>
 ````
 
-### `RazorTaba/Pages/Animals/Edit.cshtml.cs`
+### `Pages/Animals/Edit.cshtml.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Pages/Animals/Edit.cshtml.cs
-+++ b/RazorTaba/Pages/Animals/Edit.cshtml.cs
+--- a/Pages/Animals/Edit.cshtml.cs
++++ b/Pages/Animals/Edit.cshtml.cs
 @@ -1,34 +1,48 @@
  using Microsoft.AspNetCore.Mvc;
  using Microsoft.AspNetCore.Mvc.RazorPages;
 +using Microsoft.AspNetCore.Mvc.Rendering;
 +using Microsoft.EntityFrameworkCore;
- using RazorTaba.Data;
- using RazorTaba.Models;
+ using YourProject.Data;
+ using YourProject.Models;
 
- namespace RazorTaba.Pages.Animals;
+ namespace YourProject.Pages.Animals;
 
  /// <summary>טוען רשומה קיימת ומעדכן רק את שדות התוכן שלה.</summary>
  public class EditModel(AppDbContext db) : PageModel
@@ -261,13 +264,13 @@ public class Keeper
  }
 ````
 
-### `RazorTaba/Pages/Animals/Edit.cshtml`
+### `Pages/Animals/Edit.cshtml`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Pages/Animals/Edit.cshtml
-+++ b/RazorTaba/Pages/Animals/Edit.cshtml
+--- a/Pages/Animals/Edit.cshtml
++++ b/Pages/Animals/Edit.cshtml
 @@ -11,7 +11,11 @@
      <label asp-for="Animal.Description" class="form-label"></label>
      <textarea asp-for="Animal.Description" class="form-control mb-3" rows="7"></textarea>
@@ -282,7 +285,7 @@ public class Keeper
  </form>
 ````
 
-### `RazorTaba/Pages/Animals/Index.cshtml.cs`
+### `Pages/Animals/Index.cshtml.cs`
 
 בתוך `OnGetAsync` הוסיפו לשאילתה את `.Include(a => a.Keeper)`. ההדגשה מראה את התוספת שטוענת גם את המטפל של כל חיה; שאר השאילתה נשארת כפי שהייתה:
 
@@ -297,13 +300,13 @@ public class Keeper
  }
 {% endcode_diff %}
 
-### `RazorTaba/Pages/Animals/Index.cshtml`
+### `Pages/Animals/Index.cshtml`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Pages/Animals/Index.cshtml
-+++ b/RazorTaba/Pages/Animals/Index.cshtml
+--- a/Pages/Animals/Index.cshtml
++++ b/Pages/Animals/Index.cshtml
 @@ -16,8 +16,9 @@
          <article class="card h-100">
              <img src="@animal.ImagePath" alt="איור של @animal.Name" class="card-img-top" />

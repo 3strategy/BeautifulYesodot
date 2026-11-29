@@ -41,13 +41,16 @@ companion_previous: 29e43eb541435c0b2bed9bd14841af47bc246b4f
 
 ## השינויים בקוד
 
-### `RazorTaba/Pages/Keepers/Create.cshtml`
+{: .box-note}
+בקטעי הקוד החליפו את `YourProject` בקידומת מרחב השמות של הפרויקט שלכם. תמצאו אותה לפני `.Pages` בשורת `namespace` שבקובץ `Pages/Index.cshtml.cs`.
 
-קובץ חדש. צרו את `RazorTaba/Pages/Keepers/Create.cshtml` והדביקו את התוכן הבא:
+### `Pages/Keepers/Create.cshtml`
+
+קובץ חדש. צרו את `Pages/Keepers/Create.cshtml` והדביקו את התוכן הבא:
 
 ````cshtml
 @page
-@model RazorTaba.Pages.Keepers.CreateModel
+@model YourProject.Pages.Keepers.CreateModel
 @{ ViewData["Title"] = "הוספת מטפל"; }
 <h1>הוספת מטפל</h1>
 <form method="post" class="card p-4 col-lg-7">
@@ -59,17 +62,17 @@ companion_previous: 29e43eb541435c0b2bed9bd14841af47bc246b4f
 </form>
 ````
 
-### `RazorTaba/Pages/Keepers/Create.cshtml.cs`
+### `Pages/Keepers/Create.cshtml.cs`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Keepers/Create.cshtml.cs` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Keepers/Create.cshtml.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using RazorTaba.Data;
-using RazorTaba.Models;
+using YourProject.Data;
+using YourProject.Models;
 
-namespace RazorTaba.Pages.Keepers;
+namespace YourProject.Pages.Keepers;
 
 /// <summary>הוספת מטפל באמצעות אותו דפוס טופס שכבר למדנו.</summary>
 public class CreateModel(AppDbContext db) : PageModel
@@ -88,13 +91,13 @@ public class CreateModel(AppDbContext db) : PageModel
 }
 ````
 
-### `RazorTaba/Pages/Keepers/Delete.cshtml`
+### `Pages/Keepers/Delete.cshtml`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Keepers/Delete.cshtml` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Keepers/Delete.cshtml` והדביקו את התוכן הבא:
 
 ````cshtml
 @page "{id:int}"
-@model RazorTaba.Pages.Keepers.DeleteModel
+@model YourProject.Pages.Keepers.DeleteModel
 @{ ViewData["Title"] = "מחיקת מטפל"; }
 <h1>למחוק את @Model.Keeper.Name?</h1>
 <div asp-validation-summary="All" class="text-danger" role="alert"></div>
@@ -104,18 +107,18 @@ public class CreateModel(AppDbContext db) : PageModel
 </form>
 ````
 
-### `RazorTaba/Pages/Keepers/Delete.cshtml.cs`
+### `Pages/Keepers/Delete.cshtml.cs`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Keepers/Delete.cshtml.cs` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Keepers/Delete.cshtml.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using RazorTaba.Data;
-using RazorTaba.Models;
+using YourProject.Data;
+using YourProject.Models;
 
-namespace RazorTaba.Pages.Keepers;
+namespace YourProject.Pages.Keepers;
 
 /// <summary>מוחק מטפל רק אם אין חיות שמפנות אליו.</summary>
 public class DeleteModel(AppDbContext db) : PageModel
@@ -151,13 +154,13 @@ public class DeleteModel(AppDbContext db) : PageModel
 }
 ````
 
-### `RazorTaba/Pages/Keepers/Edit.cshtml`
+### `Pages/Keepers/Edit.cshtml`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Keepers/Edit.cshtml` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Keepers/Edit.cshtml` והדביקו את התוכן הבא:
 
 ````cshtml
 @page "{id:int}"
-@model RazorTaba.Pages.Keepers.EditModel
+@model YourProject.Pages.Keepers.EditModel
 @{ ViewData["Title"] = "עריכת מטפל"; }
 <h1>עריכת מטפל</h1>
 <form method="post" class="card p-4 col-lg-7">
@@ -169,17 +172,17 @@ public class DeleteModel(AppDbContext db) : PageModel
 </form>
 ````
 
-### `RazorTaba/Pages/Keepers/Edit.cshtml.cs`
+### `Pages/Keepers/Edit.cshtml.cs`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Keepers/Edit.cshtml.cs` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Keepers/Edit.cshtml.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using RazorTaba.Data;
-using RazorTaba.Models;
+using YourProject.Data;
+using YourProject.Models;
 
-namespace RazorTaba.Pages.Keepers;
+namespace YourProject.Pages.Keepers;
 
 /// <summary>עריכת מטפל באמצעות אותו דפוס טופס שכבר למדנו.</summary>
 public class EditModel(AppDbContext db) : PageModel
@@ -206,13 +209,13 @@ public class EditModel(AppDbContext db) : PageModel
 }
 ````
 
-### `RazorTaba/Pages/Keepers/Index.cshtml`
+### `Pages/Keepers/Index.cshtml`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Keepers/Index.cshtml` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Keepers/Index.cshtml` והדביקו את התוכן הבא:
 
 ````cshtml
 @page
-@model RazorTaba.Pages.Keepers.IndexModel
+@model YourProject.Pages.Keepers.IndexModel
 @{ ViewData["Title"] = "מטפלים"; }
 <h1>המטפלים שלנו</h1>
 <a class="btn btn-primary mb-4" asp-page="Create">הוספת מטפל</a>
@@ -228,17 +231,17 @@ public class EditModel(AppDbContext db) : PageModel
 </ul>
 ````
 
-### `RazorTaba/Pages/Keepers/Index.cshtml.cs`
+### `Pages/Keepers/Index.cshtml.cs`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Keepers/Index.cshtml.cs` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Keepers/Index.cshtml.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using RazorTaba.Data;
-using RazorTaba.Models;
+using YourProject.Data;
+using YourProject.Models;
 
-namespace RazorTaba.Pages.Keepers;
+namespace YourProject.Pages.Keepers;
 
 /// <summary>רשימת המטפלים העסקיים.</summary>
 public class IndexModel(AppDbContext db) : PageModel
@@ -248,7 +251,7 @@ public class IndexModel(AppDbContext db) : PageModel
 }
 ````
 
-### `RazorTaba/Pages/Shared/_Layout.cshtml`
+### `Pages/Shared/_Layout.cshtml`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 

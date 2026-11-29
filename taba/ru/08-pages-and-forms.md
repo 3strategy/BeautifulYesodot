@@ -56,9 +56,9 @@ main {
 
 ## Изменения в коде
 
-### `RazorTaba/Pages/Contact.cshtml`
+### `Pages/Contact.cshtml`
 
-Новый файл. Создайте `RazorTaba/Pages/Contact.cshtml` и вставьте следующий текст:
+Новый файл. Создайте `Pages/Contact.cshtml` и вставьте следующий текст:
 
 ````cshtml
 @page
@@ -76,7 +76,7 @@ main {
 </form>
 ````
 
-### `RazorTaba/Pages/Shared/_Layout.cshtml`
+### `Pages/Shared/_Layout.cshtml`
 
 Внесите следующее изменение в существующий файл. Знаки `+` и `-` обозначают изменения и не являются частью кода:
 

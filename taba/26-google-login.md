@@ -55,19 +55,28 @@ AddDefaultIdentity כבר מספקת דפי תשתית באזור Identity. הכ
 
 ### פקודות השלב
 
-הפקודות מורצות משורש המאגר, שבו נמצאת התיקייה `RazorTaba`, בטרמינל של Visual Studio או VS Code.
+פתחו טרמינל בתיקיית הפרויקט שלכם, שבה נמצא קובץ ה־`.csproj`, והריצו משם את הפקודות.
 
 ```shell
-dotnet add RazorTaba package Microsoft.AspNetCore.Authentication.Google --version 10.0.10
-dotnet user-secrets set "Authentication:Google:ClientId" "YOUR-CLIENT-ID" --project RazorTaba
-dotnet user-secrets set "Authentication:Google:ClientSecret" "YOUR-CLIENT-SECRET" --project RazorTaba
+dotnet add package Microsoft.AspNetCore.Authentication.Google --version 10.0.10
+dotnet user-secrets init
+dotnet user-secrets set "Authentication:Google:ClientId" "YOUR-CLIENT-ID"
+dotnet user-secrets set "Authentication:Google:ClientSecret" "YOUR-CLIENT-SECRET"
 dotnet dev-certs https --trust
-dotnet run --project RazorTaba --launch-profile https
+```
+
+אחרי שינויי הקוד והגדרת `launchSettings.json`, הפעילו את האתר מאותה תיקייה.
+
+```shell
+dotnet run --launch-profile https
 ```
 
 ## השינויים בקוד
 
-### `RazorTaba/Program.cs`
+{: .box-note}
+בקטעי הקוד החליפו את `YourProject` בקידומת מרחב השמות של הפרויקט שלכם. תמצאו אותה לפני `.Pages` בשורת `namespace` שבקובץ `Pages/Index.cshtml.cs`.
+
+### `Program.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
@@ -94,43 +103,17 @@ dotnet run --project RazorTaba --launch-profile https
      app.UseExceptionHandler("/Error");
 ````
 
-### `RazorTaba/RazorTaba.csproj`
+### קובץ ה־`.csproj` שלכם
 
-בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
+הפקודה `dotnet add package` מוסיפה לקובץ את `PackageReference` של Google. הפקודה `dotnet user-secrets init` מוסיפה `UserSecretsId` ייחודי אם עדיין אין לפרויקט שלכם כזה. המזהה מקשר את הפרויקט לסודות שנשמרו במחשב שלכם.
 
-````diff
-   <PropertyGroup>
-     <TargetFramework>net10.0</TargetFramework>
-     <Nullable>enable</Nullable>
-     <ImplicitUsings>enable</ImplicitUsings>
-+    <UserSecretsId>razortaba-local-development</UserSecretsId>
-   </PropertyGroup>
-
-   <ItemGroup>
-     <PackageReference Include="HtmlSanitizer" Version="9.2.1039" />
-     <PackageReference Include="Markdig" Version="1.3.2" />
-+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="10.0.10" />
-     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.10" />
-     <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.10" />
--    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.10">
--      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
--      <PrivateAssets>all</PrivateAssets>
-+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.10">
-+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-+      <PrivateAssets>all</PrivateAssets>
-     </PackageReference>
-     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.10" />
-     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
-   </ItemGroup>
-````
-
-### `RazorTaba/Pages/Account/Login.cshtml.cs`
+### `Pages/Account/Login.cshtml.cs`
 
 הוסיפו לבנאי של `LoginModel` את הפרמטר `IConfiguration configuration`, לצד `signIn` הקיים. בתוך המחלקה הוסיפו את `GoogleEnabled`, שבודק אם שני ערכי ההגדרה מולאו:
 
 {% code_diff %}
 
- namespace RazorTaba.Pages.Account;
+ namespace YourProject.Pages.Account;
 
  /// <summary>מאמת סיסמה באמצעות Identity ומאפשר רק חזרה לכתובת מקומית.</summary>
 -public class LoginModel(SignInManager<AppUser> signIn) : PageModel
@@ -146,7 +129,7 @@ dotnet run --project RazorTaba --launch-profile https
      public string Password { get; set; } = "";
 {% endcode_diff %}
 
-### `RazorTaba/Pages/Account/Login.cshtml`
+### `Pages/Account/Login.cshtml`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
@@ -164,9 +147,9 @@ dotnet run --project RazorTaba --launch-profile https
 +}
 ````
 
-### `RazorTaba/Areas/Identity/Pages/_ViewStart.cshtml`
+### `Areas/Identity/Pages/_ViewStart.cshtml`
 
-קובץ חדש. צרו את `RazorTaba/Areas/Identity/Pages/_ViewStart.cshtml` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Areas/Identity/Pages/_ViewStart.cshtml` והדביקו את התוכן הבא:
 
 ````cshtml
 @{

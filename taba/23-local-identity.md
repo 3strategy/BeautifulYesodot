@@ -52,27 +52,35 @@ UserManager יוצר משתמש ושומר גיבוב סיסמה. SignInManager 
 
 ### פקודות השלב
 
-הפקודות מורצות משורש המאגר, שבו נמצאת התיקייה `RazorTaba`, בטרמינל של Visual Studio או VS Code.
+פתחו טרמינל בתיקיית הפרויקט שלכם, שבה נמצא קובץ ה־`.csproj`, והריצו משם את הפקודות.
 
 ```shell
-dotnet add RazorTaba package Microsoft.AspNetCore.Identity.EntityFrameworkCore --version 10.0.10
-dotnet add RazorTaba package Microsoft.AspNetCore.Identity.UI --version 10.0.10
-dotnet ef migrations add InitialIdentity --context AuthDbContext --output-dir Migrations/Auth --project RazorTaba
-dotnet ef database update --context AuthDbContext --project RazorTaba
+dotnet add package Microsoft.AspNetCore.Identity.EntityFrameworkCore --version 10.0.10
+dotnet add package Microsoft.AspNetCore.Identity.UI --version 10.0.10
+```
+
+אחרי שינויי הקוד, הריצו מאותה תיקייה את הפקודות ליצירת המיגרציה ולעדכון המסד.
+
+```shell
+dotnet ef migrations add InitialIdentity --context AuthDbContext --output-dir Migrations/Auth
+dotnet ef database update --context AuthDbContext
 ```
 
 ## השינויים בקוד
 
-### `RazorTaba/Data/AuthDbContext.cs`
+{: .box-note}
+בקטעי הקוד החליפו את `YourProject` בקידומת מרחב השמות של הפרויקט שלכם. תמצאו אותה לפני `.Pages` בשורת `namespace` שבקובץ `Pages/Index.cshtml.cs`.
 
-קובץ חדש. צרו את `RazorTaba/Data/AuthDbContext.cs` והדביקו את התוכן הבא:
+### `Data/AuthDbContext.cs`
+
+קובץ חדש. צרו את `Data/AuthDbContext.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace RazorTaba.Data;
+namespace YourProject.Data;
 
 /// <summary>מסד החשבונות נפרד ממסד החיות, כדי להוסיף כניסה בלי לשכתב את הליבה.</summary>
 public class AuthDbContext(DbContextOptions<AuthDbContext> options) : IdentityDbContext<IdentityUser>(options)
@@ -80,14 +88,14 @@ public class AuthDbContext(DbContextOptions<AuthDbContext> options) : IdentityDb
 }
 ````
 
-### `RazorTaba/Program.cs`
+### `Program.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
  using Microsoft.EntityFrameworkCore;
 +using Microsoft.AspNetCore.Identity;
- using RazorTaba.Data;
+ using YourProject.Data;
 
  var builder = WebApplication.CreateBuilder(args);
  ⁞
@@ -122,9 +130,9 @@ public class AuthDbContext(DbContextOptions<AuthDbContext> options) : IdentityDb
  app.MapStaticAssets();
 ````
 
-### `RazorTaba/Pages/Account/Register.cshtml.cs`
+### `Pages/Account/Register.cshtml.cs`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Account/Register.cshtml.cs` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Account/Register.cshtml.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using System.ComponentModel.DataAnnotations;
@@ -132,7 +140,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace RazorTaba.Pages.Account;
+namespace YourProject.Pages.Account;
 
 /// <summary>יוצר חשבון דרך Identity; לא שומר סיסמה בטבלת חיות או בקוד.</summary>
 public class RegisterModel(UserManager<IdentityUser> users, SignInManager<IdentityUser> signIn) : PageModel
@@ -160,13 +168,13 @@ public class RegisterModel(UserManager<IdentityUser> users, SignInManager<Identi
 }
 ````
 
-### `RazorTaba/Pages/Account/Register.cshtml`
+### `Pages/Account/Register.cshtml`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Account/Register.cshtml` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Account/Register.cshtml` והדביקו את התוכן הבא:
 
 ````cshtml
 @page
-@model RazorTaba.Pages.Account.RegisterModel
+@model YourProject.Pages.Account.RegisterModel
 @{ ViewData["Title"] = "הרשמה"; }
 <h1>יוצרים חשבון</h1>
 <p>בחרו סיסמה עם לפחות שמונה תווים, אות גדולה, אות קטנה, ספרה וסימן.</p>
@@ -179,9 +187,9 @@ public class RegisterModel(UserManager<IdentityUser> users, SignInManager<Identi
 </form>
 ````
 
-### `RazorTaba/Pages/Account/Login.cshtml.cs`
+### `Pages/Account/Login.cshtml.cs`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Account/Login.cshtml.cs` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Account/Login.cshtml.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using System.ComponentModel.DataAnnotations;
@@ -189,7 +197,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace RazorTaba.Pages.Account;
+namespace YourProject.Pages.Account;
 
 /// <summary>מאמת סיסמה באמצעות Identity ומאפשר רק חזרה לכתובת מקומית.</summary>
 public class LoginModel(SignInManager<IdentityUser> signIn) : PageModel
@@ -215,13 +223,13 @@ public class LoginModel(SignInManager<IdentityUser> signIn) : PageModel
 }
 ````
 
-### `RazorTaba/Pages/Account/Login.cshtml`
+### `Pages/Account/Login.cshtml`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Account/Login.cshtml` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Account/Login.cshtml` והדביקו את התוכן הבא:
 
 ````cshtml
 @page
-@model RazorTaba.Pages.Account.LoginModel
+@model YourProject.Pages.Account.LoginModel
 @{ ViewData["Title"] = "כניסה"; }
 <h1>טוב שחזרתם</h1>
 <form method="post" class="card p-4 col-lg-6">
@@ -234,16 +242,16 @@ public class LoginModel(SignInManager<IdentityUser> signIn) : PageModel
 <a asp-page="Register">עדיין אין לכם חשבון?</a>
 ````
 
-### `RazorTaba/Pages/Account/Logout.cshtml.cs`
+### `Pages/Account/Logout.cshtml.cs`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Account/Logout.cshtml.cs` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Account/Logout.cshtml.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace RazorTaba.Pages.Account;
+namespace YourProject.Pages.Account;
 
 /// <summary>יציאה מתבצעת באמצעות POST, לא באמצעות קישור GET.</summary>
 public class LogoutModel(SignInManager<IdentityUser> signIn) : PageModel
@@ -257,18 +265,18 @@ public class LogoutModel(SignInManager<IdentityUser> signIn) : PageModel
 }
 ````
 
-### `RazorTaba/Pages/Account/Logout.cshtml`
+### `Pages/Account/Logout.cshtml`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Account/Logout.cshtml` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Account/Logout.cshtml` והדביקו את התוכן הבא:
 
 ````cshtml
 @page
-@model RazorTaba.Pages.Account.LogoutModel
+@model YourProject.Pages.Account.LogoutModel
 ````
 
-### `RazorTaba/Pages/Account/Denied.cshtml`
+### `Pages/Account/Denied.cshtml`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Account/Denied.cshtml` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Account/Denied.cshtml` והדביקו את התוכן הבא:
 
 ````cshtml
 @page
@@ -278,9 +286,9 @@ public class LogoutModel(SignInManager<IdentityUser> signIn) : PageModel
 <a asp-page="/Animals/Index">חזרה לחיות</a>
 ````
 
-### `RazorTaba/Pages/Shared/_LoginPartial.cshtml`
+### `Pages/Shared/_LoginPartial.cshtml`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Shared/_LoginPartial.cshtml` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Shared/_LoginPartial.cshtml` והדביקו את התוכן הבא:
 
 ````cshtml
 @if (User.Identity?.IsAuthenticated == true)
@@ -297,7 +305,7 @@ else
 }
 ````
 
-### `RazorTaba/Pages/Shared/_Layout.cshtml`
+### `Pages/Shared/_Layout.cshtml`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 

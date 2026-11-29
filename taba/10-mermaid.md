@@ -44,13 +44,13 @@ companion_previous: ac696838547401ac23a50a09097079f44d97d6a6
 
 ## השינויים בקוד
 
-### `RazorTaba/Content/care.md`
+### `Content/care.md`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Content/care.md
-+++ b/RazorTaba/Content/care.md
+--- a/Content/care.md
++++ b/Content/care.md
 @@ -15,4 +15,13 @@
 
  ![איור של שועל](/images/fox.svg)

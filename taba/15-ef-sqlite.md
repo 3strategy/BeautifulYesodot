@@ -46,20 +46,30 @@ Animal מתארת רשומה. AppDbContext מחבר את EF לטבלאות. DbSe
 
 ## מריצים לפי הסדר
 
-הפקודות יוצרות את המיגרציה אצלכם. קובצי המיגרציות נכנסים ל־Git; App.db אינו נכנס. בחזרה מהבית מבצעים Pull ואז `dotnet ef database update --project RazorTaba` אם התקבלו מיגרציות חדשות. אין לשתף מסד פעיל בין מחשבים דרך Git.
+הפקודות יוצרות את המיגרציה אצלכם. שמרו ב־Git את קובצי המיגרציות. אחרי Pull במחשב אחר הריצו `dotnet tool restore` משורש המאגר. אם התקבלו מיגרציות חדשות, עברו לתיקיית הפרויקט והריצו `dotnet ef database update`. אין לשתף מסד פעיל בין מחשבים דרך Git.
 
 ### פקודות השלב
 
-הפקודות מורצות משורש המאגר, שבו נמצאת התיקייה `RazorTaba`, בטרמינל של Visual Studio או VS Code.
+פתחו טרמינל בתיקיית הפרויקט שלכם, שבה נמצא קובץ ה־`.csproj`, והוסיפו את החבילות.
 
 ```shell
-dotnet add RazorTaba package Microsoft.EntityFrameworkCore.Sqlite --version 10.0.10
-dotnet add RazorTaba package Microsoft.EntityFrameworkCore.Design --version 10.0.10
-dotnet add RazorTaba package SQLitePCLRaw.bundle_e_sqlite3 --version 3.0.5
-dotnet new tool-manifest
+dotnet add package Microsoft.EntityFrameworkCore.Sqlite --version 10.0.10
+dotnet add package Microsoft.EntityFrameworkCore.Design --version 10.0.10
+dotnet add package SQLitePCLRaw.bundle_e_sqlite3 --version 3.0.5
+```
+
+משורש המאגר (התיקייה שבה נמצא `.git`), התקינו פעם אחת את הכלי של EF ושמרו ב־Git גם את `.config/dotnet-tools.json` שנוצר.
+
+```shell
+dotnet new tool-manifest --output .config
 dotnet tool install dotnet-ef --version 10.0.10
-dotnet ef migrations add InitialAnimals --project RazorTaba
-dotnet ef database update --project RazorTaba
+```
+
+לאחר שינויי הקוד שבהמשך, חזרו לתיקיית הפרויקט, לצד קובץ ה־`.csproj`, והריצו את הפקודות ליצירת המיגרציה ולעדכון המסד.
+
+```shell
+dotnet ef migrations add InitialAnimals
+dotnet ef database update
 ```
 
 {: .box-note}
@@ -69,15 +79,18 @@ dotnet ef database update --project RazorTaba
 
 ## השינויים בקוד
 
-### `RazorTaba/Data/AppDbContext.cs`
+{: .box-note}
+בקטעי הקוד החליפו את `YourProject` בקידומת מרחב השמות של הפרויקט שלכם. תמצאו אותה לפני `.Pages` בשורת `namespace` שבקובץ `Pages/Index.cshtml.cs`.
 
-קובץ חדש. צרו את `RazorTaba/Data/AppDbContext.cs` והדביקו את התוכן הבא:
+### `Data/AppDbContext.cs`
+
+קובץ חדש. צרו את `Data/AppDbContext.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using Microsoft.EntityFrameworkCore;
-using RazorTaba.Models;
+using YourProject.Models;
 
-namespace RazorTaba.Data;
+namespace YourProject.Data;
 
 /// <summary>החיבור בין אובייקטי האתר לבין טבלאות מסד הנתונים.</summary>
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
@@ -86,19 +99,19 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 }
 ````
 
-### `RazorTaba/Program.cs`
+### `Program.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
 +using Microsoft.EntityFrameworkCore;
-+using RazorTaba.Data;
++using YourProject.Data;
 +
  var builder = WebApplication.CreateBuilder(args);
 
  // Add services to the container.
  builder.Services.AddRazorPages();
- builder.Services.AddSingleton<RazorTaba.Services.MarkdownRenderer>();
+ builder.Services.AddSingleton<YourProject.Services.MarkdownRenderer>();
 +
 +// נתיב יחסי מחושב תמיד מתיקיית הפרויקט, גם כשמריצים פקודה משורש המאגר.
 +string databasePath = Path.Combine(builder.Environment.ContentRootPath, "App.db");
@@ -108,17 +121,17 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
 ````
 
-### `RazorTaba/Pages/Animals/Index.cshtml.cs`
+### `Pages/Animals/Index.cshtml.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
  using Microsoft.AspNetCore.Mvc.RazorPages;
 +using Microsoft.EntityFrameworkCore;
-+using RazorTaba.Data;
- using RazorTaba.Models;
++using YourProject.Data;
+ using YourProject.Models;
 
- namespace RazorTaba.Pages.Animals;
+ namespace YourProject.Pages.Animals;
 
 -/// <summary>מציג כרטיסים מתוך אובייקטים של Animal.</summary>
 -public class IndexModel : PageModel
@@ -141,12 +154,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
  }
 ````
 
-### `RazorTaba/Models/Animal.cs`
+### `Models/Animal.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
- namespace RazorTaba.Models;
+ namespace YourProject.Models;
 
 -/// <summary>חיה אחת באתר. בשלב זה האובייקטים קיימים רק בזיכרון.</summary>
 +/// <summary>חיה אחת באתר, הנשמרת כרשומה בטבלת Animals.</summary>
@@ -174,7 +187,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
 1. הפקודה database update מסתיימת ללא שגיאה.
 2. ב־/Animals מופיע מצב ריק ולא שגיאת שרת.
-3. נוצר App.db בתיקיית RazorTaba והוא אינו מופיע לשמירה ב־Git.
+3. נוצר `App.db` בתיקיית הפרויקט שלכם והוא אינו מופיע לשמירה ב־Git.
 4. שמרו את קובצי המיגרציה ב־commit.
 
 ## משימה אישית ובדיקת הבנה

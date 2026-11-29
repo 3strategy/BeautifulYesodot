@@ -53,13 +53,13 @@ main {
 
 ## Изменения в коде
 
-### `RazorTaba/Content/care.md`
+### `Content/care.md`
 
 Внесите следующее изменение в существующий файл. Знаки `+` и `-` обозначают изменения и не являются частью кода:
 
 ````diff
---- a/RazorTaba/Content/care.md
-+++ b/RazorTaba/Content/care.md
+--- a/Content/care.md
++++ b/Content/care.md
 @@ -15,4 +15,13 @@
 
  ![איור של שועל](/images/fox.svg)

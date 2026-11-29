@@ -46,13 +46,16 @@ Delete מציגה שאלה ב־GET. רק POST מבצעת Remove ו־SaveChangesA
 
 ## השינויים בקוד
 
-### `RazorTaba/Pages/Animals/Delete.cshtml`
+{: .box-note}
+בקטעי הקוד החליפו את `YourProject` בקידומת מרחב השמות של הפרויקט שלכם. תמצאו אותה לפני `.Pages` בשורת `namespace` שבקובץ `Pages/Index.cshtml.cs`.
 
-קובץ חדש. צרו את `RazorTaba/Pages/Animals/Delete.cshtml` והדביקו את התוכן הבא:
+### `Pages/Animals/Delete.cshtml`
+
+קובץ חדש. צרו את `Pages/Animals/Delete.cshtml` והדביקו את התוכן הבא:
 
 ````cshtml
 @page "{id:int}"
-@model RazorTaba.Pages.Animals.DeleteModel
+@model YourProject.Pages.Animals.DeleteModel
 @{
     ViewData["Title"] = "מחיקת חיה";
 }
@@ -64,17 +67,17 @@ Delete מציגה שאלה ב־GET. רק POST מבצעת Remove ו־SaveChangesA
 </form>
 ````
 
-### `RazorTaba/Pages/Animals/Delete.cshtml.cs`
+### `Pages/Animals/Delete.cshtml.cs`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Animals/Delete.cshtml.cs` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Animals/Delete.cshtml.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using RazorTaba.Data;
-using RazorTaba.Models;
+using YourProject.Data;
+using YourProject.Models;
 
-namespace RazorTaba.Pages.Animals;
+namespace YourProject.Pages.Animals;
 
 /// <summary>מציג אישור ב־GET ומוחק רק ב־POST.</summary>
 public class DeleteModel(AppDbContext db) : PageModel
@@ -100,13 +103,13 @@ public class DeleteModel(AppDbContext db) : PageModel
 }
 ````
 
-### `RazorTaba/Pages/Animals/Details.cshtml`
+### `Pages/Animals/Details.cshtml`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Animals/Details.cshtml` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Animals/Details.cshtml` והדביקו את התוכן הבא:
 
 ````cshtml
 @page "{id:int}"
-@model RazorTaba.Pages.Animals.DetailsModel
+@model YourProject.Pages.Animals.DetailsModel
 @{
     ViewData["Title"] = Model.Animal.Name;
 }
@@ -118,18 +121,18 @@ public class DeleteModel(AppDbContext db) : PageModel
 <a asp-page="Index">חזרה לחיות</a>
 ````
 
-### `RazorTaba/Pages/Animals/Details.cshtml.cs`
+### `Pages/Animals/Details.cshtml.cs`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Animals/Details.cshtml.cs` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Animals/Details.cshtml.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using RazorTaba.Data;
-using RazorTaba.Models;
-using RazorTaba.Services;
+using YourProject.Data;
+using YourProject.Models;
+using YourProject.Services;
 
-namespace RazorTaba.Pages.Animals;
+namespace YourProject.Pages.Animals;
 
 /// <summary>מציג רשומה ותוכן Markdown באמצעות אותו רכיב ששימש למאמר.</summary>
 public class DetailsModel(AppDbContext db, MarkdownRenderer renderer) : PageModel
@@ -148,13 +151,13 @@ public class DetailsModel(AppDbContext db, MarkdownRenderer renderer) : PageMode
 }
 ````
 
-### `RazorTaba/Pages/Animals/Edit.cshtml`
+### `Pages/Animals/Edit.cshtml`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Animals/Edit.cshtml` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Animals/Edit.cshtml` והדביקו את התוכן הבא:
 
 ````cshtml
 @page "{id:int}"
-@model RazorTaba.Pages.Animals.EditModel
+@model YourProject.Pages.Animals.EditModel
 @{
     ViewData["Title"] = "שמירת שינויים";
 }
@@ -172,17 +175,17 @@ public class DetailsModel(AppDbContext db, MarkdownRenderer renderer) : PageMode
 </form>
 ````
 
-### `RazorTaba/Pages/Animals/Edit.cshtml.cs`
+### `Pages/Animals/Edit.cshtml.cs`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Animals/Edit.cshtml.cs` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Animals/Edit.cshtml.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using RazorTaba.Data;
-using RazorTaba.Models;
+using YourProject.Data;
+using YourProject.Models;
 
-namespace RazorTaba.Pages.Animals;
+namespace YourProject.Pages.Animals;
 
 /// <summary>טוען רשומה קיימת ומעדכן רק את שדות התוכן שלה.</summary>
 public class EditModel(AppDbContext db) : PageModel
@@ -213,13 +216,13 @@ public class EditModel(AppDbContext db) : PageModel
 }
 ````
 
-### `RazorTaba/Pages/Animals/Index.cshtml`
+### `Pages/Animals/Index.cshtml`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Pages/Animals/Index.cshtml
-+++ b/RazorTaba/Pages/Animals/Index.cshtml
+--- a/Pages/Animals/Index.cshtml
++++ b/Pages/Animals/Index.cshtml
 @@ -16,9 +16,13 @@
          <article class="card h-100">
              <img src="@animal.ImagePath" alt="איור של @animal.Name" class="card-img-top" />

@@ -55,11 +55,11 @@ A main heading starts with `#` and a numbered list starts with `1.`. Spaces and 
 
 ## Code changes
 
-### `RazorTaba/Content/care.md`
+### `Content/care.md`
 
 The shared Hebrew article is about learning before adopting an animal. Its questions ask whether we have time for daily care, what the animal needs to eat and who can help when we are away. Its table lists a safe environment and a responsible regular keeper. Keep this example or write the personal article requested below.
 
-New file. Create `RazorTaba/Content/care.md` and paste in the following content:
+New file. Create `Content/care.md` and paste in the following content:
 
 ````markdown
 # לפני שמאמצים, לומדים

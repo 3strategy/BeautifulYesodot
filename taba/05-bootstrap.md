@@ -47,7 +47,7 @@ companion_previous: c80e5ea647000b07646c97f41b4ab091327319f8
 
 ## השינויים בקוד
 
-### `RazorTaba/Pages/Index.cshtml`
+### `Pages/Index.cshtml`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
@@ -89,7 +89,7 @@ companion_previous: c80e5ea647000b07646c97f41b4ab091327319f8
  </section>
 ````
 
-### `RazorTaba/wwwroot/css/site.css`
+### `wwwroot/css/site.css`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 

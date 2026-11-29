@@ -55,13 +55,13 @@ In the shared example, the Hebrew labels mean: A — choose an animal; B — lea
 
 ## Code changes
 
-### `RazorTaba/Content/care.md`
+### `Content/care.md`
 
 Make the following change in the existing file. The `+` and `-` signs show changes and are not part of the code:
 
 ````diff
---- a/RazorTaba/Content/care.md
-+++ b/RazorTaba/Content/care.md
+--- a/Content/care.md
++++ b/Content/care.md
 @@ -15,4 +15,13 @@
 
  ![איור של שועל](/images/fox.svg)

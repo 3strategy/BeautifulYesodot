@@ -56,9 +56,9 @@ Create `Pages/Contact.cshtml`. The `@page` line makes the page available at `/Co
 
 ## Code changes
 
-### `RazorTaba/Pages/Contact.cshtml`
+### `Pages/Contact.cshtml`
 
-New file. Create `RazorTaba/Pages/Contact.cshtml` and paste in the following content:
+New file. Create `Pages/Contact.cshtml` and paste in the following content:
 
 ````cshtml
 @page
@@ -76,7 +76,7 @@ New file. Create `RazorTaba/Pages/Contact.cshtml` and paste in the following con
 </form>
 ````
 
-### `RazorTaba/Pages/Shared/_Layout.cshtml`
+### `Pages/Shared/_Layout.cshtml`
 
 Make the following change in the existing file. The `+` and `-` signs show changes and are not part of the code:
 

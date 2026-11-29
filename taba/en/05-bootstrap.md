@@ -56,7 +56,7 @@ The introduction area uses two columns on a large screen. The card area uses thr
 
 ## Code changes
 
-### `RazorTaba/Pages/Index.cshtml`
+### `Pages/Index.cshtml`
 
 Make the following change in the existing file. The `+` and `-` signs show changes and are not part of the code:
 
@@ -98,7 +98,7 @@ Make the following change in the existing file. The `+` and `-` signs show chang
  </section>
 ````
 
-### `RazorTaba/wwwroot/css/site.css`
+### `wwwroot/css/site.css`
 
 Make the following change in the existing file. The `+` and `-` signs show changes and are not part of the code:
 

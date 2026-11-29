@@ -39,11 +39,11 @@ menu_set: taba
 
 פתחו את תיקיית הפרויקט הנכונה. ודאו שהעבודה מהמפגש הקודם שמורה בקבצים וב־Commit, ושאין שינויים ממתינים ב־Source Control או ב־Git Changes. כעת הפעילו **Pull**. אם Git מציג התנגשות, פנו למורה; אל תמחקו עבודה ואל תבצעו Force Push.
 
-## מתאימים את הדוגמאות לשם הפרויקט שלנו
+## מתאימים את הדוגמאות לפרויקט שלכם
 
-`RazorTaba` הוא שם הפרויקט בדוגמאות. המשיכו בפרויקט האישי שלכם, בלי לשנות את שמו ובלי ליצור בתוכו תיקיית `RazorTaba` נוספת. כדי למצוא את השם שבו משתמש הקוד שלכם, פתחו את `Pages/Index.cshtml.cs` ובדקו מה מופיע בשורת `namespace` לפני `.Pages`. למשל, אם מופיע `namespace NoaCohenRazor.Pages;`, הקידומת שלכם היא `NoaCohenRazor`.
+בקטעי הקוד `YourProject` מייצג את תחילת מרחב השמות של הפרויקט שלכם. פתחו את `Pages/Index.cshtml.cs` והעתיקו משורת `namespace` את כל מה שמופיע לפני `.Pages`. למשל, אם כתוב `namespace NoaCohenRazor.Pages;`, החליפו את `YourProject` ב־`NoaCohenRazor`.
 
-בקטעי הקוד של השיעור החליפו את `RazorTaba` בקידומת שלכם בכל `namespace`, בכל `using`, בשם שאחרי `@model` וברישום השירות בתוך `Program.cs`. גם בנתיבי הקבצים השתמשו בתיקיית הפרויקט שלכם: אם העורך פתוח ישירות בתיקייה שמכילה את קובץ ה־`.csproj`, התחילו מ־`Pages`, מ־`Services` או מ־`wwwroot`, בלי להוסיף תיקיית פרויקט נוספת. צרו בתיקיית הפרויקט את `Services` אם אינה קיימת; תיקיית `Content` מהשיעורים הקודמים נמצאת לצד `Pages`.
+השתמשו בקידומת שלכם גם ב־`namespace`, גם ב־`using`, גם בשם שאחרי `@model` וגם ברישום השירות ב־`Program.cs`. צרו בתיקיית הפרויקט את `Services` אם היא עדיין חסרה. תיקיית `Content` מהשיעורים הקודמים נמצאת לצד `Pages`.
 
 ## 1. מבינים את התבנית
 
@@ -89,7 +89,7 @@ dotnet add package HtmlSanitizer --version 9.2.1039
 
 ## השינויים בקוד
 
-### `RazorTaba/Pages/Shared/_Layout.cshtml`
+### `Pages/Shared/_Layout.cshtml`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
@@ -114,13 +114,13 @@ dotnet add package HtmlSanitizer --version 9.2.1039
      @await RenderSectionAsync("Scripts", required: false)
 ````
 
-### `RazorTaba/Pages/Guide.cshtml`
+### `Pages/Guide.cshtml`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Guide.cshtml` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Guide.cshtml` והדביקו את התוכן הבא:
 
 ````cshtml
 @page
-@model RazorTaba.Pages.GuideModel
+@model YourProject.Pages.GuideModel
 @{
     ViewData["Title"] = "מדריך הטיפול";
 }
@@ -130,15 +130,15 @@ dotnet add package HtmlSanitizer --version 9.2.1039
 </article>
 ````
 
-### `RazorTaba/Pages/Guide.cshtml.cs`
+### `Pages/Guide.cshtml.cs`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Guide.cshtml.cs` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Guide.cshtml.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using RazorTaba.Services;
+using YourProject.Services;
 
-namespace RazorTaba.Pages;
+namespace YourProject.Pages;
 
 /// <summary>טוען מאמר מקובץ ידוע. כתובת הבקשה אינה בוחרת נתיב במחשב.</summary>
 public class GuideModel(IWebHostEnvironment environment, MarkdownRenderer renderer) : PageModel
@@ -154,15 +154,15 @@ public class GuideModel(IWebHostEnvironment environment, MarkdownRenderer render
 }
 ````
 
-### `RazorTaba/Services/MarkdownRenderer.cs`
+### `Services/MarkdownRenderer.cs`
 
-קובץ חדש. צרו את `RazorTaba/Services/MarkdownRenderer.cs` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Services/MarkdownRenderer.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using Ganss.Xss;
 using Markdig;
 
-namespace RazorTaba.Services;
+namespace YourProject.Services;
 
 /// <summary>ממיר תוכן Markdown ל־HTML בטוח להצגה. זוהי תשתית מוכנה לתלמידים.</summary>
 public class MarkdownRenderer
@@ -190,7 +190,7 @@ public class MarkdownRenderer
 }
 ````
 
-### `RazorTaba/Program.cs`
+### `Program.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
@@ -198,15 +198,15 @@ public class MarkdownRenderer
 
  // Add services to the container.
  builder.Services.AddRazorPages();
-+builder.Services.AddSingleton<RazorTaba.Services.MarkdownRenderer>();
++builder.Services.AddSingleton<YourProject.Services.MarkdownRenderer>();
 
  var app = builder.Build();
 
 ````
 
-### `RazorTaba/wwwroot/js/markdown.js`
+### `wwwroot/js/markdown.js`
 
-קובץ חדש. צרו את `RazorTaba/wwwroot/js/markdown.js` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `wwwroot/js/markdown.js` והדביקו את התוכן הבא:
 
 ````javascript
 // תשתית מוכנה: שומרים את מקור התרשים כטקסט ומציגים שגיאה מקומית במקרה הצורך.
@@ -236,7 +236,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 ````
 
-### `RazorTaba/wwwroot/css/site.css`
+### `wwwroot/css/site.css`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
@@ -253,7 +253,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 +.mermaid-diagram svg { max-width: 100%; height: auto; }
 ````
 
-### `RazorTaba/RazorTaba.csproj`
+### קובץ ה־`.csproj` שלכם
 
 פקודות NuGet כבר הוסיפו לקובץ את שתי השורות מסוג `PackageReference`. כעת נוסיף גם הגדרה שתעתיק את קובצי ה־Markdown עם האתר. כדי לקבל את התוצאה הבאה אחרי הפקודות, פתחו את קובץ ה־`.csproj` של הפרויקט שלכם ו**החליפו את כל תוכנו** בקוד המלא הבא. אין להדביק אותו בנוסף לתוכן הקיים.
 

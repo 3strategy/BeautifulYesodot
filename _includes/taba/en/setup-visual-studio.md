@@ -152,7 +152,7 @@ Your change now appears on the website too. Save the files and continue to the s
 
 ## How do you use your own names in later lessons?
 
-In the course examples, the project is called `RazorTaba`. Use your own chosen name: for example, `RazorTaba/Pages/Index.cshtml` means `RazorPractice/Pages/Index.cshtml` inside the solution folder. Do not rename your project to match the example. In Solution Explorer, open your project and then `Pages`.
+The tree shows an example project. In Solution Explorer, expand the project with the name you chose, then expand `Pages`. When a lesson refers to `Pages/Index.cshtml`, open that file inside your own project's `Pages` folder.
 
 Leave `Program.cs` and `Properties/launchSettings.json` as generated. At this stage, edit content and styles only. You do not need to create a Git repository or publish to GitHub.
 

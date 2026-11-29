@@ -152,7 +152,7 @@ source/repos/
 
 ## איך משתמשים בשמות שלכם בשיעורים הבאים?
 
-בדוגמאות בקורס הפרויקט נקרא `RazorTaba`. אצלכם השתמשו בשם שבחרתם: למשל, `RazorTaba/Pages/Index.cshtml` הוא `RazorPractice/Pages/Index.cshtml` בתוך תיקיית הפתרון. אין לשנות את שם הפרויקט כדי להתאים לדוגמה. ב־Solution Explorer פתחו את הפרויקט שלכם ואז את `Pages`.
+התרשים מראה פרויקט לדוגמה. ב־Solution Explorer פתחו את הפרויקט בשם שבחרתם ואז את `Pages`. כשבאחד השיעורים מופיע `Pages/Index.cshtml`, זה הקובץ שבתיקיית `Pages` של הפרויקט שלכם.
 
 השאירו את `Program.cs` ואת `Properties/launchSettings.json` כפי שנוצרו. בשלב הזה עורכים תוכן ועיצוב בלבד. אין צורך ליצור מאגר Git או לפרסם ל־GitHub.
 

@@ -81,7 +81,7 @@ Open the guide for your development environment. Each guide takes you from creat
 {: .box-success}
 You know how to create a website, stop it and reopen existing work. Now choose one of your experiments to continue practising content and CSS. You can try again up to the Bootstrap lesson; in the Git lesson that follows, we will register the year-long project as `FirstNameLastNameRazor` and share it with the teacher.
 
-## Continue with the project we created
+## Continue with your project
 {: #after-setup}
 
 ### 1. Open your existing work
@@ -90,7 +90,7 @@ In VS Code, open the project folder with your chosen name using **File → Open 
 
 To continue an existing experiment, open its folder, save and run. To create a new experiment, return to the guide and choose a new name and folder.
 
-### 2. Edit our website
+### 2. Edit your website
 
 Keep the browser beside your editor. In Visual Studio or Rider, run the **http** profile. In VS Code, open a terminal in the folder containing the `.csproj` file and run:
 
@@ -98,9 +98,9 @@ Keep the browser beside your editor. In Visual Studio or Rider, run the **http**
 dotnet watch --launch-profile http
 ```
 
-Next we will adapt the home page and shared layout for Hebrew. In these examples, `RazorTaba` is the name of the inner project folder. If you chose your own name in Visual Studio, replace that part with your name: for example, `GuysRazor/Pages/Index.cshtml`. When you have an outer solution folder, paths start there; in VS Code, if you opened the `.csproj` folder directly, start with `Pages/Index.cshtml` without adding another folder. These files were created during setup; now we will edit them.
+Now adapt the home page and shared layout for Hebrew. The file paths in these lessons start inside your project folder, where the `.csproj` file is. For example, to reach `Pages/Index.cshtml` from the solution folder, open your project folder first, then `Pages`. If your editor is already open in the project folder, start directly in `Pages`.
 
-Inside `RazorTaba/wwwroot`, create a folder named `images` and copy in the `fox.svg` you saved in `first-page` in the previous lesson. The home page image will then be at `RazorTaba/wwwroot/images/fox.svg`.
+In your project's `wwwroot` folder, create an `images` folder and copy in the `fox.svg` file you saved in `first-page` in the previous lesson. The image will be at `wwwroot/images/fox.svg`.
 
 ### 3. Save and check
 
@@ -108,7 +108,7 @@ Make the code changes below, save the files and check the website. Try changing 
 
 ## Code changes
 
-### `RazorTaba/Pages/Index.cshtml`
+### `Pages/Index.cshtml`
 
 Start with the page created by the template. If you changed Welcome earlier, you will see your heading instead. Change the page content; the menu and surrounding frame stay in the shared layout.
 
@@ -129,7 +129,7 @@ Start with the page created by the template. If you changed Welcome earlier, you
 +<img src="~/images/fox.svg" alt="איור של שועל" width="180" />
 ````
 
-### `RazorTaba/Pages/Shared/_Layout.cshtml`
+### `Pages/Shared/_Layout.cshtml`
 
 This file already exists in the template and connects all pages to Bootstrap and `site.css`. Do not replace it. Make only the following two changes to adapt the page direction and Bootstrap for Hebrew:
 

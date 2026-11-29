@@ -60,7 +60,7 @@ Open `wwwroot/css/site.css`. Keep the template rules and append the style rules 
 
 ## Code changes
 
-### `RazorTaba/Pages/Index.cshtml`
+### `Pages/Index.cshtml`
 
 Make the following change in the existing file. The `+` and `-` signs show changes and are not part of the code:
 
@@ -83,7 +83,7 @@ Make the following change in the existing file. The `+` and `-` signs show chang
 +</section>
 ````
 
-### `RazorTaba/wwwroot/css/site.css`
+### `wwwroot/css/site.css`
 
 Append the following rules to the file, after its last closing brace. Keep the template rules; the `+` signs mark new lines and are not part of the code you type:
 

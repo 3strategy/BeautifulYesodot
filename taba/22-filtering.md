@@ -46,13 +46,16 @@ companion_previous: b0ae1207de6baa0a51421c8458f8f4b3c87acee3
 
 ## השינויים בקוד
 
-### `RazorTaba/Pages/Animals/Index.cshtml`
+{: .box-note}
+בקטעי הקוד החליפו את `YourProject` בקידומת מרחב השמות של הפרויקט שלכם. תמצאו אותה לפני `.Pages` בשורת `namespace` שבקובץ `Pages/Index.cshtml.cs`.
+
+### `Pages/Animals/Index.cshtml`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Pages/Animals/Index.cshtml
-+++ b/RazorTaba/Pages/Animals/Index.cshtml
+--- a/Pages/Animals/Index.cshtml
++++ b/Pages/Animals/Index.cshtml
 @@ -4,11 +4,16 @@
      ViewData["Title"] = "החיות";
  }
@@ -73,22 +76,22 @@ companion_previous: b0ae1207de6baa0a51421c8458f8f4b3c87acee3
  {
 ````
 
-### `RazorTaba/Pages/Animals/Index.cshtml.cs`
+### `Pages/Animals/Index.cshtml.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Pages/Animals/Index.cshtml.cs
-+++ b/RazorTaba/Pages/Animals/Index.cshtml.cs
+--- a/Pages/Animals/Index.cshtml.cs
++++ b/Pages/Animals/Index.cshtml.cs
 @@ -1,5 +1,7 @@
 +using Microsoft.AspNetCore.Mvc;
  using Microsoft.AspNetCore.Mvc.RazorPages;
 +using Microsoft.AspNetCore.Mvc.Rendering;
  using Microsoft.EntityFrameworkCore;
- using RazorTaba.Data;
- using RazorTaba.Models;
+ using YourProject.Data;
+ using YourProject.Models;
 
-@@ -7,12 +9,25 @@ namespace RazorTaba.Pages.Animals;
+@@ -7,12 +9,25 @@ namespace YourProject.Pages.Animals;
 
  /// <summary>קורא חיות מהמסד בלי לשנות אותן.</summary>
  public class IndexModel(AppDbContext db) : PageModel

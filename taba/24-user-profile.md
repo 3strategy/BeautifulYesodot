@@ -47,23 +47,26 @@ TempData משמשת להודעת הצלחה אחרי הפניה; היא אינה
 
 ### פקודות השלב
 
-הפקודות מורצות משורש המאגר, שבו נמצאת התיקייה `RazorTaba`, בטרמינל של Visual Studio או VS Code.
+אחרי שינויי הקוד, פתחו טרמינל בתיקיית הפרויקט שלכם, שבה נמצא קובץ ה־`.csproj`, והריצו משם את הפקודות.
 
 ```shell
-dotnet ef migrations add ExtendProfile --context AuthDbContext --output-dir Migrations/Auth --project RazorTaba
-dotnet ef database update --context AuthDbContext --project RazorTaba
+dotnet ef migrations add ExtendProfile --context AuthDbContext --output-dir Migrations/Auth
+dotnet ef database update --context AuthDbContext
 ```
 
 ## השינויים בקוד
 
-### `RazorTaba/Models/AppUser.cs`
+{: .box-note}
+בקטעי הקוד החליפו את `YourProject` בקידומת מרחב השמות של הפרויקט שלכם. תמצאו אותה לפני `.Pages` בשורת `namespace` שבקובץ `Pages/Index.cshtml.cs`.
 
-קובץ חדש. צרו את `RazorTaba/Models/AppUser.cs` והדביקו את התוכן הבא:
+### `Models/AppUser.cs`
+
+קובץ חדש. צרו את `Models/AppUser.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using Microsoft.AspNetCore.Identity;
 
-namespace RazorTaba.Models;
+namespace YourProject.Models;
 
 /// <summary>חשבון Identity עם תוספת קטנה של פרטי פרופיל.</summary>
 public class AppUser : IdentityUser
@@ -74,17 +77,17 @@ public class AppUser : IdentityUser
 }
 ````
 
-### `RazorTaba/Data/AuthDbContext.cs`
+### `Data/AuthDbContext.cs`
 
-הוסיפו בראש הקובץ `using RazorTaba.Models;` והחליפו את `IdentityUser` ב־`AppUser` בתוך `IdentityDbContext`. כך מסד החשבונות מכיר את המחלקה שהרחבנו:
+הוסיפו בראש הקובץ `using YourProject.Models;` והחליפו את `IdentityUser` ב־`AppUser` בתוך `IdentityDbContext`. כך מסד החשבונות מכיר את המחלקה שהרחבנו:
 
 {% code_diff %}
-+using RazorTaba.Models;
++using YourProject.Models;
  using Microsoft.AspNetCore.Identity;
  using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
  using Microsoft.EntityFrameworkCore;
 
- namespace RazorTaba.Data;
+ namespace YourProject.Data;
 
  /// <summary>מסד החשבונות נפרד ממסד החיות, כדי להוסיף כניסה בלי לשכתב את הליבה.</summary>
 -public class AuthDbContext(DbContextOptions<AuthDbContext> options) : IdentityDbContext<IdentityUser>(options)
@@ -93,15 +96,15 @@ public class AppUser : IdentityUser
  }
 {% endcode_diff %}
 
-### `RazorTaba/Program.cs`
+### `Program.cs`
 
-הוסיפו בראש הקובץ `using RazorTaba.Models;`. בקריאה ל־`AddDefaultIdentity` החליפו רק את טיפוס המשתמש מ־`IdentityUser` ל־`AppUser`; הגדרות הכניסה נשארות כפי שהיו:
+הוסיפו בראש הקובץ `using YourProject.Models;`. בקריאה ל־`AddDefaultIdentity` החליפו רק את טיפוס המשתמש מ־`IdentityUser` ל־`AppUser`; הגדרות הכניסה נשארות כפי שהיו:
 
 {% code_diff %}
-+using RazorTaba.Models;
++using YourProject.Models;
  using Microsoft.EntityFrameworkCore;
  using Microsoft.AspNetCore.Identity;
- using RazorTaba.Data;
+ using YourProject.Data;
 
  ⁞
  builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite($"Data Source={databasePath}"));
@@ -116,18 +119,18 @@ public class AppUser : IdentityUser
      options.User.RequireUniqueEmail = true;
 {% endcode_diff %}
 
-### `RazorTaba/Pages/Account/Register.cshtml.cs`
+### `Pages/Account/Register.cshtml.cs`
 
-הוסיפו בראש הקובץ `using RazorTaba.Models;` והחליפו את `IdentityUser` ב־`AppUser` בשלושת המקומות המודגשים: בשני המנהלים וביצירת המשתמש החדש. שמות המשתנים ושאר פעולת ההרשמה נשארים כפי שהיו:
+הוסיפו בראש הקובץ `using YourProject.Models;` והחליפו את `IdentityUser` ב־`AppUser` בשלושת המקומות המודגשים: בשני המנהלים וביצירת המשתמש החדש. שמות המשתנים ושאר פעולת ההרשמה נשארים כפי שהיו:
 
 {% code_diff %}
-+using RazorTaba.Models;
++using YourProject.Models;
  using System.ComponentModel.DataAnnotations;
  using Microsoft.AspNetCore.Identity;
  using Microsoft.AspNetCore.Mvc;
  using Microsoft.AspNetCore.Mvc.RazorPages;
 
- namespace RazorTaba.Pages.Account;
+ namespace YourProject.Pages.Account;
 
  /// <summary>יוצר חשבון דרך Identity; לא שומר סיסמה בטבלת חיות או בקוד.</summary>
 -public class RegisterModel(UserManager<IdentityUser> users, SignInManager<IdentityUser> signIn) : PageModel
@@ -149,18 +152,18 @@ public class AppUser : IdentityUser
              foreach (var error in result.Errors) ModelState.AddModelError("", error.Description);
 {% endcode_diff %}
 
-### `RazorTaba/Pages/Account/Login.cshtml.cs`
+### `Pages/Account/Login.cshtml.cs`
 
-הוסיפו בראש הקובץ `using RazorTaba.Models;` והחליפו את `IdentityUser` ב־`AppUser` בתוך `SignInManager`. שאר תהליך הכניסה נשאר כפי שהיה:
+הוסיפו בראש הקובץ `using YourProject.Models;` והחליפו את `IdentityUser` ב־`AppUser` בתוך `SignInManager`. שאר תהליך הכניסה נשאר כפי שהיה:
 
 {% code_diff %}
-+using RazorTaba.Models;
++using YourProject.Models;
  using System.ComponentModel.DataAnnotations;
  using Microsoft.AspNetCore.Identity;
  using Microsoft.AspNetCore.Mvc;
  using Microsoft.AspNetCore.Mvc.RazorPages;
 
- namespace RazorTaba.Pages.Account;
+ namespace YourProject.Pages.Account;
 
  /// <summary>מאמת סיסמה באמצעות Identity ומאפשר רק חזרה לכתובת מקומית.</summary>
 -public class LoginModel(SignInManager<IdentityUser> signIn) : PageModel
@@ -171,17 +174,17 @@ public class AppUser : IdentityUser
      [BindProperty, Required, DataType(DataType.Password)]
 {% endcode_diff %}
 
-### `RazorTaba/Pages/Account/Logout.cshtml.cs`
+### `Pages/Account/Logout.cshtml.cs`
 
-גם בקובץ היציאה הוסיפו `using RazorTaba.Models;` והחליפו את `IdentityUser` ב־`AppUser` בתוך `SignInManager`. פעולת היציאה עצמה נשארת כפי שהייתה:
+גם בקובץ היציאה הוסיפו `using YourProject.Models;` והחליפו את `IdentityUser` ב־`AppUser` בתוך `SignInManager`. פעולת היציאה עצמה נשארת כפי שהייתה:
 
 {% code_diff %}
-+using RazorTaba.Models;
++using YourProject.Models;
  using Microsoft.AspNetCore.Identity;
  using Microsoft.AspNetCore.Mvc;
  using Microsoft.AspNetCore.Mvc.RazorPages;
 
- namespace RazorTaba.Pages.Account;
+ namespace YourProject.Pages.Account;
 
  /// <summary>יציאה מתבצעת באמצעות POST, לא באמצעות קישור GET.</summary>
 -public class LogoutModel(SignInManager<IdentityUser> signIn) : PageModel
@@ -192,9 +195,9 @@ public class AppUser : IdentityUser
      {
 {% endcode_diff %}
 
-### `RazorTaba/Pages/Account/Profile.cshtml.cs`
+### `Pages/Account/Profile.cshtml.cs`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Account/Profile.cshtml.cs` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Account/Profile.cshtml.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using System.ComponentModel.DataAnnotations;
@@ -202,9 +205,9 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using RazorTaba.Models;
+using YourProject.Models;
 
-namespace RazorTaba.Pages.Account;
+namespace YourProject.Pages.Account;
 
 /// <summary>עריכת הפרופיל של המשתמש המחובר בלבד.</summary>
 [Authorize]
@@ -249,13 +252,13 @@ public class ProfileModel(UserManager<AppUser> users) : PageModel
 }
 ````
 
-### `RazorTaba/Pages/Account/Profile.cshtml`
+### `Pages/Account/Profile.cshtml`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Account/Profile.cshtml` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Account/Profile.cshtml` והדביקו את התוכן הבא:
 
 ````cshtml
 @page
-@model RazorTaba.Pages.Account.ProfileModel
+@model YourProject.Pages.Account.ProfileModel
 @{ ViewData["Title"] = "הפרופיל שלי"; }
 <h1>הפרופיל שלי</h1>
 @if (Model.Message is not null) { <p class="alert alert-success">@Model.Message</p> }
@@ -268,13 +271,13 @@ public class ProfileModel(UserManager<AppUser> users) : PageModel
 </form>
 ````
 
-### `RazorTaba/Pages/Shared/_LoginPartial.cshtml`
+### `Pages/Shared/_LoginPartial.cshtml`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Pages/Shared/_LoginPartial.cshtml
-+++ b/RazorTaba/Pages/Shared/_LoginPartial.cshtml
+--- a/Pages/Shared/_LoginPartial.cshtml
++++ b/Pages/Shared/_LoginPartial.cshtml
 @@ -1,6 +1,7 @@
  @if (User.Identity?.IsAuthenticated == true)
  {

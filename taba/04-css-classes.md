@@ -51,7 +51,7 @@ companion_previous: 7a9346ec48cfdb1d434e910fbc6076b416cd5828
 
 ## השינויים בקוד
 
-### `RazorTaba/Pages/Index.cshtml`
+### `Pages/Index.cshtml`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
@@ -74,7 +74,7 @@ companion_previous: 7a9346ec48cfdb1d434e910fbc6076b416cd5828
 +</section>
 ````
 
-### `RazorTaba/wwwroot/css/site.css`
+### `wwwroot/css/site.css`
 
 הוסיפו בסוף הקובץ את הכללים הבאים, אחרי הסוגר המסולסל האחרון. השאירו את כללי התבנית במקומם; סימני `+` מציינים שורות חדשות ואינם חלק מהקוד שמקלידים:
 

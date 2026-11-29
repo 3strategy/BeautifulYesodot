@@ -49,9 +49,9 @@ Open the correct project folder. Make sure your work from the previous session i
 
 ## Adapt the examples to our project name
 
-`RazorTaba` is the project name in the examples. Continue in your personal project without renaming it or creating an extra `RazorTaba` folder inside. To find the name your code uses, open `Pages/Index.cshtml.cs` and check the `namespace` line for the part before `.Pages`. For example, if it says `namespace NoaCohenRazor.Pages;`, your prefix is `NoaCohenRazor`.
+In the code examples, `YourProject` stands for your project's namespace prefix. Open `Pages/Index.cshtml.cs` and copy everything before `.Pages` on the `namespace` line. For example, if it says `namespace NoaCohenRazor.Pages;`, replace `YourProject` with `NoaCohenRazor`.
 
-In this lesson's code excerpts, replace `RazorTaba` with your prefix in every `namespace`, every `using`, the name after `@model` and the service registration in `Program.cs`. Use your own project folder in file paths too: if the editor is open directly in the folder containing `.csproj`, start with `Pages`, `Services` or `wwwroot`, without adding another project folder. Create `Services` inside the project folder if it does not exist; the `Content` folder from earlier lessons is alongside `Pages`.
+Use your prefix in `namespace` and `using` statements, in the name after `@model`, and in the service registration in `Program.cs`. Create `Services` in your project folder if needed. The `Content` folder from the previous lessons is next to `Pages`.
 
 ## 1. Understand the layout
 
@@ -97,7 +97,7 @@ dotnet add package HtmlSanitizer --version 9.2.1039
 
 ## Code changes
 
-### `RazorTaba/Pages/Shared/_Layout.cshtml`
+### `Pages/Shared/_Layout.cshtml`
 
 Make the following change in the existing file. The `+` and `-` signs show changes and are not part of the code:
 
@@ -122,13 +122,13 @@ Make the following change in the existing file. The `+` and `-` signs show chang
      @await RenderSectionAsync("Scripts", required: false)
 ````
 
-### `RazorTaba/Pages/Guide.cshtml`
+### `Pages/Guide.cshtml`
 
-New file. Create `RazorTaba/Pages/Guide.cshtml` and paste in the following content:
+New file. Create `Pages/Guide.cshtml` and paste in the following content:
 
 ````cshtml
 @page
-@model RazorTaba.Pages.GuideModel
+@model YourProject.Pages.GuideModel
 @{
     ViewData["Title"] = "מדריך הטיפול";
 }
@@ -138,17 +138,17 @@ New file. Create `RazorTaba/Pages/Guide.cshtml` and paste in the following conte
 </article>
 ````
 
-### `RazorTaba/Pages/Guide.cshtml.cs`
+### `Pages/Guide.cshtml.cs`
 
 `GuideModel` loads the known file `Content/care.md` from your project. The request URL does not choose a file path on your computer. Its `OnGet` method prepares the article when the browser requests the page.
 
-New file. Create `RazorTaba/Pages/Guide.cshtml.cs` and paste in the following content:
+New file. Create `Pages/Guide.cshtml.cs` and paste in the following content:
 
 ````csharp
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using RazorTaba.Services;
+using YourProject.Services;
 
-namespace RazorTaba.Pages;
+namespace YourProject.Pages;
 
 /// <summary>טוען מאמר מקובץ ידוע. כתובת הבקשה אינה בוחרת נתיב במחשב.</summary>
 public class GuideModel(IWebHostEnvironment environment, MarkdownRenderer renderer) : PageModel
@@ -164,15 +164,15 @@ public class GuideModel(IWebHostEnvironment environment, MarkdownRenderer render
 }
 ````
 
-### `RazorTaba/Services/MarkdownRenderer.cs`
+### `Services/MarkdownRenderer.cs`
 
-New file. Create `RazorTaba/Services/MarkdownRenderer.cs` and paste in the following content:
+New file. Create `Services/MarkdownRenderer.cs` and paste in the following content:
 
 ````csharp
 using Ganss.Xss;
 using Markdig;
 
-namespace RazorTaba.Services;
+namespace YourProject.Services;
 
 /// <summary>ממיר תוכן Markdown ל־HTML בטוח להצגה. זוהי תשתית מוכנה לתלמידים.</summary>
 public class MarkdownRenderer
@@ -200,7 +200,7 @@ public class MarkdownRenderer
 }
 ````
 
-### `RazorTaba/Program.cs`
+### `Program.cs`
 
 Make the following change in the existing file. The `+` and `-` signs show changes and are not part of the code:
 
@@ -208,15 +208,15 @@ Make the following change in the existing file. The `+` and `-` signs show chang
 
  // Add services to the container.
  builder.Services.AddRazorPages();
-+builder.Services.AddSingleton<RazorTaba.Services.MarkdownRenderer>();
++builder.Services.AddSingleton<YourProject.Services.MarkdownRenderer>();
 
  var app = builder.Build();
 
 ````
 
-### `RazorTaba/wwwroot/js/markdown.js`
+### `wwwroot/js/markdown.js`
 
-New file. Create `RazorTaba/wwwroot/js/markdown.js` and paste in the following content:
+New file. Create `wwwroot/js/markdown.js` and paste in the following content:
 
 ````javascript
 // תשתית מוכנה: שומרים את מקור התרשים כטקסט ומציגים שגיאה מקומית במקרה הצורך.
@@ -246,7 +246,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 ````
 
-### `RazorTaba/wwwroot/css/site.css`
+### `wwwroot/css/site.css`
 
 Make the following change in the existing file. The `+` and `-` signs show changes and are not part of the code:
 
@@ -263,7 +263,7 @@ Make the following change in the existing file. The `+` and `-` signs show chang
 +.mermaid-diagram svg { max-width: 100%; height: auto; }
 ````
 
-### `RazorTaba/RazorTaba.csproj`
+### Your project's `.csproj` file
 
 The NuGet commands have already added the two `PackageReference` lines to the file. Now we will also add a setting that copies Markdown files with the website. To get the following result after running the commands, open your project's `.csproj` file and **replace all its content** with the complete code below. Do not paste it in addition to the existing content.
 

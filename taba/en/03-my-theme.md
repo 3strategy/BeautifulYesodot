@@ -56,7 +56,7 @@ Choose animals, songs, games or players. Think ahead about a simple relationship
 
 ## Code changes
 
-### `RazorTaba/Pages/Index.cshtml`
+### `Pages/Index.cshtml`
 
 Make the following change in the existing file. The `+` and `-` signs show changes and are not part of the code:
 

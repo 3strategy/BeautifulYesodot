@@ -52,26 +52,29 @@ Add מכינה הוספה; SaveChangesAsync מבצעת אותה. RedirectToPage 
 
 ### פקודות השלב
 
-הפקודות מורצות משורש המאגר, שבו נמצאת התיקייה `RazorTaba`, בטרמינל של Visual Studio או VS Code.
+אחרי שינויי הקוד, פתחו טרמינל בתיקיית הפרויקט שלכם, שבה נמצא קובץ ה־`.csproj`, והריצו משם את הפקודות.
 
 ```shell
-dotnet ef migrations add AnimalValidation --project RazorTaba
-dotnet ef database update --project RazorTaba
+dotnet ef migrations add AnimalValidation
+dotnet ef database update
 ```
 
 ## השינויים בקוד
 
-### `RazorTaba/Models/Animal.cs`
+{: .box-note}
+בקטעי הקוד החליפו את `YourProject` בקידומת מרחב השמות של הפרויקט שלכם. תמצאו אותה לפני `.Pages` בשורת `namespace` שבקובץ `Pages/Index.cshtml.cs`.
+
+### `Models/Animal.cs`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Models/Animal.cs
-+++ b/RazorTaba/Models/Animal.cs
+--- a/Models/Animal.cs
++++ b/Models/Animal.cs
 @@ -1,10 +1,19 @@
 +using System.ComponentModel.DataAnnotations;
 +
- namespace RazorTaba.Models;
+ namespace YourProject.Models;
 
  /// <summary>חיה אחת באתר, הנשמרת כרשומה בטבלת Animals.</summary>
  public class Animal
@@ -90,13 +93,13 @@ dotnet ef database update --project RazorTaba
  }
 ````
 
-### `RazorTaba/Pages/Animals/Create.cshtml`
+### `Pages/Animals/Create.cshtml`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Animals/Create.cshtml` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Animals/Create.cshtml` והדביקו את התוכן הבא:
 
 ````cshtml
 @page
-@model RazorTaba.Pages.Animals.CreateModel
+@model YourProject.Pages.Animals.CreateModel
 @{
     ViewData["Title"] = "הוספת חיה";
 }
@@ -114,17 +117,17 @@ dotnet ef database update --project RazorTaba
 </form>
 ````
 
-### `RazorTaba/Pages/Animals/Create.cshtml.cs`
+### `Pages/Animals/Create.cshtml.cs`
 
-קובץ חדש. צרו את `RazorTaba/Pages/Animals/Create.cshtml.cs` והדביקו את התוכן הבא:
+קובץ חדש. צרו את `Pages/Animals/Create.cshtml.cs` והדביקו את התוכן הבא:
 
 ````csharp
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using RazorTaba.Data;
-using RazorTaba.Models;
+using YourProject.Data;
+using YourProject.Models;
 
-namespace RazorTaba.Pages.Animals;
+namespace YourProject.Pages.Animals;
 
 /// <summary>מציג טופס ומוסיף רשומה תקינה למסד.</summary>
 public class CreateModel(AppDbContext db) : PageModel
@@ -152,13 +155,13 @@ public class CreateModel(AppDbContext db) : PageModel
 }
 ````
 
-### `RazorTaba/Pages/Animals/Index.cshtml`
+### `Pages/Animals/Index.cshtml`
 
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/RazorTaba/Pages/Animals/Index.cshtml
-+++ b/RazorTaba/Pages/Animals/Index.cshtml
+--- a/Pages/Animals/Index.cshtml
++++ b/Pages/Animals/Index.cshtml
 @@ -3,11 +3,12 @@
  @{
      ViewData["Title"] = "החיות";

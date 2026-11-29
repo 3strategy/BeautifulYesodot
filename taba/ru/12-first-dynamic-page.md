@@ -48,7 +48,7 @@ main {
 Откройте правильную папку проекта. Сохраните предыдущую работу в файлах и в Commit, затем убедитесь, что в Source Control или Git Changes нет ожидающих изменений. Только после этого выполните **Pull**. Если Git сообщает о конфликте, обратитесь к учителю; не удаляйте работу и не выполняйте Force Push.
 
 {: .box-note}
-В этом уроке `RazorTaba` тоже является именем-примером. Используйте свою папку проекта, а в `namespace` и имени после `@model` заменяйте этот префикс частью перед `.Pages` из существующего файла `Pages/Index.cshtml.cs`. Не создавайте новый проект или дополнительную папку `RazorTaba`.
+В примерах кода замените `YourProject` началом пространства имён вашего проекта. Его можно найти перед `.Pages` в строке `namespace` файла `Pages/Index.cshtml.cs`.
 
 ## Соединяем уже знакомые знания
 
@@ -56,13 +56,13 @@ main {
 
 ## Изменения в коде
 
-### `RazorTaba/Pages/Discover.cshtml`
+### `Pages/Discover.cshtml`
 
-Новый файл. Создайте `RazorTaba/Pages/Discover.cshtml` и вставьте следующий текст:
+Новый файл. Создайте `Pages/Discover.cshtml` и вставьте следующий текст:
 
 ````cshtml
 @page
-@model RazorTaba.Pages.DiscoverModel
+@model YourProject.Pages.DiscoverModel
 @{
     ViewData["Title"] = "מגלים";
 }
@@ -82,14 +82,14 @@ else
 }
 ````
 
-### `RazorTaba/Pages/Discover.cshtml.cs`
+### `Pages/Discover.cshtml.cs`
 
-Новый файл. Создайте `RazorTaba/Pages/Discover.cshtml.cs` и вставьте следующий текст:
+Новый файл. Создайте `Pages/Discover.cshtml.cs` и вставьте следующий текст:
 
 ````csharp
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace RazorTaba.Pages;
+namespace YourProject.Pages;
 
 /// <summary>דוגמה ראשונה להעברת נתונים מ־C# לדף; אין כאן מסד נתונים.</summary>
 public class DiscoverModel : PageModel
@@ -106,7 +106,7 @@ public class DiscoverModel : PageModel
 }
 ````
 
-### `RazorTaba/Pages/Shared/_Layout.cshtml`
+### `Pages/Shared/_Layout.cshtml`
 
 Внесите следующее изменение в существующий файл. Знаки `+` и `-` обозначают изменения и не являются частью кода:
 
