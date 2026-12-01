@@ -7,6 +7,9 @@ author: גיא סידס
 lang: he
 ---
 
+{: .box-note}
+נכיר קיצורים ב־Visual Studio, נתקין קיצורים משלנו ונתרגל יצירה ועריכה של קוד בעזרת המקלדת.
+
 <!-- lesson-back:start -->
 [הקודם: עבודה במערכת ההגשות]({{ '/cs/Chapter1Hagashot/' | relative_url }}){: data-sequence-nav="prev"}
 <!-- lesson-back:end -->
@@ -60,6 +63,35 @@ Console.Write("Enter a number: ");
 int num1 = int.Parse(Console.ReadLine());
 ```
 
+
+## `gs` — שדה ופעולות Get / Set מלאות
+
+{: .box-note}
+הקובץ [gs.snippet]({{ '/cs/gs.snippet' | relative_url }}) יוצר גופים מלאים עם סוגריים מסולסלים ו־`return`. אם מותקנת אצלכם גרסה שמייצרת `=>`, הורידו את הקובץ הזה והחליפו את גרסת `gs` הישנה בתיקיית הקיצורים. ב־**Tools → Code Snippets Manager** תוכלו לבדוק את המיקום שבו Visual Studio מחפש קיצורי C#.
+
+1. מקמו את הסמן **בתוך מחלקה, מחוץ לכל פעולה**.
+2. הקלידו `gs`, ואז לחצו **Tab פעמיים**.
+3. השדה הראשון הוא הטיפוס: למשל `int`.
+4. לחצו Tab והחליפו את שם השדה ל־`age`.
+5. לחצו Tab והחליפו את סיומת שמות הפעולות ל־`Age`. יש להקליד את האות הגדולה בעצמכם.
+6. לחצו Enter לסיום. שינוי שדה מסומן מעדכן את כל ההופעות המקושרות שלו.
+
+```csharp
+private int age;
+public int GetAge()
+{
+    return age;
+}
+public void SetAge(int value)
+{
+    age = value;
+}
+```
+
+ה־getter מחזיר את השדה; ה־setter מקבל ערך בפרמטר ומשנה את השדה, ללא ערך מוחזר. הכיתוב `gs` מזכיר גם **Get / Set** וגם את **Guy Siedes**, יוצר הקיצור.
+
+{: .box-success}
+תרגלו את רצף המקשים ואת ההסבר של הקוד ב[תחנת gs במעבדת האובייקטים]({{ '/labs/object-lab/' | relative_url }}#gs). בהמשך המעבדה תכירו גם `propfull` לתכונה עם שדה מפורש ו־`prop` לתכונה אוטומטית.
 
 ## קיצורי מקשים (קיימים), לעריכת קוד
 

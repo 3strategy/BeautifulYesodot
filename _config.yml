@@ -688,6 +688,7 @@ defaults:
 exclude:
   - AGENTS.md
   - test-results/
+  - tests/fixtures/object-lab-ef/
   - mdx/
   - astro/
   - CHANGELOG.md

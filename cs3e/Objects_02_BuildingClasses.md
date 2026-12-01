@@ -4,7 +4,24 @@ title: "פרק 11.2 – בניית מחלקה ויצירת עצמים"
 subtitle: "תכונות, פעולות, פעולה בונה. איך נוצר עצם בזיכרון"
 tags: [C#, class, private, public]
 lang: he
+full-width: true
 ---
+
+{: .box-note}
+ב[מעבדת האובייקטים]({{ '/labs/object-lab/' | relative_url }}#gs) תשלימו פעולות מלאות, תתרגלו `gs` עם Tab פעמיים ותעקבו אחר שינוי בשדות של עצמים. אחר כך תוכלו להמשיך לתכונות C# ולקשר שלהן למודלי הנתונים ב־Taba.
+
+<details markdown="1"><summary>אחרי תרגול gs: איך משתנה הקריאה כשעוברים לתכונה?</summary>
+
+פעולות `GetName` ו־`SetName` הן הממשק בצורת המתודות. במימוש עם תכונת C# בשם `Name`, משתמשים בקריאה ובהשמה לתכונה. לפני החלפת הקריאות יש לשנות גם את הגדרת המחלקה, כפי שתתרגלו במעבדה.
+
+{% code_diff %}
+-animal.SetName("נורי");
++animal.Name = "נורי";
+-Console.WriteLine(animal.GetName());
++Console.WriteLine(animal.Name);
+{% endcode_diff %}
+
+</details>
 
 ## בניית מחלקות
 

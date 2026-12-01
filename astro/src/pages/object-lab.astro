@@ -1,0 +1,276 @@
+---
+import { Code } from 'astro:components';
+import SnippetTrainer from '../components/SnippetTrainer.astro';
+import gsXml from '../../../cs/gs.snippet?raw';
+import fox from '../../../assets/img/taba/fox.svg?url';
+import { snippetTemplate, expandSnippet } from '../lib/object-lab';
+import '../styles/object-lab.css';
+const gsTemplate = snippetTemplate(gsXml);
+const root = import.meta.env.BASE_URL.replace(/\/labs\/?$/, '');
+const site = (url: string) => `${root}${url}`;
+const stages = [['objects', 'עצמים'], ['gs', 'Get / Set'], ['properties', 'תכונות'], ['ef', 'שמירה'], ['navigation', 'קשרים']];
+const fullName = expandSnippet(gsTemplate, { type: 'string', field: 'name', name: 'Name' });
+const fullProperty = `private string name = "";
+public string Name
+{
+    get { return name; }
+    set { name = value; }
+}`;
+const autoProperty = `public string Name { get; set; } = "";`;
+const classCode = `public class Animal
+{
+    private string name;
+    private int age;
+
+    public Animal(string name, int age)
+    {
+        this.name = name;
+        this.age = age;
+    }
+
+    public int GetAge()
+    {
+        return age;
+    }
+
+    public void SetAge(int value)
+    {
+        age = value;
+    }
+}`;
+const referenceCode = `Animal nori = new Animal("נורי", 2);
+Animal luna = new Animal("לונה", 4);
+Animal alias = nori;
+alias.SetAge(7);
+Console.WriteLine(nori.GetAge()); // 7
+Console.WriteLine(luna.GetAge()); // 4`;
+const validSetter = `private int age = 2;
+public int Age
+{
+    get { return age; }
+    set
+    {
+        if (value >= 0)
+        {
+            age = value;
+        }
+    }
+}`;
+const efClass = `public class Animal
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public string Description { get; set; } = "";
+    public string ImagePath { get; set; } = "/images/fox.svg";
+}`;
+const efCommands = `dotnet ef migrations add InitialAnimals
+dotnet ef database update`;
+const saveCode = `Animal animal = new Animal { Name = "נורי" };
+db.Animals.Add(animal);
+await db.SaveChangesAsync();
+
+animal.Name = "נורי החדש";
+await db.SaveChangesAsync();`;
+const navClass = `// בתוך Animal
+public int? KeeperId { get; set; }
+public Keeper? Keeper { get; set; }`;
+const navQuery = `// DbContext חדש, ללא lazy loading
+var animal = await db.Animals
+    .AsNoTracking()
+    .Include(a => a.Keeper)
+    .FirstAsync(a => a.Id == 1);
+
+Console.WriteLine(animal.Keeper?.Name ?? "טרם שויך מטפל");`;
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="מסע אינטראקטיבי: עצמים, הקיצור gs, פעולות Get ו־Set, תכונות C# וקשרים ב־EF Core." />
+    <title>מעבדת האובייקטים | יסודות · Taba</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">דילוג לתוכן</a>
+    <header class="site-header">
+      <a class="brand" href={site('/taba/00-student-roadmap/')}><span class="brand-symbol" aria-hidden="true">{'{ }'}</span> יסודות <span class="brand-divider">/</span> המעבדה</a>
+      <a href={site('/cs3e/Objects_02_BuildingClasses/')}>חזרה לבניית מחלקות</a>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="lab-title">
+        <div class="hero-copy">
+          <p class="eyebrow">TABA × חלק ג · לומדים דרך הקוד</p>
+          <h1 id="lab-title">מעבדת<br /><span>האובייקטים.</span></h1>
+          <p class="hero-description">אותה חיה. כמה דרכים לדבר איתה.<br />נפתח את הקוד, נעקוב אחר הערכים ונגלה מה מסתתר מאחורי <code>get</code> ו־<code>set</code>.</p>
+          <a class="button hero-start" href="#objects">נכנסים למעבדה</a>
+          <p class="hero-meta">5 תחנות · בקצב שלכם · חוזרים לכל שלב</p>
+        </div>
+        <div class="hero-scene" aria-label="מחלקת Animal אחת, שני עצמים עם מצב נפרד">
+          <div class="blueprint"><span>המחלקה · התיאור</span><code>class Animal</code><div class="blueprint-fields"><span>name</span><span>age</span></div></div>
+          <svg class="branch-lines" viewBox="0 0 400 65" aria-hidden="true"><path d="M200 0 V25 H90 V65 M200 25 H310 V65" /></svg>
+          <div class="hero-animals">
+            <div class="mini-animal"><img src={fox} alt="" width="72" height="72" /><strong>נורי</strong><code>age = 2</code><span>עצם אחד</span></div>
+            <div class="mini-animal luna"><img src={fox} alt="" width="72" height="72" /><strong>לונה</strong><code>age = 4</code><span>עצם אחר</span></div>
+          </div>
+          <span class="scene-caption">התיאור משותף. הערכים שייכים לכל עצם.</span>
+        </div>
+      </section>
+
+      <nav class="stage-nav" aria-label="תחנות המעבדה">
+        {stages.map(([id, label], index) => <a href={`#${id}`} data-stage-link={id}><span>{String(index + 1).padStart(2, '0')}</span>{label}<span class="stage-tick" aria-label="התרגול הושלם" hidden></span></a>)}
+        <span class="progress-label" id="progress-label" aria-live="polite">0 מתוך 5</span>
+      </nav>
+      <div class="intro-note"><p><strong>איך עובדים?</strong> מנבאים, מפעילים צעד, ואז מסבירים. זו סימולציה מודרכת; את הקוד המלא תריצו גם ב־Visual Studio. ההתקדמות נשמרת בדפדפן הזה.</p><button class="quiet" id="reset-progress" data-interactive>איפוס סימוני ההתקדמות</button></div>
+      <noscript><p class="notice">אפשר לקרוא את כל ההסברים והדוגמאות גם כעת. לתרגילים האינטראקטיביים הפעילו JavaScript בדפדפן.</p></noscript>
+
+      <section id="objects" class="station" aria-labelledby="objects-title">
+        <div class="station-heading"><span class="station-index">01</span><div><p class="eyebrow">קודם מבינים את העצם</p><h2 id="objects-title">מי משתנה כשקוראים לפעולה?</h2></div><span class="tag">מחלקה · עצם · הפניה</span></div>
+        <p class="lead">המחלקה מתארת מה יש לכל חיה ומה אפשר לעשות איתה. כל <code>new</code> יוצר עצם עם שדות משלו. <code>private</code> מונע גישה ישירה לשדה מבחוץ; הפעולות הציבוריות הן הממשק שלנו.</p>
+        <details><summary>פותחים את המחלקה המלאה</summary><Code code={classCode} lang="csharp" /></details>
+        <div class="lab-scene" id="object-scene" data-swipe-ignore>
+          <div class="visual-panel">
+            <div class="panel-heading"><h3>האובייקטים בזיכרון</h3><span class="tag">שני עצמים</span></div>
+            <div class="animal-pair">
+              {[['nori', 'נורי', 2], ['luna', 'לונה', 4]].map(([id, name, age], i) => <article class={`animal-card ${i ? 'luna' : ''}`} data-animal={i}><div class="object-ref"><code>{id}</code><span>עצם #{i + 1}</span></div><img src={fox} alt={`איור של ${name}`} width="110" height="110" /><h4>{name}</h4><dl><dt><code>private int age</code></dt><dd data-age={i}>{age}</dd></dl><div class="alias-label" data-alias-label hidden><code>alias</code> מצביע גם לכאן</div></article>)}
+            </div>
+            <p class="scene-caption" id="object-explanation">לחצו על פעולה כדי לראות לאיזה עצם היא פונה.</p>
+          </div>
+          <div class="code-panel">
+            <div class="panel-heading"><h3>בוחרים קריאה</h3><span class="tag">C# · Java style</span></div>
+            <div class="controls" data-interactive>
+              <label>הפניה<select id="object-target"><option value="0">nori</option><option value="1">luna</option><option value="alias">alias (מצביע ל־nori)</option></select></label>
+              <label>פעולה<select id="object-action"><option value="set">SetAge(7)</option><option value="get">GetAge()</option></select></label>
+            </div>
+            <pre class="code-window trace-code"><code id="object-call">nori.SetAge(7);</code></pre>
+            <div id="object-method"><pre class="code-window"><code><span data-trace="0">public void SetAge(int value)</span><span>{'{'}</span><span data-trace="1">    age = value;</span><span>{'}'}</span></code></pre></div>
+            <form id="object-prediction" class="prediction" data-interactive><label for="object-answer">נבאו: מה יהיה הגיל של נורי אחרי הקריאה?</label><input id="object-answer" type="number" required /><button>בודקים ומתחילים</button></form>
+            <div class="button-row" data-interactive><button id="object-step" disabled>הצעד הבא</button><button id="object-reset" class="quiet">new · זוג עצמים חדש</button></div>
+            <p id="object-feedback" class="feedback" role="status">ה־getter מחזיר ערך. ה־setter משנה שדה בעצם שאליו פונה הקריאה.</p>
+          </div>
+        </div>
+        <details><summary>שתי הפניות, עצם אחד: מה עושה alias?</summary><p>ההשמה <code>alias = nori</code> מעתיקה הפניה. אין כאן <code>new</code>, ולכן לא נוצרה חיה נוספת. שינוי דרך <code>alias</code> ייראה גם דרך <code>nori</code>.</p><Code code={referenceCode} lang="csharp" /></details>
+        <p class="notice">כדי להשלים את התחנה: נבאו נכון ועקבו עד הסוף אחרי setter על נורי, על לונה ודרך alias, וגם אחרי קריאת getter. אפשר לאפס את העצמים ולנסות שוב.</p>
+        <a class="continue-link" href="#gs">ממשיכים: כותבים את הפעולות בעצמנו</a>
+      </section>
+
+      <section id="gs" class="station" aria-labelledby="gs-title">
+        <div class="station-heading"><span class="station-index">02</span><div><p class="eyebrow">הקיצור שחייבים להכיר</p><h2 id="gs-title"><code>gs</code> — מבינים, ואז מקצרים</h2></div><span class="tag required">תחנת חובה</span></div>
+        <p class="lead">קודם תבנו את הפעולות. אחר כך הקיצור יחסוך הקלדה — ואתם עדיין תדעו להסביר כל שורה.</p>
+        <div class="manual-task">
+          <div><h3>משלימים בלי קיצור</h3><p>השדה <code>age</code> כבר קיים. השלימו את גוף ה־getter, את טיפוס ההחזרה של ה־setter ואת גופו.</p><p><code>value</code> כאן הוא שם הפרמטר שבחר מחבר הפעולה. בקריאה <code>SetAge(7)</code> הוא מקבל 7.</p></div>
+          <form id="manual-gs" data-interactive>
+            <div class="code-form english"><code>private int age;<br /><br />public int GetAge()<br />{'{'}</code><label><span class="sr-only">גוף GetAge</span><input name="getter" aria-label="גוף GetAge" placeholder="השלימו משפט" autocomplete="off" spellcheck="false" /></label><code>{'}'}<br /><br />public </code><label class="inline-field"><span class="sr-only">טיפוס החזרה של SetAge</span><input name="returnType" aria-label="טיפוס החזרה של SetAge" autocomplete="off" spellcheck="false" /></label><code> SetAge(int value)<br />{'{'}</code><label><span class="sr-only">גוף SetAge</span><input name="setter" aria-label="גוף SetAge" placeholder="השלימו משפט" autocomplete="off" spellcheck="false" /></label><code>{'}'}</code></div>
+            <button>בדיקת הקוד</button><p id="manual-feedback" class="feedback" role="status">ה־getter מחזיר את השדה; ה־setter מעדכן אותו ואינו מחזיר ערך.</p>
+          </form>
+        </div>
+        <div class="notice"><strong>טיפוס · שדה · סיומת שם הפעולה</strong><p>אחרי <kbd>gs</kbd> <kbd>Tab</kbd> <kbd>Tab</kbd>, עוברים בין שלושה מקומות. <code>age</code> ו־<code>Age</code> אינם אותו שם. שינוי השדה מעדכן את השימושים בו, אך לא משנה בעצמו את <code>GetGuy1</code> ל־<code>GetAge</code>.</p></div>
+        <SnippetTrainer kind="gs" gsTemplate={gsTemplate} />
+        <aside id="gs-trivia" class="trivia" hidden><span aria-hidden="true">✦</span><div><h3>רגע, למה בעצם קוראים לזה gs?</h3><details><summary>יש כאן שני פירושים. גיליתם?</summary><p><strong>Guy Siedes וגם Get / Set.</strong> גיא סידס יצר את הקיצור — ראשי התיבות שלו מתאימים בדיוק לשתי הפעולות שהוא יוצר.</p></details></div></aside>
+        <SnippetTrainer kind="gs" gsTemplate={gsTemplate} independent />
+        <p class="notice">תחנת <code>gs</code> תסומן כהושלמה רק אחרי השלמת המתודות ותרגול הקיצור בשני המצבים. גם אם עברתם לתכונות C#, חזרו ובדקו שאתם יודעים לכתוב את הצורה המלאה.</p>
+        <p><a href={site('/cs/gs.snippet')} download>הורדת gs המלא</a> · <a href={site('/cs/Chapter1Shortcuts/')}>התקנה ופתרון תקלות בקיצורים</a></p>
+        <details><summary>השוואה קצרה: Java אמיתי מול C# בסגנון Java</summary><p>כאן אנחנו כותבים C#. ב־Java נהוג להתחיל את שמות הפעולות באות קטנה, והטיפוס הוא <code>String</code> עם S גדולה.</p><div class="comparison"><div><h4>Java</h4><Code code={`private String name;
+public String getName()
+{
+    return name;
+}
+public void setName(String value)
+{
+    name = value;
+}`} lang="java" /></div><div><h4>C# · Java style</h4><Code code={fullName} lang="csharp" /></div></div></details>
+        <a class="continue-link" href="#properties">ממשיכים: אותה התנהגות, כתיבה של תכונה</a>
+      </section>
+
+      <section id="properties" class="station" aria-labelledby="properties-title">
+        <div class="station-heading"><span class="station-index">03</span><div><p class="eyebrow">פותחים את הסוכר התחבירי</p><h2 id="properties-title">מפעולות לתכונות</h2></div><span class="tag">propfull · prop</span></div>
+        <p class="lead">תכונת C# היא חבר במחלקה עם accessors: קריאה מפעילה <code>get</code> והשמה מפעילה <code>set</code>. היא נראית מבחוץ כמו שדה, אך יכולה להריץ קוד.</p>
+        <div class="comparison"><div><h3>הצורה המלאה · propfull</h3><Code code={fullProperty} lang="csharp" /></div><div><h3>אחסון פשוט · prop</h3><Code code={autoProperty} lang="csharp" /><p>המהדר יוצר שדה אחסון פרטי ומממש את שתי הגישות. השדה לא נעלם מהעצם רק משום שלא כתבנו אותו.</p></div></div>
+        <div class="notice"><p>ב־<code>set</code> של תכונה, <code>value</code> הוא הפרמטר המשתמע שמקבל את צד ימין של ההשמה. ב־<code>animal.Name = "נורי"</code>, הערך שלו הוא <code>"נורי"</code>.</p></div>
+        <form id="caller-task" class="manual-task" data-interactive><div><h3>משנים גם את הקריאה</h3><p>איך תכתבו את שתי השורות בעזרת תכונת <code>Name</code>?</p><Code code={'animal.SetName("נורי");\nConsole.WriteLine(animal.GetName());'} lang="csharp" /></div><div><label for="caller-set">השמה לתכונה</label><input id="caller-set" class="english" autocomplete="off" spellcheck="false" /><label for="caller-get">הדפסת התכונה</label><input id="caller-get" class="english" autocomplete="off" spellcheck="false" /><button>בדיקת הקריאות</button><p id="caller-feedback" class="feedback" role="status">לפעולה קוראים עם סוגריים. לתכונה ניגשים בשמה.</p></div></form>
+        <div class="trainer-pair"><SnippetTrainer kind="propfull" /><SnippetTrainer kind="prop" /></div>
+        <h3>מתי אסור פשוט לקצר ל־prop?</h3>
+        <p>בדוגמת האימון שלנו גיל שלילי נדחה. שתי חיות מתחילות בגיל 2. נסו לעדכן את שתיהן והחליטו אם המימושים עדיין שקולים.</p>
+        <div class="lab-scene" data-swipe-ignore><div class="visual-panel"><div class="validation-cards"><article><span>תכונה עם בדיקה</span><strong id="guarded-age">2</strong><code>propfull + if</code></article><article><span>תכונה אוטומטית</span><strong id="auto-age">2</strong><code>prop</code></article></div><form id="validation-task" data-interactive><label for="validation-value">הגיל שננסה להציב לשתי התכונות</label><input id="validation-value" type="number" value="-1" required /><label for="validation-answer">נבאו: איזה גיל יישאר בתכונה עם הבדיקה?</label><input id="validation-answer" type="number" required /><button>השמה ובדיקה</button></form><p id="validation-feedback" class="feedback" role="status">התחילו בניסיון להציב ‎-1.</p></div><div class="code-panel"><Code code={validSetter} lang="csharp" /></div></div>
+        <p class="notice">במודלי הנתונים של Taba משתמשים בדרך כלל ב־<code>prop</code>. בדיקת טופס עם <code>[Required]</code> אינה קוד בתוך ה־setter. התכונה <code>Age</code> כאן היא לאימון בלבד; אל תוסיפו אותה למודל Animal של הפרויקט.</p>
+        <details><summary>אחרי שהצורה המלאה ברורה: מה פירוש =&gt;?</summary><p>זו כתיבה מקוצרת לגוף פעולה שמכיל ביטוי אחד. היא אינה הופכת מתודה לתכונה. בתרגול הבסיסי ובקיצור <code>gs</code> שלנו נשארים עם גופים מלאים.</p><Code code={'public int GetAge() => age;\npublic void SetAge(int value) => age = value;'} lang="csharp" /></details>
+        <a class="continue-link" href="#ef">ממשיכים: מאובייקט בזיכרון לנתונים שנשמרים</a>
+      </section>
+
+      <section id="ef" class="station" aria-labelledby="ef-title">
+        <div class="station-heading"><span class="station-index">04</span><div><p class="eyebrow">המחלקות מובילות · Code First</p><h2 id="ef-title">מתי הנתונים באמת נשמרים?</h2></div><span class="tag">Animal · EF Core · SQLite</span></div>
+        <p class="lead">מתחילים ממחלקות C#. EF בונה מהמודל תיאור של מבנה המסד. אחר כך אובייקטים יכולים להישמר כרשומות — אבל <code>new</code> או <code>set</code> לבדם אינם שמירה.</p>
+        <details><summary>מודל Animal משיעור 13, בדרך לשיעור 15</summary><Code code={efClass} lang="csharp" /><p><code>DbSet&lt;Animal&gt;</code> נותן גישה לישויות דרך ה־DbContext. מיגרציה מתארת שינוי במבנה; הפקודה הבאה מחילה אותו.</p><Code code={efCommands} lang="shell" /></details>
+        <div class="ef-pipeline" aria-label="שלבי העבודה"><span>מחלקה</span><span>מודל EF</span><span>מיגרציה</span><span>טבלה</span></div>
+        <div class="lab-scene" id="ef-scene" data-swipe-ignore>
+          <div class="visual-panel">
+            <div class="panel-heading"><h3>זיכרון ומסד — שני מצבים</h3><span class="tag" id="ef-schema">אין טבלה</span></div>
+            <div class="memory-object"><img src={fox} alt="" width="64" height="64" /><div><span>האובייקט בזיכרון</span><strong id="ef-memory-name">נורי</strong><code id="ef-tracking">ללא מעקב</code></div></div>
+            <div class="save-bridge" id="save-bridge"><span>SaveChangesAsync</span></div>
+            <div class="database-panel"><h4>מסד SQLite · Animals</h4><p id="ef-no-table">הטבלה עדיין לא נוצרה.</p><div id="ef-table-wrap" hidden><table><thead><tr><th class="english">Id</th><th class="english">Name</th></tr></thead><tbody id="ef-rows"></tbody></table><p id="ef-empty">הטבלה קיימת, אך אין בה רשומות.</p></div></div>
+          </div>
+          <div class="code-panel"><h3>צעד אחד בכל פעם</h3><p>נורי כבר נוצר בזיכרון. בחרו פעולה ונבאו מה יהיה מספר הרשומות אחרי הביצוע.</p>
+            <form id="ef-task" data-interactive><label for="ef-action">הפעולה הבאה</label><select id="ef-action" class="english"><option value="migration">migrations add InitialAnimals</option><option value="update">database update</option><option value="add">db.Animals.Add(animal)</option><option value="save">await db.SaveChangesAsync()</option><option value="rename">animal.Name = …</option></select><label for="ef-prediction">כמה רשומות יהיו במסד?</label><input id="ef-prediction" type="number" min="0" max="1" required /><button>ביצוע ובדיקת הניבוי</button></form>
+            <p class="feedback" id="ef-feedback" role="status">התחילו ביצירת מיגרציה. נסו גם לשמור לפני יצירת הטבלה.</p><button id="ef-reset" class="quiet" data-interactive>איפוס הניסוי</button>
+            <details><summary>קוד השמירה ב־C#</summary><Code code={saveCode} lang="csharp" /></details>
+          </div>
+        </div>
+        <p class="notice">כדי להשלים: צרו את הטבלה, הוסיפו ושמרו את נורי; שנו את שמו ובדקו שהרשומה עדיין מחזיקה בשם הקודם; שמרו שוב. בתצוגה מוצגות רק עמודות Id ו־Name מתוך מודל Animal.</p>
+        <p><a href={site('/taba/15-ef-sqlite/')}>חזרה לשיעור 15: מיישמים בפרויקט</a></p><a class="continue-link" href="#navigation">ממשיכים: מחברים בין חיה למטפל</a>
+      </section>
+
+      <section id="navigation" class="station" aria-labelledby="navigation-title">
+        <div class="station-heading"><span class="station-index">05</span><div><p class="eyebrow">קשר במסד, הפניה בקוד</p><h2 id="navigation-title">מספר המטפל אינו המטפל</h2></div><span class="tag">KeeperId ≠ Keeper</span></div>
+        <p class="lead"><code>KeeperId</code> הוא ערך המפתח הזר שנשמר בשורת החיה. <code>Keeper</code> היא תכונת ניווט: הפניה לעצם מסוג Keeper. שם המטפל נמצא ברשומת המטפל.</p>
+        <div class="comparison"><div><h3>הקשר במחלקה</h3><Code code={navClass} lang="csharp" /></div><div><h3>טוענים גם את המטפל</h3><Code code={navQuery} lang="csharp" /></div></div>
+        <div id="navigation-scene" class="relationship-scene" data-swipe-ignore>
+          <div class="relationship-tables"><div><h3>Animals</h3><table><thead><tr><th>Id</th><th>Name</th><th>KeeperId</th></tr></thead><tbody><tr id="nav-nori-row"><td>1</td><td>נורי</td><td id="nav-fk">1</td></tr><tr id="nav-luna-row"><td>2</td><td>לונה</td><td>1</td></tr></tbody></table></div><div class="relationship-wire" aria-hidden="true"><svg viewBox="0 0 120 100"><path id="relation-nori" d="M0 25 C60 25 60 25 120 25" /><path id="relation-luna" d="M0 75 C60 75 60 25 120 25" /></svg><span>מפתח זר</span></div><div><h3>Keepers</h3><table><thead><tr><th>Id</th><th>Name</th></tr></thead><tbody><tr data-keeper="1"><td>1</td><td>צוות המקלט</td></tr><tr data-keeper="2"><td>2</td><td>דנה</td></tr></tbody></table></div></div>
+          <div class="navigation-controls" data-interactive><form id="navigation-task"><label for="nav-key">השיוך של נורי במסד (נתוני הניסוי)</label><select id="nav-key"><option value="1">KeeperId = 1</option><option value="2">KeeperId = 2</option><option value="null">KeeperId = null</option></select><label class="checkbox"><input id="nav-include" type="checkbox" /> הוספת Include לשאילתה</label><label for="nav-prediction">נבאו: איזה ערך יהיה ב־animal.Keeper?</label><select id="nav-prediction"><option value="">בחרו ניבוי</option><option value="null">null</option><option value="1">עצם של צוות המקלט</option><option value="2">עצם של דנה</option></select><button>טעינה בהקשר חדש</button></form><div class="loaded-object"><span class="tag">האובייקט שנטען</span><pre class="code-window"><code id="nav-object">KeeperId = 1
+Keeper = null</code></pre><p id="nav-feedback" class="feedback" role="status">יש מפתח זר, אך המטפל עדיין לא נטען.</p></div></div>
+        </div>
+        <div class="notice"><strong>ללא שיוך ≠ ללא טעינה</strong><p>בניסוי כל לחיצה משתמשת ב־DbContext חדש, ב־<code>AsNoTracking</code> וללא lazy loading. בלי <code>Include</code>, עצם המטפל לא נטען כאן; עצם הקריאה בתכונה לא שולחת שאילתה. כש־<code>KeeperId</code> הוא null, אין שיוך גם אם ביקשנו Include.</p></div>
+        <p>שתי חיות יכולות להפנות לאותה רשומה במסד. זה לא מבטיח ששאילתת <code>AsNoTracking</code> תיצור עבורן את אותו מופע Keeper בזיכרון. הקווים כאן מחברים <strong>רשומות ומפתחות</strong>.</p>
+        <p>בשיעור 19 מותר לחיות ישנות להיות ללא שיוך במסד, ובטופס נדרשת בחירה. המטפל הוא אדם או צוות במקלט — הוא אינו חשבון הכניסה של המשתמש.</p>
+        <p class="notice">כדי להשלים את התחנה: נבאו טעינה עם שיוך ללא Include, טעינה עם שיוך ועם Include, וטעינה ללא שיוך.</p>
+        <p><a href={site('/taba/19-keepers-animals/')}>חזרה לשיעור 19: מטפל וחיות</a></p>
+      </section>
+
+      <section id="transfer" class="station finale" aria-labelledby="transfer-title">
+        <p class="eyebrow">יוצאים מהמעבדה עם משהו ביד</p><h2 id="transfer-title">עכשיו אתם כותבים ומסבירים</h2>
+        <div class="final-grid"><article><h3>על דף · בלי קיצורים</h3><p>תרגיל מקורי בסגנון בגרות, לתרגול לקראת 899371 ו־899271:</p><ol><li>כתבו מחלקת <code>Animal</code> עם שדה פרטי <code>int energy</code>, בנאי שמקבל ערך התחלתי, ופעולות מלאות <code>GetEnergy</code> ו־<code>SetEnergy</code>.</li><li>כתבו Main שיוצר שני עצמים, משנה רק אחד ומדפיס את האנרגיה של שניהם.</li><li>הוסיפו הפניה נוספת לעצם הראשון. הסבירו מה משתנה כשמפעילים דרכה setter.</li><li>הסבירו: מה מוחזר מה־getter? מדוע ה־setter הוא void?</li></ol><p>בפתרון הזה השתמשו במתודות ובגופים מלאים. אין להשתמש בתכונות אוטומטיות.</p></article><article><h3>ב־Visual Studio · בידיים שלכם</h3><ol><li>הורידו והתקינו את <a href={site('/cs/gs.snippet')}>gs המלא</a>. ודאו שהתוצאה מכילה סוגריים מסולסלים ו־<code>return</code>.</li><li>בתוך מחלקה, כתבו <kbd>gs</kbd> <kbd>Tab</kbd> <kbd>Tab</kbd>. צרו את <code>energy</code>, <code>GetEnergy</code> ו־<code>SetEnergy</code>, ללא העתקה.</li><li>במחלקת תרגול נפרדת, השתמשו ב־<code>propfull</code> ל־Age והוסיפו בדיקת גיל.</li><li>השתמשו ב־<code>prop</code> ל־Name. החליפו את הטיפוס ל־string והוסיפו <code>= "";</code>. כתבו קריאה והשמה לתכונה.</li><li>הסבירו במילים שלכם: מתי נוח prop, ומתי הקיצור הזה יאבד התנהגות?</li></ol></article></div>
+        <details><summary>בדיקה עצמית: דוגמה מלאה לתרגיל הידני</summary><Code code={`public class Animal
+{
+    private int energy;
+    public Animal(int energy)
+    {
+        this.energy = energy;
+    }
+    public int GetEnergy()
+    {
+        return energy;
+    }
+    public void SetEnergy(int value)
+    {
+        energy = value;
+    }
+}
+public class Program
+{
+    public static void Main()
+    {
+        Animal first = new Animal(3);
+        Animal second = new Animal(8);
+        first.SetEnergy(5);
+        Console.WriteLine(first.GetEnergy());  // 5
+        Console.WriteLine(second.GetEnergy()); // 8
+        Animal alias = first;
+        alias.SetEnergy(9);
+        Console.WriteLine(first.GetEnergy());  // 9
+    }
+}`} lang="csharp" /></details>
+        <div class="return-links"><a href={site('/taba/13-animal-model/')}>13 · בונים Animal</a><a href={site('/taba/15-ef-sqlite/')}>15 · שומרים נתונים</a><a href={site('/taba/19-keepers-animals/')}>19 · יוצרים קשרים</a><a href={site('/cs3e/Objects_02_BuildingClasses/')}>חלק ג · בניית מחלקות</a></div>
+      </section>
+    </main>
+    <footer><span>יסודות · מעבדת האובייקטים</span><a href="https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/properties">תכונות ב־C#</a><a href="https://learn.microsoft.com/en-us/ef/core/modeling/relationships/navigations">תכונות ניווט ב־EF Core</a><a href="#main">חזרה לראש המעבדה</a></footer>
+    <script src="../scripts/object-lab.ts"></script>
+  </body>
+</html>

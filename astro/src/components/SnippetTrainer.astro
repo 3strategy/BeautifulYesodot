@@ -1,0 +1,25 @@
+---
+import { expandSnippet, propertyTemplates, type SnippetKind } from '../lib/object-lab';
+const { kind, gsTemplate = '', independent = false } = Astro.props as { kind: SnippetKind; gsTemplate?: string; independent?: boolean };
+const template = kind === 'gs' ? gsTemplate : propertyTemplates[kind];
+const defaults = kind === 'gs' ? { type: 'int', field: 'guy1', name: 'Guy1' } : { type: 'int', field: 'myVar', name: 'MyProperty' };
+const trainerId = `${kind}-${independent ? 'solo' : 'guided'}`;
+---
+<div class="snippet-trainer" data-snippet={kind} data-template={template} data-independent={String(independent)} data-swipe-ignore>
+  <div class="panel-heading"><h3>{independent ? 'עכשיו בלי רמזים' : <>מקלידים <code>{kind}</code></>}</h3><span class="tag">{independent ? 'ביצוע עצמאי' : 'תרגול מקלדת'}</span></div>
+  <p class="snippet-task">{independent ? <>צרו שדה <code>int energy</code> ופעולות <code>GetEnergy</code> ו־<code>SetEnergy</code>.</> : kind === 'gs' ? <>צרו שדה <code>int age</code> ופעולות <code>GetAge</code> ו־<code>SetAge</code>.</> : kind === 'propfull' ? <>צרו שדה <code>int age</code> ותכונה מלאה <code>Age</code>.</> : <>צרו תכונה אוטומטית <code>int Age</code>.</>}</p>
+  <p class="hint">מקמו את הסמן בתוך המחלקה, מחוץ לפעולות. הקלידו את הקיצור ואז לחצו <kbd>Tab</kbd> פעמיים. השלימו כל שדה וסיימו ב־<kbd>Enter</kbd>. <kbd>Esc</kbd> משחרר את המקלדת.</p>
+  <div class="trainer-surface" data-interactive>
+    <label for={`${trainerId}-input`} data-slot-label>הקלידו את הקיצור</label>
+    <input id={`${trainerId}-input`} class="snippet-input english" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby={`${trainerId}-status`} />
+    <div class="button-row">
+      <button type="button" data-snippet-key="Tab" class="key-button">Tab</button>
+      <button type="button" data-snippet-key="Enter" class="key-button">Enter</button>
+      <button type="button" data-snippet-key="Escape" class="quiet">שחרור מקלדת · Esc</button>
+      <button type="button" data-snippet-reset class="quiet">התחלה מחדש</button>
+    </div>
+  </div>
+  <pre class="code-window"><code data-snippet-code>{expandSnippet(template, defaults)}</code></pre>
+  <p id={`${trainerId}-status`} class="feedback" data-snippet-status role="status">לפניכם צורת הקוד שהקיצור יוצר. התחילו להקליד כדי לתרגל.</p>
+  <div class="button-row" data-interactive><button type="button" data-snippet-check>בדיקת הביצוע</button><button type="button" data-copy-snippet class="quiet">העתקת הקוד</button></div>
+</div>
