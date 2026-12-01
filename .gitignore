@@ -1,5 +1,8 @@
 # project
 _site
+node_modules/
+/astro/.astro/
+/labs/
 test-results/
 .sass-cache
 .vagrant

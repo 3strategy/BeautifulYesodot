@@ -689,6 +689,7 @@ exclude:
   - AGENTS.md
   - test-results/
   - mdx/
+  - astro/
   - CHANGELOG.md
   - CNAME
   - Gemfile

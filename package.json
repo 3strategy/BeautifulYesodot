@@ -1,5 +1,13 @@
 {
   "devDependencies": {
-    "@playwright/test": "^1.61.1"
+    "@astrojs/mdx": "8.1.6",
+    "@playwright/test": "^1.61.1",
+    "astro": "7.4.13"
+  },
+  "scripts": {
+    "build:astro": "astro build --root astro",
+    "dev:astro": "astro dev --root astro",
+    "build": "npm run build:astro && bundle exec jekyll build",
+    "serve": "npm run build:astro && bundle exec jekyll serve"
   }
 }
