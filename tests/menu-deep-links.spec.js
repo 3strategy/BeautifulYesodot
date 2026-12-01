@@ -220,7 +220,7 @@ test('the course selector opens the five Yesodot course pages with submission li
     const submission = page.getByRole('link', { name: 'הגשת מטלות ב־CodeClassroom' });
     await expect(submission).toHaveAttribute('href', 'https://codeclassroom.io/');
     await expect(submission.locator('img')).not.toHaveJSProperty('naturalWidth', 0);
-    await expect(page.locator('footer').getByRole('link', { name: 'CodeClassroom.io' }))
+    await expect(page.locator('footer').getByRole('link', { name: 'CodeClassroom', exact: true }))
       .toHaveAttribute('href', 'https://codeclassroom.io/');
   }
 });

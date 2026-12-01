@@ -26,3 +26,16 @@ The browser tests use unpublished C# examples in Yesodot's own layout. Compariso
 keep their panels side by side at all widths; ordinary `before-after` content
 still uses the existing responsive layout. The prose highlighter now skips
 Liquid code blocks. No navigation or shared JavaScript was replaced.
+
+## Astro lessons in the shared layout — 1 December 2026
+
+Ported the `AstroLessons` generator from Mivney and Math, preserving Mivney's
+`data-menu-set` support and Math's document direction. The combined build wraps
+marked Astro lessons in Yesodot's existing `base` layout; the Astro development
+build keeps its standalone header. The object lab selects Taba, scopes its CSS,
+and offsets its stage navigation below the fixed site navbar. Its `data-title`
+provides a plain title when the illustrated heading includes a line break.
+
+No shared navbar or menu-selection JavaScript was replaced: Yesodot retains its
+configured empty menus, course links, search placement, and details controls.
+The workflow checks for the navbar in the generated lesson before uploading.

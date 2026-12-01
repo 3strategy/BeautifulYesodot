@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
-const root = path.resolve(__dirname, '../_site');
+const root = process.env.ASTRO_SITE_DIR || path.resolve(__dirname, '../_site');
 let server, base;
 test.beforeAll(async () => {
   server = http.createServer((req, res) => {
@@ -135,7 +135,7 @@ test('desktop has code left, objects right, working assets and return links', as
   expect(code.x).toBeLessThan(objects.x); expect(code.y).toBe(objects.y);
   const broken = await page.locator('img').evaluateAll(images => images.filter(img => !img.complete || img.naturalWidth === 0).map(img => img.src));
   expect(broken).toEqual([]);
-  for (const href of await page.locator('a[href^="/"]').evaluateAll(links => [...new Set(links.map(link => link.getAttribute('href').split('#')[0]))])) expect((await request.get(base + href)).status(), href).toBe(200);
+  for (const href of await page.locator('.object-lab a[href^="/"]').evaluateAll(links => [...new Set(links.map(link => link.getAttribute('href').split('#')[0]))])) expect((await request.get(base + href)).status(), href).toBe(200);
   expect(errors).toEqual([]);
   await page.locator('#object-scene').screenshot({ path: testInfo.outputPath('object-lab-objects.png') });
 });

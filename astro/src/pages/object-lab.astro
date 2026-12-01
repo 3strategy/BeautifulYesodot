@@ -8,6 +8,7 @@ import '../styles/object-lab.css';
 const gsTemplate = snippetTemplate(gsXml);
 const root = import.meta.env.BASE_URL.replace(/\/labs\/?$/, '');
 const site = (url: string) => `${root}${url}`;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 const stages = [['objects', 'עצמים'], ['gs', 'Get / Set'], ['properties', 'תכונות'], ['ef', 'שמירה'], ['navigation', 'קשרים']];
 const fullName = expandSnippet(gsTemplate, { type: 'string', field: 'name', name: 'Name' });
 const fullProperty = `private string name = "";
@@ -88,15 +89,17 @@ Console.WriteLine(animal.Keeper?.Name ?? "טרם שויך מטפל");`;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="מסע אינטראקטיבי: עצמים, הקיצור gs, פעולות Get ו־Set, תכונות C# וקשרים ב־EF Core." />
+    {canonical && <link rel="canonical" href={canonical.href} />}
     <title>מעבדת האובייקטים | יסודות · Taba</title>
   </head>
   <body>
+    <div class="object-lab" dir="rtl">
     <a class="skip-link" href="#main">דילוג לתוכן</a>
-    <header class="site-header">
+    <header class="site-header" data-standalone-header>
       <a class="brand" href={site('/taba/00-student-roadmap/')}><span class="brand-symbol" aria-hidden="true">{'{ }'}</span> יסודות <span class="brand-divider">/</span> המעבדה</a>
       <a href={site('/cs3e/Objects_02_BuildingClasses/')}>חזרה לבניית מחלקות</a>
     </header>
-    <main id="main">
+    <main id="main" data-lab-lesson data-menu-set="taba" data-title="מעבדת האובייקטים" dir="rtl">
       <section class="hero" aria-labelledby="lab-title">
         <div class="hero-copy">
           <p class="eyebrow">TABA × חלק ג · לומדים דרך הקוד</p>
@@ -271,6 +274,7 @@ public class Program
       </section>
     </main>
     <footer><span>יסודות · מעבדת האובייקטים</span><a href="https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/properties">תכונות ב־C#</a><a href="https://learn.microsoft.com/en-us/ef/core/modeling/relationships/navigations">תכונות ניווט ב־EF Core</a><a href="#main">חזרה לראש המעבדה</a></footer>
+    </div>
     <script src="../scripts/object-lab.ts"></script>
   </body>
 </html>

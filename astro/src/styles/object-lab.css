@@ -1,4 +1,4 @@
-:root {
+.object-lab {
   color-scheme:light;
   --ink:#16363c;
   --muted:#4e686d;
@@ -12,30 +12,78 @@
   --type:#8bdded;
   --member:#d8bcfa
 }
-* {
+.object-lab,.object-lab * {
   box-sizing:border-box
 }
-html {
+html:has(.object-lab) {
+  --object-lab-top-offset:0rem;
   scroll-behavior:smooth;
-  scroll-padding-top:7rem
+  scroll-padding-top:calc(var(--object-lab-top-offset) + 7rem)
 }
-body {
+html:has(.navbar-custom):has(.object-lab) {
+  --object-lab-top-offset:var(--navbar-height,3.125rem)
+}
+body:has(> .object-lab > [data-standalone-header]) {
+  margin:0
+}
+.navbar-custom ~ .object-lab {
+  padding-block-start:var(--object-lab-top-offset)
+}
+.object-lab {
   margin:0;
   background:var(--paper);
   color:var(--ink);
-  font:1.05rem/1.75 'Segoe UI',Arial,sans-serif
+  font:1.05rem/1.75 'Segoe UI',Arial,sans-serif;
+  text-align:start;
+  flex:1
 }
-button,input,select {
+/* Keep shared theme element rules out of the illustrated lesson. */
+.object-lab strong {
+  color:inherit
+}
+.object-lab :is(h1,h2,h3,h4) {
+  font-family:inherit;
+  font-weight:700
+}
+.object-lab :is(ul,ol) {
+  display:block
+}
+.object-lab code {
+  color:inherit!important;
+  background-color:transparent!important;
+  padding:0
+}
+.object-lab :is(p,li,td) code {
+  background-color:#e4efeb!important
+}
+.object-lab table {
+  display:table;
+  font-size:inherit
+}
+.object-lab tr,.object-lab tr:nth-child(2n) {
+  background:transparent;
+  border:0
+}
+.object-lab td,.object-lab th {
+  border:0;
+  border-bottom:1px solid var(--line);
+  border-color:var(--line)!important
+}
+.object-lab footer {
+  border:0;
+  background:transparent
+}
+.object-lab button,.object-lab input,.object-lab select {
   font:inherit
 }
-a {
+.object-lab a {
   color:#06685e;
   text-underline-offset:.25em
 }
-a:hover {
+.object-lab a:hover {
   color:#02483f
 }
-button,.button {
+.object-lab button,.object-lab .button {
   cursor:pointer;
   border:1px solid transparent;
   border-radius:.65rem;
@@ -47,23 +95,23 @@ button,.button {
   display:inline-block;
   line-height:1.6
 }
-button:hover,.button:hover {
+.object-lab button:hover,.object-lab .button:hover {
   background:#075e55;
   color:white
 }
-button:disabled {
+.object-lab button:disabled {
   opacity:.5;
   cursor:default
 }
-button.quiet {
+.object-lab button.quiet {
   background:transparent;
   border-color:var(--line);
   color:var(--ink)
 }
-button.quiet:hover {
+.object-lab button.quiet:hover {
   background:#e5efec
 }
-input,select {
+.object-lab input,.object-lab select {
   max-width:100%;
   min-width:0;
   border:1px solid #9cb5b2;
@@ -72,74 +120,75 @@ input,select {
   color:var(--ink);
   background:#fff
 }
-select {
+.object-lab select {
   appearance:none;
   padding-inline-end:2rem;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='m5 7 4 4 4-4' fill='none' stroke='%2316363c' stroke-width='1.5'/%3E%3C/svg%3E");
   background-repeat:no-repeat;
   background-position:left .5rem center
 }
-.english select,select.english {
+.object-lab .english select,.object-lab select.english {
   background-position:right .5rem center
 }
-label {
+.object-lab label {
   display:block;
   font-weight:600
 }
-label input,label select {
+.object-lab label input,.object-lab label select {
   display:block;
   width:100%;
   margin-top:.35rem
 }
-input[type=number] {
+.object-lab input[type=number] {
   width:7rem;
   direction:ltr;
   text-align:left
 }
-input[type=checkbox] {
+.object-lab input[type=checkbox] {
   width:1.2em;
   height:1.2em
 }
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible {
+.object-lab button:focus-visible,.object-lab a:focus-visible,.object-lab input:focus-visible,.object-lab select:focus-visible,.object-lab summary:focus-visible {
   outline:3px solid #d57325;
   outline-offset:4px
 }
-h1,h2,h3,h4,p {
+.object-lab h1,.object-lab h2,.object-lab h3,.object-lab h4,.object-lab p {
   margin-top:0
 }
-h1,h2,h3,h4 {
+.object-lab h1,.object-lab h2,.object-lab h3,.object-lab h4 {
   line-height:1.3
 }
-h2 {
+.object-lab h2 {
   font-size:clamp(1.8rem,3.3vw,2.65rem);
   letter-spacing:-.035em;
   margin-bottom:.4rem
 }
-h3 {
+.object-lab h3 {
   font-size:1.2rem
 }
-h4 {
+.object-lab h4 {
   font-size:1.05rem
 }
-p {
-  margin-bottom:1rem
+.object-lab p {
+  margin-bottom:1rem;
+  line-height:inherit
 }
-code,kbd,pre,.english {
+.object-lab code,.object-lab kbd,.object-lab pre,.object-lab .english {
   direction:ltr;
   unicode-bidi:isolate
 }
-code,kbd,pre {
+.object-lab code,.object-lab kbd,.object-lab pre {
   font-family:Consolas,'Cascadia Code',monospace
 }
-code {
+.object-lab code {
   font-size:.95em
 }
-p code,li code,td code {
+.object-lab p code,.object-lab li code,.object-lab td code {
   background:#e4efeb;
   padding:.05em .25em;
   border-radius:.2em
 }
-pre {
+.object-lab pre {
   white-space:pre;
   overflow:auto;
   text-align:left;
@@ -150,11 +199,11 @@ pre {
   margin:.75rem 0 1rem;
   tab-size:4
 }
-pre code {
+.object-lab pre code {
   font-size:inherit;
   background:transparent
 }
-kbd {
+.object-lab kbd {
   background:#fff;
   border:1px solid #aabdb9;
   border-bottom-width:3px;
@@ -163,49 +212,51 @@ kbd {
   color:var(--ink);
   white-space:nowrap
 }
-summary {
+.object-lab summary {
   cursor:pointer;
   font-weight:650;
+  font-size:1em;
+  line-height:inherit;
   padding:.7rem 0
 }
-details {
+.object-lab details {
   border-top:1px solid var(--line);
   margin:1rem 0
 }
-details[open]>summary {
+.object-lab details[open]>summary {
   margin-bottom:.65rem
 }
-table {
+.object-lab table {
   border-collapse:collapse;
   width:100%;
   background:white
 }
-th,td {
+.object-lab th,.object-lab td {
   text-align:right;
   padding:.6rem .8rem;
   border-bottom:1px solid var(--line)
 }
-th {
+.object-lab th {
   font-weight:600;
   color:var(--muted);
   font-size:.9rem
 }
-td {
+.object-lab td {
   font-size:1rem
 }
-ol {
+.object-lab ol {
   padding-inline-start:1.5rem
 }
-li {
+.object-lab li {
   margin:.7rem 0
 }
-section {
+.object-lab section {
   scroll-margin-top:1rem
 }
-[hidden] {
+.object-lab [hidden] {
   display:none!important
 }
-.sr-only {
+.object-lab .sr-only {
   position:absolute;
   width:1px;
   height:1px;
@@ -216,24 +267,25 @@ section {
   white-space:nowrap;
   border:0
 }
-.english {
-  text-align:left
+.object-lab .english {
+  text-align:left;
+  padding-inline-start:0
 }
-.skip-link {
+.object-lab .skip-link {
   position:absolute;
   top:-6rem;
   right:1rem;
-  z-index:20;
+  z-index:1100;
   background:white;
   padding:1rem
 }
-.skip-link:focus {
+.object-lab .skip-link:focus {
   top:1rem
 }
-html:not(.js) [data-interactive] {
+html:not(.js) .object-lab [data-interactive] {
   display:none!important
 }
-.site-header {
+.object-lab .site-header {
   height:5rem;
   max-width:86rem;
   margin:auto;
@@ -243,10 +295,10 @@ html:not(.js) [data-interactive] {
   justify-content:space-between;
   gap:1rem
 }
-.site-header a {
+.object-lab .site-header a {
   text-decoration:none
 }
-.brand {
+.object-lab .brand {
   display:flex;
   align-items:center;
   gap:.8rem;
@@ -254,7 +306,7 @@ html:not(.js) [data-interactive] {
   font-size:1.1rem;
   color:var(--ink)
 }
-.brand-symbol {
+.object-lab .brand-symbol {
   background:var(--ink);
   color:var(--mint);
   border-radius:.6rem;
@@ -262,54 +314,54 @@ html:not(.js) [data-interactive] {
   font-family:monospace;
   direction:ltr
 }
-.brand-divider {
+.object-lab .brand-divider {
   color:#95aaa6
 }
-.site-header>a:last-child {
+.object-lab .site-header>a:last-child {
   font-size:.95rem
 }
-main {
+.object-lab main {
   max-width:86rem;
   padding:0 3rem;
   margin:auto
 }
-.hero {
+.object-lab .hero {
   display:grid;
   grid-template-columns:1.12fr 1fr;
   align-items:center;
   gap:3rem;
   padding:4rem 0 4.5rem
 }
-.eyebrow {
+.object-lab .eyebrow {
   font-size:.86rem;
   letter-spacing:.065em;
   font-weight:700;
   color:var(--teal);
   margin-bottom:1rem
 }
-.hero h1 {
+.object-lab .hero h1 {
   font-size:clamp(3.2rem,6.2vw,6rem);
   line-height:1.08;
   letter-spacing:-.06em;
   margin:0 0 1.5rem
 }
-.hero h1 span {
+.object-lab .hero h1 span {
   color:var(--teal)
 }
-.hero-description {
+.object-lab .hero-description {
   font-size:1.2rem;
   line-height:1.9;
   color:var(--muted)
 }
-.hero-start {
+.object-lab .hero-start {
   padding:.8rem 1.6rem
 }
-.hero-meta {
+.object-lab .hero-meta {
   font-size:.88rem;
   color:var(--muted);
   margin:1rem 0 0
 }
-.hero-scene {
+.object-lab .hero-scene {
   background:var(--ink);
   color:white;
   border-radius:1.6rem;
@@ -320,7 +372,7 @@ main {
   box-shadow:0 1.5rem 3rem #16363c14;
   transform:rotate(-2deg)
 }
-.blueprint {
+.object-lab .blueprint {
   max-width:17rem;
   border:1px dashed #8ed0b9;
   border-radius:.8rem;
@@ -330,18 +382,18 @@ main {
   padding:1rem 1.3rem;
   background:#163e44
 }
-.blueprint>span {
+.object-lab .blueprint>span {
   display:block;
   color:#c3dfd7;
   font-size:.85rem;
   direction:rtl;
   text-align:right
 }
-.blueprint>code {
+.object-lab .blueprint>code {
   font-size:1.5rem;
   color:var(--mint)
 }
-.blueprint-fields {
+.object-lab .blueprint-fields {
   display:flex;
   gap:1rem;
   color:var(--field);
@@ -349,7 +401,7 @@ main {
   font-size:1rem;
   margin-top:.6rem
 }
-.branch-lines {
+.object-lab .branch-lines {
   display:block;
   width:100%;
   height:3rem;
@@ -357,12 +409,12 @@ main {
   stroke:#7db2a3;
   stroke-width:1.5
 }
-.hero-animals {
+.object-lab .hero-animals {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:1.3rem
 }
-.mini-animal {
+.object-lab .mini-animal {
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -371,17 +423,17 @@ main {
   color:var(--ink);
   padding:1rem
 }
-.mini-animal strong {
+.object-lab .mini-animal strong {
   font-size:1.3rem
 }
-.mini-animal span {
+.object-lab .mini-animal span {
   font-size:.85rem;
   color:var(--muted)
 }
-.luna img {
+.object-lab .luna img {
   filter:hue-rotate(160deg) saturate(.7)
 }
-.scene-caption {
+.object-lab .scene-caption {
   font-size:.9rem;
   color:var(--muted);
   display:block;
@@ -389,12 +441,12 @@ main {
   margin-top:1.2rem;
   margin-bottom:0
 }
-.hero-scene>.scene-caption {
+.object-lab .hero-scene>.scene-caption {
   color:#d0e5df
 }
-.stage-nav {
+.object-lab .stage-nav {
   position:sticky;
-  top:0;
+  top:var(--object-lab-top-offset);
   z-index:5;
   display:flex;
   gap:.4rem;
@@ -407,7 +459,7 @@ main {
   box-shadow:0 .3rem 1rem #173e3b08;
   overflow-x:auto
 }
-.stage-nav a {
+.object-lab .stage-nav a {
   display:flex;
   align-items:center;
   gap:.5rem;
@@ -418,29 +470,29 @@ main {
   color:var(--muted);
   font-weight:650
 }
-.stage-nav a>span:first-child {
+.object-lab .stage-nav a>span:first-child {
   font:.85rem monospace;
   color:#708c83
 }
-.stage-nav a[aria-current=step] {
+.object-lab .stage-nav a[aria-current=step] {
   background:var(--ink);
   color:white
 }
-.stage-nav a[aria-current=step]>span:first-child {
+.object-lab .stage-nav a[aria-current=step]>span:first-child {
   color:var(--mint)
 }
-.stage-nav a.complete .stage-tick::after {
+.object-lab .stage-nav a.complete .stage-tick::after {
   content:'✓';
   color:#08795c
 }
-.progress-label {
+.object-lab .progress-label {
   font-size:.85rem;
   white-space:nowrap;
   margin-inline-start:auto;
   padding:0 .7rem;
   color:var(--muted)
 }
-.intro-note {
+.object-lab .intro-note {
   display:flex;
   align-items:center;
   gap:1rem;
@@ -448,31 +500,31 @@ main {
   color:var(--muted);
   font-size:.95rem
 }
-.intro-note p {
+.object-lab .intro-note p {
   margin:0
 }
-.intro-note button {
+.object-lab .intro-note button {
   flex-shrink:0;
   font-size:.85rem
 }
-.station {
+.object-lab .station {
   padding:3.5rem 0;
   border-bottom:1px solid var(--line)
 }
-.station-heading {
+.object-lab .station-heading {
   display:flex;
   align-items:center;
   gap:1.2rem;
   margin-bottom:1.3rem
 }
-.station-heading .eyebrow {
+.object-lab .station-heading .eyebrow {
   margin-bottom:.4rem
 }
-.station-heading>.tag {
+.object-lab .station-heading>.tag {
   margin-inline-start:auto;
   white-space:nowrap
 }
-.station-index {
+.object-lab .station-index {
   font:1rem monospace;
   display:grid;
   place-items:center;
@@ -483,7 +535,7 @@ main {
   flex-shrink:0;
   color:var(--teal)
 }
-.tag {
+.object-lab .tag {
   display:inline-block;
   font-size:.8rem;
   padding:.2rem .65rem;
@@ -492,27 +544,27 @@ main {
   color:var(--muted);
   font-weight:550
 }
-.tag.required {
+.object-lab .tag.required {
   background:#e3f5e8;
   color:#175a3f;
   border-color:#b7d6bf
 }
-.lead {
+.object-lab .lead {
   font-size:1.12rem;
   color:var(--muted);
   max-width:65rem
 }
-.panel-heading {
+.object-lab .panel-heading {
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:.7rem;
   margin-bottom:1.2rem
 }
-.panel-heading h3 {
+.object-lab .panel-heading h3 {
   margin:0
 }
-.lab-scene {
+.object-lab .lab-scene {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:0;
@@ -522,24 +574,24 @@ main {
   overflow:hidden;
   margin:1.8rem 0
 }
-.visual-panel,.code-panel {
+.object-lab .visual-panel,.object-lab .code-panel {
   min-width:0;
   padding:1.8rem
 }
-.visual-panel {
+.object-lab .visual-panel {
   background:linear-gradient(145deg,#f1f9f3,#e4f1ed)
 }
-.code-panel {
+.object-lab .code-panel {
   background:white;
   border-inline-start:1px solid var(--line)
 }
-.animal-pair {
+.object-lab .animal-pair {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:1rem;
   padding-top:1rem
 }
-.animal-card {
+.object-lab .animal-card {
   border:2px solid transparent;
   border-radius:1rem;
   background:white;
@@ -548,16 +600,16 @@ main {
   transition:border-color .2s,transform .2s;
   min-width:0
 }
-.animal-card.active {
+.object-lab .animal-card.active {
   border-color:var(--teal);
   transform:translateY(-.35rem);
   box-shadow:0 .5rem 1.6rem #087c7015
 }
-.animal-card h4 {
+.object-lab .animal-card h4 {
   font-size:1.5rem;
   margin:.25rem 0
 }
-.object-ref {
+.object-lab .object-ref {
   display:flex;
   justify-content:space-between;
   gap:.4rem;
@@ -565,65 +617,65 @@ main {
   color:var(--muted);
   margin-bottom:1rem
 }
-.object-ref code {
+.object-lab .object-ref code {
   font-size:.9rem
 }
-.animal-card img {
+.object-lab .animal-card img {
   max-width:85%;
   height:auto
 }
-.animal-card dl {
+.object-lab .animal-card dl {
   margin:1rem 0 0
 }
-.animal-card dt {
+.object-lab .animal-card dt {
   font-size:.85rem;
   color:var(--muted)
 }
-.animal-card dd {
+.object-lab .animal-card dd {
   font-size:2.4rem;
   font-weight:750;
   margin:0;
   color:var(--teal)
 }
-.alias-label {
+.object-lab .alias-label {
   background:#eee6fa;
   border-radius:.4rem;
   font-size:.8rem;
   margin-top:.7rem;
   padding:.3rem
 }
-.controls {
+.object-lab .controls {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:.8rem;
   font-size:.95rem
 }
-.code-window,.code-form {
+.object-lab .code-window,.object-lab .code-form {
   background:var(--code);
   color:#ebf5ef
 }
-.trace-code {
+.object-lab .trace-code {
   border-inline-start:3px solid var(--orange)
 }
-#object-method code>span {
+.object-lab #object-method code>span {
   display:block;
   min-height:1.6em
 }
-#object-method .executing {
+.object-lab #object-method .executing {
   background:#355657;
   border-radius:.2rem;
   box-shadow:-.5rem 0 0 #f8a85b
 }
-.prediction {
+.object-lab .prediction {
   margin:1rem 0
 }
-.prediction input {
+.object-lab .prediction input {
   margin:.5rem .5rem .5rem 0
 }
-.prediction button {
+.object-lab .prediction button {
   margin:.5rem
 }
-.feedback {
+.object-lab .feedback {
   padding:.8rem 1rem;
   background:#edf3f1;
   border-inline-start:3px solid #829e93;
@@ -631,36 +683,36 @@ main {
   font-size:.95rem;
   margin:1rem 0
 }
-.feedback.success {
+.object-lab .feedback.success {
   background:#e4f6eb;
   border-color:#238252
 }
-.feedback.error {
+.object-lab .feedback.error {
   background:#fff2e5;
   border-color:#c97b25
 }
-.button-row {
+.object-lab .button-row {
   display:flex;
   gap:.5rem;
   flex-wrap:wrap;
   margin:.75rem 0
 }
-.notice {
+.object-lab .notice {
   padding:1rem 1.3rem;
   background:#e5efeb;
   border-inline-start:4px solid var(--teal);
   border-radius:.3rem;
   margin:1.3rem 0
 }
-.notice p:last-child {
+.object-lab .notice p:last-child {
   margin-bottom:0
 }
-.continue-link {
+.object-lab .continue-link {
   font-weight:700;
   display:inline-block;
   margin-top:1rem
 }
-.manual-task {
+.object-lab .manual-task {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:2rem;
@@ -670,19 +722,19 @@ main {
   border-radius:1rem;
   margin:1.6rem 0
 }
-.manual-task>div,.manual-task>form {
+.object-lab .manual-task>div,.object-lab .manual-task>form {
   min-width:0
 }
-.code-form {
+.object-lab .code-form {
   padding:1.2rem;
   border-radius:.8rem;
   margin-bottom:1rem;
   line-height:1.8
 }
-.code-form label {
+.object-lab .code-form label {
   margin:.3rem 0 .3rem 1.1rem
 }
-.code-form input {
+.object-lab .code-form input {
   font-family:Consolas,monospace;
   font-size:1rem;
   background:#26444c;
@@ -691,16 +743,16 @@ main {
   width:100%;
   max-width:22rem
 }
-.code-form input::placeholder {
+.object-lab .code-form input::placeholder {
   color:#bbd0ce;
   font-family:'Segoe UI',Arial,sans-serif
 }
-.code-form .inline-field {
+.object-lab .code-form .inline-field {
   display:inline-block;
   margin:0;
   max-width:5rem
 }
-.snippet-trainer {
+.object-lab .snippet-trainer {
   background:white;
   border:1px solid var(--line);
   border-radius:1rem;
@@ -708,51 +760,51 @@ main {
   margin:1.5rem 0;
   min-width:0
 }
-.hint {
+.object-lab .hint {
   font-size:.95rem;
   color:var(--muted)
 }
-.trainer-surface {
+.object-lab .trainer-surface {
   padding:1rem;
   background:#eff5f3;
   border-radius:.6rem
 }
-.snippet-input {
+.object-lab .snippet-input {
   width:100%;
   max-width:24rem;
   display:block;
   margin:.5rem 0;
   font-family:Consolas,monospace
 }
-.key-button {
+.object-lab .key-button {
   background:#fff;
   color:var(--ink);
   border-color:#a7beb7;
   border-bottom-width:3px;
   min-width:4rem
 }
-.key-button:hover {
+.object-lab .key-button:hover {
   background:#e2eee7;
   color:var(--ink)
 }
-.token-type {
+.object-lab .token-type {
   color:var(--type)
 }
-.token-field {
+.object-lab .token-field {
   color:var(--field)
 }
-.token-name {
+.object-lab .token-name {
   color:var(--member)
 }
-.active-token {
+.object-lab .active-token {
   background:#365c61;
   outline:1px solid #8bbfc1;
   border-radius:.15rem
 }
-.snippet-trainer[data-independent=true] .hint {
+.object-lab .snippet-trainer[data-independent=true] .hint {
   display:none
 }
-.trivia {
+.object-lab .trivia {
   display:flex;
   gap:1rem;
   padding:1.4rem 1.8rem;
@@ -760,55 +812,55 @@ main {
   color:#e9fff0;
   border-radius:1rem
 }
-.trivia>span {
+.object-lab .trivia>span {
   font-size:2rem;
   color:var(--orange)
 }
-.trivia h3 {
+.object-lab .trivia h3 {
   margin-bottom:0
 }
-.trivia details {
+.object-lab .trivia details {
   border-color:#557d71;
   margin:.4rem 0
 }
-.trivia p:last-child {
+.object-lab .trivia p:last-child {
   margin:0
 }
-.comparison {
+.object-lab .comparison {
   display:grid;
   direction:ltr;
   grid-template-columns:1fr 1fr;
   gap:1.5rem;
   min-width:45rem
 }
-.comparison>div {
+.object-lab .comparison>div {
   direction:rtl;
   min-width:0
 }
-.station:has(>.comparison) {
+.object-lab .station:has(>.comparison) {
   overflow-x:clip
 }
-.station>.comparison,details>.comparison {
+.object-lab .station>.comparison,.object-lab details>.comparison {
   min-width:0
 }
-.station>.comparison>div,details>.comparison>div {
+.object-lab .station>.comparison>div,.object-lab details>.comparison>div {
   overflow:auto
 }
-.trainer-pair {
+.object-lab .trainer-pair {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:1.2rem
 }
-.trainer-pair .snippet-trainer {
+.object-lab .trainer-pair .snippet-trainer {
   margin:.5rem 0 1.5rem
 }
-.validation-cards {
+.object-lab .validation-cards {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:1rem;
   margin-bottom:1.5rem
 }
-.validation-cards article {
+.object-lab .validation-cards article {
   background:white;
   border-radius:.8rem;
   padding:1rem;
@@ -816,41 +868,41 @@ main {
   display:flex;
   flex-direction:column
 }
-.validation-cards strong {
+.object-lab .validation-cards strong {
   font-size:2.8rem;
   color:var(--teal)
 }
-.validation-cards article:last-child strong {
+.object-lab .validation-cards article:last-child strong {
   color:#9b5d20
 }
-#validation-task label,#ef-task label,#caller-task label,#navigation-task label {
+.object-lab #validation-task label,.object-lab #ef-task label,.object-lab #caller-task label,.object-lab #navigation-task label {
   margin:.6rem 0 .3rem
 }
-#validation-task button,#ef-task button,#caller-task button,#navigation-task button {
+.object-lab #validation-task button,.object-lab #ef-task button,.object-lab #caller-task button,.object-lab #navigation-task button {
   display:block;
   margin-top:1rem
 }
-#caller-task input {
+.object-lab #caller-task input {
   width:100%;
   font-family:Consolas,monospace
 }
-.ef-pipeline {
+.object-lab .ef-pipeline {
   display:flex;
   justify-content:center;
   gap:0;
   margin:1.8rem 0;
   flex-wrap:wrap
 }
-.ef-pipeline span {
+.object-lab .ef-pipeline span {
   border:1px solid #abc8bb;
   padding:.55rem 1.5rem;
   background:#f8fffb;
   position:relative
 }
-.ef-pipeline span+span {
+.object-lab .ef-pipeline span+span {
   border-inline-start:0
 }
-.memory-object {
+.object-lab .memory-object {
   display:flex;
   align-items:center;
   gap:1rem;
@@ -858,21 +910,21 @@ main {
   padding:1rem;
   border-radius:.7rem
 }
-.memory-object>div {
+.object-lab .memory-object>div {
   display:flex;
   flex-direction:column
 }
-.memory-object span {
+.object-lab .memory-object span {
   font-size:.85rem;
   color:var(--muted)
 }
-.memory-object strong {
+.object-lab .memory-object strong {
   font-size:1.5rem
 }
-.memory-object code {
+.object-lab .memory-object code {
   font-size:.85rem
 }
-.save-bridge {
+.object-lab .save-bridge {
   display:flex;
   justify-content:center;
   position:relative;
@@ -880,7 +932,7 @@ main {
   font: .9rem Consolas,monospace;
   direction:ltr
 }
-.save-bridge::before {
+.object-lab .save-bridge::before {
   content:'';
   position:absolute;
   top:0;
@@ -888,13 +940,13 @@ main {
   left:50%;
   border-left:2px dashed #9cbaad
 }
-.save-bridge span {
+.object-lab .save-bridge span {
   z-index:1;
   background:#eaf5ee;
   padding:.15rem .6rem;
   border-radius:.4rem
 }
-.save-bridge.saving::after {
+.object-lab .save-bridge.saving::after {
   content:'';
   width:.7rem;
   height:.7rem;
@@ -904,52 +956,52 @@ main {
   left:calc(50% - .35rem);
   animation:save-pulse .7s ease-in-out
 }
-.database-panel {
+.object-lab .database-panel {
   border:1px solid #a1b9b1;
   border-radius:.8rem;
   padding:1rem;
   background:#ffffffbd
 }
-.database-panel h4 {
+.object-lab .database-panel h4 {
   font-family:Consolas,monospace;
   margin-bottom:.5rem
 }
-.database-panel p {
+.object-lab .database-panel p {
   color:var(--muted);
   font-size:.9rem;
   margin:.5rem 0
 }
-.relationship-scene {
+.object-lab .relationship-scene {
   border:1px solid var(--line);
   border-radius:1rem;
   background:white;
   padding:1.6rem;
   margin:1.6rem 0
 }
-.relationship-tables {
+.object-lab .relationship-tables {
   direction:ltr;
   display:grid;
   grid-template-columns:1fr 7rem 1fr;
   align-items:center;
   gap:1rem
 }
-.relationship-tables>div {
+.object-lab .relationship-tables>div {
   min-width:0
 }
-.relationship-tables table {
+.object-lab .relationship-tables table {
   direction:ltr
 }
-.relationship-tables th,.relationship-tables td {
+.object-lab .relationship-tables th,.object-lab .relationship-tables td {
   text-align:left
 }
-.relationship-tables td:nth-child(2) {
+.object-lab .relationship-tables td:nth-child(2) {
   direction:rtl;
   text-align:right
 }
-.relationship-tables tr.matched {
+.object-lab .relationship-tables tr.matched {
   background:#d1f1df
 }
-.relationship-wire {
+.object-lab .relationship-wire {
   position:relative;
   align-self:stretch;
   min-height:8rem;
@@ -958,7 +1010,7 @@ main {
   color:var(--muted);
   direction:rtl
 }
-.relationship-wire svg {
+.object-lab .relationship-wire svg {
   width:100%;
   height:100%;
   display:block;
@@ -967,16 +1019,16 @@ main {
   stroke-width:2;
   stroke-dasharray:5 4
 }
-.relationship-wire span {
+.object-lab .relationship-wire span {
   position:absolute;
   top:.5rem;
   inset-inline:0
 }
-.relationship-wire.connected svg {
+.object-lab .relationship-wire.connected svg {
   stroke-dasharray:none;
   animation:wire-light .5s
 }
-.navigation-controls {
+.object-lab .navigation-controls {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:2rem;
@@ -984,58 +1036,58 @@ main {
   padding-top:1.5rem;
   margin-top:1.5rem
 }
-.checkbox {
+.object-lab .checkbox {
   display:flex;
   align-items:center;
   gap:.6rem
 }
-.checkbox input {
+.object-lab .checkbox input {
   margin:0
 }
-.loaded-object {
+.object-lab .loaded-object {
   background:#f1f7f4;
   border-radius:.8rem;
   padding:1.2rem
 }
-.finale {
+.object-lab .finale {
   background:var(--ink);
   color:#eef7f1;
   border-radius:1.5rem;
   padding:2.5rem;
   margin:3rem 0
 }
-.finale .eyebrow {
+.object-lab .finale .eyebrow {
   color:var(--mint)
 }
-.finale a {
+.object-lab .finale a {
   color:var(--mint)
 }
-.finale p code,.finale li code {
+.object-lab .finale p code,.object-lab .finale li code {
   background:#284e51
 }
-.final-grid {
+.object-lab .final-grid {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:3rem;
   margin-top:2rem
 }
-.finale details {
+.object-lab .finale details {
   border-color:#4c7071
 }
-.return-links {
+.object-lab .return-links {
   display:flex;
   gap:1rem;
   flex-wrap:wrap;
   margin-top:2rem
 }
-.return-links a {
+.object-lab .return-links a {
   border:1px solid #4d7974;
   border-radius:.6rem;
   padding:.6rem .8rem;
   text-decoration:none;
   font-size:.95rem
 }
-footer {
+.object-lab footer {
   max-width:86rem;
   padding:0 3rem 3rem;
   margin:auto;
@@ -1045,7 +1097,7 @@ footer {
   font-size:.9rem;
   color:var(--muted)
 }
-footer>span {
+.object-lab footer>span {
   margin-inline-end:auto
 }
 @keyframes save-pulse {
@@ -1067,180 +1119,180 @@ footer>span {
   }
 }
 @media(max-width:65rem) {
-  main {
+  .object-lab main {
     padding:0 1.5rem
   }
-  .site-header {
+  .object-lab .site-header {
     padding:0 1.5rem
   }
-  .hero {
+  .object-lab .hero {
     gap:1.8rem;
     padding:3rem 0
   }
-  .hero-scene {
+  .object-lab .hero-scene {
     padding:1.5rem
   }
-  .stage-nav a {
+  .object-lab .stage-nav a {
     padding:.5rem
   }
-  .progress-label {
+  .object-lab .progress-label {
     display:none
   }
-  .visual-panel,.code-panel {
+  .object-lab .visual-panel,.object-lab .code-panel {
     padding:1.2rem
   }
-  .animal-pair {
+  .object-lab .animal-pair {
     gap:.6rem
   }
-  .animal-card {
+  .object-lab .animal-card {
     padding:.7rem
   }
-  .trainer-pair {
+  .object-lab .trainer-pair {
     grid-template-columns:1fr
   }
-  .intro-note {
+  .object-lab .intro-note {
     align-items:start;
     flex-direction:column
   }
-  .station-heading>.tag {
+  .object-lab .station-heading>.tag {
     display:none
   }
 }
 @media(max-width:46rem) {
-  body {
+  .object-lab {
     font-size:1rem
   }
-  .site-header {
+  .object-lab .site-header {
     height:auto;
     min-height:4rem;
     flex-wrap:wrap;
     padding-block:.7rem
   }
-  .site-header>a:last-child {
+  .object-lab .site-header>a:last-child {
     font-size:.85rem
   }
-  .hero {
+  .object-lab .hero {
     grid-template-columns:1fr;
     padding-top:2rem;
     gap:2rem
   }
-  .hero h1 {
+  .object-lab .hero h1 {
     font-size:3.9rem
   }
-  .hero-scene {
+  .object-lab .hero-scene {
     transform:none;
     max-width:28rem;
     width:100%;
     margin:auto
   }
-  .hero-description {
+  .object-lab .hero-description {
     font-size:1.1rem
   }
-  .stage-nav {
+  .object-lab .stage-nav {
     border-radius:.65rem;
     gap:0;
     padding:.3rem
   }
-  .stage-nav a {
+  .object-lab .stage-nav a {
     font-size:.9rem;
     gap:.35rem;
     padding:.5rem .6rem
   }
-  .stage-nav a>span:first-child {
+  .object-lab .stage-nav a>span:first-child {
     font-size:.75rem
   }
-  .station {
+  .object-lab .station {
     padding:2.5rem 0
   }
-  .station-heading {
+  .object-lab .station-heading {
     gap:.75rem
   }
-  .station-index {
+  .object-lab .station-index {
     width:2rem;
     height:2rem
   }
-  .lab-scene,.manual-task,.navigation-controls,.final-grid {
+  .object-lab .lab-scene,.object-lab .manual-task,.object-lab .navigation-controls,.object-lab .final-grid {
     grid-template-columns:1fr
   }
-  .code-panel {
+  .object-lab .code-panel {
     border-inline-start:0;
     border-top:1px solid var(--line)
   }
-  .manual-task {
+  .object-lab .manual-task {
     padding:1.2rem;
     gap:1rem
   }
-  .manual-task form {
+  .object-lab .manual-task form {
     order:1
   }
-  .station>.comparison,details>.comparison {
+  .object-lab .station>.comparison,.object-lab details>.comparison {
     grid-template-columns:minmax(20rem,1fr) minmax(20rem,1fr);
     overflow:auto;
     gap:1rem
   }
-  .relationship-tables {
+  .object-lab .relationship-tables {
     grid-template-columns:1fr;
     gap:.6rem
   }
-  .relationship-wire svg {
+  .object-lab .relationship-wire svg {
     display:none
   }
-  .relationship-wire {
+  .object-lab .relationship-wire {
     min-height:0
   }
-  .relationship-wire::before {
+  .object-lab .relationship-wire::before {
     content:'';
     height:1.8rem;
     width:0;
     border-left:2px dashed var(--teal);
     margin:auto
   }
-  .relationship-wire span {
+  .object-lab .relationship-wire span {
     position:static;
     padding:.2rem
   }
-  .relationship-scene {
+  .object-lab .relationship-scene {
     padding:1rem
   }
-  .finale {
+  .object-lab .finale {
     padding:1.5rem
   }
-  .final-grid {
+  .object-lab .final-grid {
     gap:1.5rem
   }
-  .code-window,.astro-code {
+  .object-lab .code-window,.object-lab .astro-code {
     font-size:.88rem;
     padding:1rem
   }
-  .snippet-trainer {
+  .object-lab .snippet-trainer {
     padding:1rem
   }
-  .ef-pipeline span {
+  .object-lab .ef-pipeline span {
     padding:.45rem .8rem;
     font-size:.9rem
   }
-  .button-row {
+  .object-lab .button-row {
     gap:.4rem
   }
-  footer {
+  .object-lab footer {
     padding:0 1.5rem 2rem
   }
-  .notice {
+  .object-lab .notice {
     padding:.9rem 1rem
   }
-  html {
-    scroll-padding-top:5rem
+  html:has(.object-lab) {
+    scroll-padding-top:calc(var(--object-lab-top-offset) + 5rem)
   }
 }
 @media(prefers-reduced-motion:reduce) {
-  html {
+  html:has(.object-lab) {
     scroll-behavior:auto
   }
-  *,*::before,*::after {
+  .object-lab *,.object-lab *::before,.object-lab *::after {
     animation:none!important;
     transition:none!important
   }
-  .animal-card.active {
+  .object-lab .animal-card.active {
     transform:none
   }
 }
