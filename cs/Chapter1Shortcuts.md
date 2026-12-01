@@ -66,7 +66,7 @@ int num1 = int.Parse(Console.ReadLine());
 
 ## `gs` — שדה ופעולות Get / Set מלאות
 
-{: .box-note}
+{: .box-note .object-lab-note}
 הקובץ [gs.snippet]({{ '/cs/gs.snippet' | relative_url }}) יוצר גופים מלאים עם סוגריים מסולסלים ו־`return`. אם מותקנת אצלכם גרסה שמייצרת `=>`, הורידו את הקובץ הזה והחליפו את גרסת `gs` הישנה בתיקיית הקיצורים. ב־**Tools → Code Snippets Manager** תוכלו לבדוק את המיקום שבו Visual Studio מחפש קיצורי C#.
 
 1. מקמו את הסמן **בתוך מחלקה, מחוץ לכל פעולה**.
@@ -90,7 +90,7 @@ public void SetAge(int value)
 
 ה־getter מחזיר את השדה; ה־setter מקבל ערך בפרמטר ומשנה את השדה, ללא ערך מוחזר. הכיתוב `gs` מזכיר גם **Get / Set** וגם את **Guy Siedes**, יוצר הקיצור.
 
-{: .box-success}
+{: .box-success .object-lab-note}
 תרגלו את רצף המקשים ואת ההסבר של הקוד ב[תחנת gs במעבדת האובייקטים]({{ '/labs/object-lab/' | relative_url }}#gs). בהמשך המעבדה תכירו גם `propfull` לתכונה עם שדה מפורש ו־`prop` לתכונה אוטומטית.
 
 ## קיצורי מקשים (קיימים), לעריכת קוד

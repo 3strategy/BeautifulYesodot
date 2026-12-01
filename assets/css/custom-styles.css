@@ -831,6 +831,18 @@ button:hover {
     background-color: var(--backe-col);
 }
 
+/* Lab entry notes retain readable text on both themes' tinted boxes. */
+.object-lab-note code {
+    color: inherit !important;
+    background-color: transparent !important;
+}
+
+.object-lab-note a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+
 .navbar-custom .avatar-container .avatar-img {
     border-radius: 0;
 }

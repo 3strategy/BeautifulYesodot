@@ -7,7 +7,7 @@ lang: he
 full-width: true
 ---
 
-{: .box-note}
+{: .box-note .object-lab-note}
 ב[מעבדת האובייקטים]({{ '/labs/object-lab/' | relative_url }}#gs) תשלימו פעולות מלאות, תתרגלו `gs` עם Tab פעמיים ותעקבו אחר שינוי בשדות של עצמים. אחר כך תוכלו להמשיך לתכונות C# ולקשר שלהן למודלי הנתונים ב־Taba.
 
 <details markdown="1"><summary>אחרי תרגול gs: איך משתנה הקריאה כשעוברים לתכונה?</summary>

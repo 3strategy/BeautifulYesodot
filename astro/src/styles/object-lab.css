@@ -10,7 +10,71 @@
   --code:#102a32;
   --field:#f8cf8b;
   --type:#8bdded;
-  --member:#d8bcfa
+  --member:#e1ccff;
+  --deep:#16363c;
+  --surface:#fff;
+  --surface-soft:#eff5f3;
+  --surface-tint:#edf3f1;
+  --scene-start:#f1f9f3;
+  --scene-end:#e4f1ed;
+  --control:#fff;
+  --control-border:#78938c;
+  --link:#06685e;
+  --link-hover:#02483f;
+  --button-bg:#087c70;
+  --button-hover:#075e55;
+  --button-text:#fff;
+  --quiet-hover:#e5efec;
+  --focus:#a94e08;
+  --inline-code:#e4efeb;
+  --nav-bg:#fffffff5;
+  --positive-bg:#e4f6eb;
+  --positive-text:#175a3f;
+  --positive-line:#238252;
+  --warning-bg:#fff2e5;
+  --warning-line:#c97b25;
+  --warning-text:#885018;
+  --alias-bg:#eee6fa;
+  --selection-bg:#d1f1df;
+  --select-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='m5 7 4 4 4-4' fill='none' stroke='%2316363c' stroke-width='1.5'/%3E%3C/svg%3E")
+}
+/* Follow the existing site toggle and theme cookie; no separate lab preference. */
+body:not(.light-theme) .object-lab {
+  color-scheme:dark;
+  --ink:#e7f2ee;
+  --muted:#afc6c1;
+  --paper:#101c20;
+  --teal:#7de0c8;
+  --line:#4b686d;
+  --surface:#172a30;
+  --surface-soft:#1b3438;
+  --surface-tint:#203b3f;
+  --scene-start:#183238;
+  --scene-end:#142a30;
+  --control:#112329;
+  --control-border:#6e9490;
+  --link:#8ce5cf;
+  --link-hover:#c5f8e9;
+  --button-bg:#87dccc;
+  --button-hover:#b1eddf;
+  --button-text:#0b2826;
+  --quiet-hover:#29474a;
+  --focus:#ffc17a;
+  --inline-code:#29474a;
+  --nav-bg:#172a30f5;
+  --positive-bg:#153d2e;
+  --positive-text:#b2f1cd;
+  --positive-line:#70c99d;
+  --warning-bg:#49321f;
+  --warning-line:#e8a766;
+  --warning-text:#ffc17a;
+  --alias-bg:#38334d;
+  --selection-bg:#21533f;
+  --select-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='m5 7 4 4 4-4' fill='none' stroke='%23e7f2ee' stroke-width='1.5'/%3E%3C/svg%3E")
+}
+/* These code/story panels remain dark in both themes. */
+.object-lab :is(.hero-scene,.code-window,.code-form,.trivia,.finale) {
+  --inline-code:#284e51
 }
 .object-lab,.object-lab * {
   box-sizing:border-box
@@ -54,7 +118,7 @@ body:has(> .object-lab > [data-standalone-header]) {
   padding:0
 }
 .object-lab :is(p,li,td) code {
-  background-color:#e4efeb!important
+  background-color:var(--inline-code)!important
 }
 .object-lab table {
   display:table;
@@ -77,18 +141,18 @@ body:has(> .object-lab > [data-standalone-header]) {
   font:inherit
 }
 .object-lab a {
-  color:#06685e;
+  color:var(--link);
   text-underline-offset:.25em
 }
 .object-lab a:hover {
-  color:#02483f
+  color:var(--link-hover)
 }
 .object-lab button,.object-lab .button {
   cursor:pointer;
   border:1px solid transparent;
   border-radius:.65rem;
-  background:var(--teal);
-  color:white;
+  background:var(--button-bg);
+  color:var(--button-text);
   padding:.6rem 1rem;
   font-weight:650;
   text-decoration:none;
@@ -96,8 +160,8 @@ body:has(> .object-lab > [data-standalone-header]) {
   line-height:1.6
 }
 .object-lab button:hover,.object-lab .button:hover {
-  background:#075e55;
-  color:white
+  background:var(--button-hover);
+  color:var(--button-text)
 }
 .object-lab button:disabled {
   opacity:.5;
@@ -109,21 +173,25 @@ body:has(> .object-lab > [data-standalone-header]) {
   color:var(--ink)
 }
 .object-lab button.quiet:hover {
-  background:#e5efec
+  background:var(--quiet-hover)
 }
 .object-lab input,.object-lab select {
   max-width:100%;
   min-width:0;
-  border:1px solid #9cb5b2;
+  border:1px solid var(--control-border);
   border-radius:.5rem;
   padding:.5rem .65rem;
   color:var(--ink);
-  background:#fff
+  background:var(--control)
+}
+.object-lab input::placeholder {
+  color:var(--muted);
+  opacity:1
 }
 .object-lab select {
   appearance:none;
   padding-inline-end:2rem;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='m5 7 4 4 4-4' fill='none' stroke='%2316363c' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-image:var(--select-arrow);
   background-repeat:no-repeat;
   background-position:left .5rem center
 }
@@ -146,10 +214,11 @@ body:has(> .object-lab > [data-standalone-header]) {
 }
 .object-lab input[type=checkbox] {
   width:1.2em;
-  height:1.2em
+  height:1.2em;
+  accent-color:var(--teal)
 }
 .object-lab button:focus-visible,.object-lab a:focus-visible,.object-lab input:focus-visible,.object-lab select:focus-visible,.object-lab summary:focus-visible {
-  outline:3px solid #d57325;
+  outline:3px solid var(--focus);
   outline-offset:4px
 }
 .object-lab h1,.object-lab h2,.object-lab h3,.object-lab h4,.object-lab p {
@@ -184,7 +253,7 @@ body:has(> .object-lab > [data-standalone-header]) {
   font-size:.95em
 }
 .object-lab p code,.object-lab li code,.object-lab td code {
-  background:#e4efeb;
+  background:var(--inline-code);
   padding:.05em .25em;
   border-radius:.2em
 }
@@ -204,8 +273,8 @@ body:has(> .object-lab > [data-standalone-header]) {
   background:transparent
 }
 .object-lab kbd {
-  background:#fff;
-  border:1px solid #aabdb9;
+  background:var(--surface);
+  border:1px solid var(--control-border);
   border-bottom-width:3px;
   border-radius:.3rem;
   padding:.1rem .35rem;
@@ -229,7 +298,7 @@ body:has(> .object-lab > [data-standalone-header]) {
 .object-lab table {
   border-collapse:collapse;
   width:100%;
-  background:white
+  background:var(--surface)
 }
 .object-lab th,.object-lab td {
   text-align:right;
@@ -276,7 +345,7 @@ body:has(> .object-lab > [data-standalone-header]) {
   top:-6rem;
   right:1rem;
   z-index:1100;
-  background:white;
+  background:var(--surface);
   padding:1rem
 }
 .object-lab .skip-link:focus {
@@ -307,7 +376,7 @@ html:not(.js) .object-lab [data-interactive] {
   color:var(--ink)
 }
 .object-lab .brand-symbol {
-  background:var(--ink);
+  background:var(--deep);
   color:var(--mint);
   border-radius:.6rem;
   padding:.2rem .65rem;
@@ -315,7 +384,7 @@ html:not(.js) .object-lab [data-interactive] {
   direction:ltr
 }
 .object-lab .brand-divider {
-  color:#95aaa6
+  color:var(--muted)
 }
 .object-lab .site-header>a:last-child {
   font-size:.95rem
@@ -362,7 +431,7 @@ html:not(.js) .object-lab [data-interactive] {
   margin:1rem 0 0
 }
 .object-lab .hero-scene {
-  background:var(--ink);
+  background:var(--deep);
   color:white;
   border-radius:1.6rem;
   padding:2rem 2.5rem;
@@ -418,7 +487,7 @@ html:not(.js) .object-lab [data-interactive] {
   display:flex;
   flex-direction:column;
   align-items:center;
-  background:#f5faf6;
+  background:var(--surface);
   border-radius:1rem;
   color:var(--ink);
   padding:1rem
@@ -453,7 +522,7 @@ html:not(.js) .object-lab [data-interactive] {
   align-items:center;
   border:1px solid var(--line);
   border-radius:1rem;
-  background:#fffffff5;
+  background:var(--nav-bg);
   backdrop-filter:blur(12px);
   padding:.6rem;
   box-shadow:0 .3rem 1rem #173e3b08;
@@ -472,10 +541,10 @@ html:not(.js) .object-lab [data-interactive] {
 }
 .object-lab .stage-nav a>span:first-child {
   font:.85rem monospace;
-  color:#708c83
+  color:var(--muted)
 }
 .object-lab .stage-nav a[aria-current=step] {
-  background:var(--ink);
+  background:var(--deep);
   color:white
 }
 .object-lab .stage-nav a[aria-current=step]>span:first-child {
@@ -483,7 +552,7 @@ html:not(.js) .object-lab [data-interactive] {
 }
 .object-lab .stage-nav a.complete .stage-tick::after {
   content:'✓';
-  color:#08795c
+  color:var(--teal)
 }
 .object-lab .progress-label {
   font-size:.85rem;
@@ -528,7 +597,7 @@ html:not(.js) .object-lab [data-interactive] {
   font:1rem monospace;
   display:grid;
   place-items:center;
-  border:1px solid #a0beb3;
+  border:1px solid var(--line);
   border-radius:50%;
   width:2.5rem;
   height:2.5rem;
@@ -545,9 +614,9 @@ html:not(.js) .object-lab [data-interactive] {
   font-weight:550
 }
 .object-lab .tag.required {
-  background:#e3f5e8;
-  color:#175a3f;
-  border-color:#b7d6bf
+  background:var(--positive-bg);
+  color:var(--positive-text);
+  border-color:var(--positive-line)
 }
 .object-lab .lead {
   font-size:1.12rem;
@@ -568,7 +637,7 @@ html:not(.js) .object-lab [data-interactive] {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:0;
-  background:white;
+  background:var(--surface);
   border:1px solid var(--line);
   border-radius:1.1rem;
   overflow:hidden;
@@ -579,10 +648,10 @@ html:not(.js) .object-lab [data-interactive] {
   padding:1.8rem
 }
 .object-lab .visual-panel {
-  background:linear-gradient(145deg,#f1f9f3,#e4f1ed)
+  background:linear-gradient(145deg,var(--scene-start),var(--scene-end))
 }
 .object-lab .code-panel {
-  background:white;
+  background:var(--surface);
   border-inline-start:1px solid var(--line)
 }
 .object-lab .animal-pair {
@@ -594,7 +663,7 @@ html:not(.js) .object-lab [data-interactive] {
 .object-lab .animal-card {
   border:2px solid transparent;
   border-radius:1rem;
-  background:white;
+  background:var(--surface);
   text-align:center;
   padding:1rem;
   transition:border-color .2s,transform .2s;
@@ -638,7 +707,7 @@ html:not(.js) .object-lab [data-interactive] {
   color:var(--teal)
 }
 .object-lab .alias-label {
-  background:#eee6fa;
+  background:var(--alias-bg);
   border-radius:.4rem;
   font-size:.8rem;
   margin-top:.7rem;
@@ -677,19 +746,19 @@ html:not(.js) .object-lab [data-interactive] {
 }
 .object-lab .feedback {
   padding:.8rem 1rem;
-  background:#edf3f1;
-  border-inline-start:3px solid #829e93;
+  background:var(--surface-tint);
+  border-inline-start:3px solid var(--control-border);
   border-radius:.3rem;
   font-size:.95rem;
   margin:1rem 0
 }
 .object-lab .feedback.success {
-  background:#e4f6eb;
-  border-color:#238252
+  background:var(--positive-bg);
+  border-color:var(--positive-line)
 }
 .object-lab .feedback.error {
-  background:#fff2e5;
-  border-color:#c97b25
+  background:var(--warning-bg);
+  border-color:var(--warning-line)
 }
 .object-lab .button-row {
   display:flex;
@@ -699,7 +768,7 @@ html:not(.js) .object-lab [data-interactive] {
 }
 .object-lab .notice {
   padding:1rem 1.3rem;
-  background:#e5efeb;
+  background:var(--surface-soft);
   border-inline-start:4px solid var(--teal);
   border-radius:.3rem;
   margin:1.3rem 0
@@ -717,7 +786,7 @@ html:not(.js) .object-lab [data-interactive] {
   grid-template-columns:1fr 1fr;
   gap:2rem;
   padding:1.8rem;
-  background:white;
+  background:var(--surface);
   border:1px solid var(--line);
   border-radius:1rem;
   margin:1.6rem 0
@@ -753,7 +822,7 @@ html:not(.js) .object-lab [data-interactive] {
   max-width:5rem
 }
 .object-lab .snippet-trainer {
-  background:white;
+  background:var(--surface);
   border:1px solid var(--line);
   border-radius:1rem;
   padding:1.5rem;
@@ -766,7 +835,7 @@ html:not(.js) .object-lab [data-interactive] {
 }
 .object-lab .trainer-surface {
   padding:1rem;
-  background:#eff5f3;
+  background:var(--surface-soft);
   border-radius:.6rem
 }
 .object-lab .snippet-input {
@@ -777,14 +846,14 @@ html:not(.js) .object-lab [data-interactive] {
   font-family:Consolas,monospace
 }
 .object-lab .key-button {
-  background:#fff;
+  background:var(--surface);
   color:var(--ink);
-  border-color:#a7beb7;
+  border-color:var(--control-border);
   border-bottom-width:3px;
   min-width:4rem
 }
 .object-lab .key-button:hover {
-  background:#e2eee7;
+  background:var(--quiet-hover);
   color:var(--ink)
 }
 .object-lab .token-type {
@@ -861,7 +930,7 @@ html:not(.js) .object-lab [data-interactive] {
   margin-bottom:1.5rem
 }
 .object-lab .validation-cards article {
-  background:white;
+  background:var(--surface);
   border-radius:.8rem;
   padding:1rem;
   text-align:center;
@@ -873,7 +942,7 @@ html:not(.js) .object-lab [data-interactive] {
   color:var(--teal)
 }
 .object-lab .validation-cards article:last-child strong {
-  color:#9b5d20
+  color:var(--warning-text)
 }
 .object-lab #validation-task label,.object-lab #ef-task label,.object-lab #caller-task label,.object-lab #navigation-task label {
   margin:.6rem 0 .3rem
@@ -894,9 +963,9 @@ html:not(.js) .object-lab [data-interactive] {
   flex-wrap:wrap
 }
 .object-lab .ef-pipeline span {
-  border:1px solid #abc8bb;
+  border:1px solid var(--line);
   padding:.55rem 1.5rem;
-  background:#f8fffb;
+  background:var(--surface-soft);
   position:relative
 }
 .object-lab .ef-pipeline span+span {
@@ -906,7 +975,7 @@ html:not(.js) .object-lab [data-interactive] {
   display:flex;
   align-items:center;
   gap:1rem;
-  background:white;
+  background:var(--surface);
   padding:1rem;
   border-radius:.7rem
 }
@@ -938,11 +1007,11 @@ html:not(.js) .object-lab [data-interactive] {
   top:0;
   bottom:0;
   left:50%;
-  border-left:2px dashed #9cbaad
+  border-left:2px dashed var(--control-border)
 }
 .object-lab .save-bridge span {
   z-index:1;
-  background:#eaf5ee;
+  background:var(--surface-soft);
   padding:.15rem .6rem;
   border-radius:.4rem
 }
@@ -957,10 +1026,10 @@ html:not(.js) .object-lab [data-interactive] {
   animation:save-pulse .7s ease-in-out
 }
 .object-lab .database-panel {
-  border:1px solid #a1b9b1;
+  border:1px solid var(--line);
   border-radius:.8rem;
   padding:1rem;
-  background:#ffffffbd
+  background:var(--surface)
 }
 .object-lab .database-panel h4 {
   font-family:Consolas,monospace;
@@ -974,7 +1043,7 @@ html:not(.js) .object-lab [data-interactive] {
 .object-lab .relationship-scene {
   border:1px solid var(--line);
   border-radius:1rem;
-  background:white;
+  background:var(--surface);
   padding:1.6rem;
   margin:1.6rem 0
 }
@@ -999,7 +1068,7 @@ html:not(.js) .object-lab [data-interactive] {
   text-align:right
 }
 .object-lab .relationship-tables tr.matched {
-  background:#d1f1df
+  background:var(--selection-bg)
 }
 .object-lab .relationship-wire {
   position:relative;
@@ -1045,12 +1114,12 @@ html:not(.js) .object-lab [data-interactive] {
   margin:0
 }
 .object-lab .loaded-object {
-  background:#f1f7f4;
+  background:var(--surface-soft);
   border-radius:.8rem;
   padding:1.2rem
 }
 .object-lab .finale {
-  background:var(--ink);
+  background:var(--deep);
   color:#eef7f1;
   border-radius:1.5rem;
   padding:2.5rem;

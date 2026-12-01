@@ -49,7 +49,7 @@ companion_previous: 98ed9acb039c2d584629f2f45eeb1b0660e931f2
 
 ### `Models/Animal.cs`
 
-{: .box-note}
+{: .box-note .object-lab-note}
 רוצים לראות מה קורה בתוך עצם לפני שממשיכים? פתחו את [מעבדת האובייקטים — עצמים, `gs` ותכונות]({{ '/labs/object-lab/' | relative_url }}#objects). תרגלו פעולות מלאות ואז גלו מה מסתתר מאחורי `get` ו־`set`.
 
 קובץ חדש. צרו את `Models/Animal.cs` והדביקו את התוכן הבא:
