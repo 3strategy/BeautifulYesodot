@@ -12,9 +12,7 @@ lang: he
 {: .box-note}
 **הערה:** בפרק זה נלמד כיצד לקבל החלטות בתוכנית שלנו באמצעות תנאים, ביטויים לוגיים ושימוש בשארית החלוקה.
 
-<!-- lesson-back:start -->
-[הקודם: סיכום תחביר שיעורים 1–2]({{ '/cs/ChapterSyntaxSummary/' | relative_url }}){: data-sequence-nav="prev"}
-<!-- lesson-back:end -->
+[הפרק הקודם — פרק 2 המחלקה Math, Random]({{ '/cs/Chapter2/' | relative_url }}){: data-sequence-nav="prev"}
 
 ## ריבוי שאלות בויז'ואל סטודיו
 
@@ -410,7 +408,4 @@ else
 
 [סרטוני פרק 4: משפטי תנאי](https://www.youtube.com/playlist?list=PLw4P_RdfuzSitIvnpWSgqZLJHot9__eSG){:target="_blank"}
 
-
-<!-- lesson-next:start -->
-[הבא: תרגול 3.1: תנאים פשוטים]({{ '/cs/Chapter3Ex3.1/' | relative_url }}){: data-sequence-nav="next"}
-<!-- lesson-next:end -->
+[הפרק הבא — פרק 4 - לולאות for]({{ '/cs/Chapter4/' | relative_url }}){: data-sequence-nav="next"}

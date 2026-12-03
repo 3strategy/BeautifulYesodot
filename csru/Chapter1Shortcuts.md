@@ -10,15 +10,6 @@ translation_of: /cs/Chapter1Shortcuts
 {: .box-note}
 Используйте готовые фрагменты кода и сочетания клавиш, чтобы быстрее набирать знакомые команды. Всегда проверяйте вставленный код и заменяйте имена переменных на нужные.
 
-
-<div class="lesson-back" markdown="1">
-
-[← Предыдущая страница: Работа в CodeClassroom]({{ '/csru/Chapter1Hagashot/' | relative_url }}){: data-sequence-nav="prev"}
-
-[Содержание курса]({{ '/csru/' | relative_url }})
-
-</div>
-
 ## Короткие команды
 
 Введите сокращение и нажмите `Tab` дважды, чтобы развернуть фрагмент. Доступность сокращений зависит от установленных фрагментов и настроек редактора.
@@ -90,9 +81,3 @@ int num1 = int.Parse(Console.ReadLine());
 | `Ctrl` + колесо мыши | Изменить масштаб текста |
 
 [Практика 1.1 →]({{ '/csru/Chapter1Ex1.1/' | relative_url }}) · [Продолжить: глава 1b →]({{ '/csru/Chapter1b/' | relative_url }})
-
-<div class="lesson-next" markdown="1">
-
-[Следующая страница: Практика 1.1 — простые алгоритмы →]({{ '/csru/Chapter1Ex1.1/' | relative_url }}){: data-sequence-nav="next"}
-
-</div>

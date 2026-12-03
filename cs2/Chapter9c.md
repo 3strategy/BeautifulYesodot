@@ -12,6 +12,8 @@ lang: he
 מערך שבו כל אינדקס (מיקום) מייצג ערך מסוים, והערך במיקום זה מציין את מספר הפעמים שהערך הופיע.
 {: .box-note}
 
+[הפרק הקודם — פרק 9b - מערכים - הערות ותוספות]({{ '/cs2/Chapter9b/' | relative_url }}){: data-sequence-nav="prev"}
+
 ## מערך מונים {#id9counters}
 
 ### שאלה לדוגמה
@@ -61,7 +63,7 @@ public static bool Exists(int n, bool[] flags) {
 {: .box-error}
 **הערה חשובה:** בשימוש בטווח ערכים פתוח (למשל כל מספר `int`), שיטות אלו עלולות לגרום לבעיות אחסון וביצועים קשות. במקרים מעשיים נהוג להשתמש במבני נתונים דינמיים (למשל `Dictionary<int,int>` או `HashSet<int>`).
 
-<details markdown="a"><summary>דוגמא להתמודדות מאי 2025</summary>
+<details markdown="1"><summary>דוגמא להתמודדות מאי 2025</summary>
 
 יתכן שדורש הגדרות קומפילציה מיוחדות
 
@@ -322,3 +324,5 @@ public static bool Exists(int n, bool[] flags) {
 ## סרטונים
 
 [סרטוני פרק 9: הסרטון על מערך מונים](https://www.youtube.com/watch?v=LxYAJY81gNo&list=PLnVUJu2KuoA2cT3X-Fui7j6HZJWZM6vnK&index=24)
+
+[הפרק הבא — פרק 9d - תבניות במערכים]({{ '/cs2/Chapter9d/' | relative_url }}){: data-sequence-nav="next"}

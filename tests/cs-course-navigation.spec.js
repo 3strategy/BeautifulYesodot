@@ -2,12 +2,13 @@ const { test, expect } = require('@playwright/test');
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
-const names = require('./fixtures/cs-initial-sequence.json');
+const teaching = require('./fixtures/cs-teaching-sequence.json');
 const site = path.join(__dirname, '..', '_site');
-const routes = {
-  cs: names.map(name => `/cs/${name}/`),
-  csru: ['/csru/', ...names.map(name => `/csru/${name}/`)],
-};
+function russianEdition(url) {
+  return url.startsWith('/cs/') ? url.replace('/cs/', '/csru/') :
+    url.replace(/^\/(cs2|cs3e)\//, '/$1/ru/');
+}
+const routes = { cs: teaching, csru: teaching.map(russianEdition) };
 let server, base;
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 test.beforeAll(async () => {
@@ -47,6 +48,8 @@ for (const [course, urls] of Object.entries(routes)) {
       }
       await expect(page.locator('script[src$="/assets/js/sequence-navigation.js"]')).toHaveCount(1);
       if (course === 'csru') {
+        const editions = await page.locator('#lesson-language-data').textContent();
+        expect(Object.values(JSON.parse(editions).versions)).toContain(teaching[index]);
         await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
         await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
         await expect(page.locator('main')).toHaveCSS('direction', 'ltr');
@@ -58,7 +61,7 @@ for (const [course, urls] of Object.entries(routes)) {
   test(`${course}: real touch swipes go next and previous on lesson prose`, async ({ page }) => {
     await page.goto(base + `/` + course + `/Chapter1/`);
     await swipe(page, true);
-    await expect(page).toHaveURL(base + `/${course}/Chapter1Hagashot/`);
+    await expect(page).toHaveURL(base + `/${course}/Chapter1b/`);
     await swipe(page, false);
     await expect(page).toHaveURL(base + `/${course}/Chapter1/`);
   });
@@ -82,9 +85,11 @@ async function swipe(page, forward) {
 
 test('Russian and Hebrew lessons show their own menus and keep shared links available', async ({ page }) => {
   for (const [url, course, chapterCount] of [
-    ['/csru/Chapter1/', 'part-a-ru', 5],
-    ['/', 'part-a-ru', 5],
+    ['/csru/Chapter1/', 'part-a-ru', 6],
+    ['/', 'part-a-ru', 6],
     ['/cs/Chapter1/', 'part-a', 6],
+    ['/cs2/ru/Chapter6/', 'part-b-ru', 4],
+    ['/cs3e/ru/Chapter10/', 'part-c-ru', 3],
   ]) {
     await page.goto(base + url);
     await expect(page.locator('#course-menu [aria-current="true"]')).toHaveAttribute('data-course-menu', course);
@@ -94,7 +99,15 @@ test('Russian and Hebrew lessons show their own menus and keep shared links avai
     const shared = page.locator('nav > .navbar-collapse > ul > li:not([data-menu-sets])');
     expect(await shared.count()).toBeGreaterThanOrEqual(3);
     expect(await shared.evaluateAll(items => items.every(item => !item.hidden))).toBe(true);
-    if (course === 'part-a-ru') await expect(menu.first()).toHaveCSS('direction', 'ltr');
+    if (course.endsWith('-ru')) await expect(menu.first()).toHaveCSS('direction', 'ltr');
+  }
+});
+
+test('exercises continue to exercises in the same language', async ({ page }) => {
+  for (const folder of ['cs', 'csru']) {
+    await page.goto(base + '/' + folder + '/Chapter2Ex2.1/');
+    await expect(page.locator('main [data-sequence-nav="prev"]')).toHaveAttribute('href', '/' + folder + '/Chapter1Ex1.2/');
+    await expect(page.locator('main [data-sequence-nav="next"]')).toHaveAttribute('href', '/' + folder + '/Chapter3Ex3.1/');
   }
 });
 

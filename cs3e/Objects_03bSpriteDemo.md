@@ -7,6 +7,9 @@ tags: [OOP, C#, Sprite, Console,Game, DontAskTell]
 lang: en
 ---
 
+
+[הפרק הקודם — Don't Ask – Tell: חשיבה נכונה ב־OOP]({{ '/cs3e/Objects_03_DontAskTell/' | relative_url }}){: data-sequence-nav="prev"}
+
 <style>
 html {
   direction: ltr !important;
@@ -459,3 +462,5 @@ Console.SetCursorPosition(0, Console.WindowHeight - 1);
 {% endhighlight %}
 
 </details>
+
+[הפרק הבא — פרק 11.3ג – סיכום שיעור 19.2.26]({{ '/cs3e/Objects_03c_19.2.26/' | relative_url }}){: data-sequence-nav="next"}

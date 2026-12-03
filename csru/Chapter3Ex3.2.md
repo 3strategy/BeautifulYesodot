@@ -11,14 +11,7 @@ translation_of: /cs/Chapter3Ex3.2
 {: .box-note}
 Объединяйте проверки с помощью `&&`, `||` и `!`, выделяйте цифры числа и выбирайте одну из нескольких ветвей. В решениях обращайте внимание на порядок проверок и проверяйте граничные случаи.
 
-
-<div class="lesson-back" markdown="1">
-
-[← Предыдущая страница: Практика 3.1. Простые условия]({{ '/csru/Chapter3Ex3.1/' | relative_url }}){: data-sequence-nav="prev"}
-
-[Содержание курса]({{ '/csru/' | relative_url }})
-
-</div>
+[Предыдущее упражнение — Практика 3.1. Простые условия]({{ '/csru/Chapter3Ex3.1/' | relative_url }}){: data-sequence-nav="prev"}
 
 ## 3.2.1. Високосный год {#id3.2.1}
 
@@ -320,8 +313,4 @@ public static void Main()
 
 [Повторить объяснение условий]({{ '/csru/Chapter3/' | relative_url }}) · [Содержание курса]({{ '/csru/' | relative_url }})
 
-<div class="lesson-next" markdown="1">
-
-[Следующая страница: Глава 4 — Цикл for →]({{ '/csru/Chapter4/' | relative_url }}){: data-sequence-nav="next"}
-
-</div>
+[Следующее упражнение — Практика 4.2 — Счётчики, накопители, минимум и максимум]({{ '/csru/Chapter4Ex4.2/' | relative_url }}){: data-sequence-nav="next"}

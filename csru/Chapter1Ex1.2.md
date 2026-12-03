@@ -9,14 +9,7 @@ translation_of: /cs/Chapter1Ex1.2
 {: .box-note}
 Потренируйтесь читать данные, сохранять их в переменных и вычислять результат. Решения скрыты: сначала напишите свою программу и проверьте её на примере.
 
-
-<div class="lesson-back" markdown="1">
-
-[← Предыдущая страница: Дополнение к главе 1. Переменные и поиск ошибок]({{ '/csru/Chapter1b/' | relative_url }}){: data-sequence-nav="prev"}
-
-[Содержание курса]({{ '/csru/' | relative_url }})
-
-</div>
+[Предыдущее упражнение — Практика 1.1 — простые алгоритмы]({{ '/csru/Chapter1Ex1.1/' | relative_url }}){: data-sequence-nav="prev"}
 
 ### Задача 1.2.1 — сумма двух чисел {#id1.2.1}
 
@@ -223,8 +216,4 @@ Console.WriteLine("В чашке для кофе: " + cupCoffee);
 
 </details>
 
-<div class="lesson-next" markdown="1">
-
-[Следующая страница: Тип char: символы и их коды →]({{ '/csru/Chapter1Char/' | relative_url }}){: data-sequence-nav="next"}
-
-</div>
+[Следующее упражнение — Практика 2.1. Классы Math и Random]({{ '/csru/Chapter2Ex2.1/' | relative_url }}){: data-sequence-nav="next"}

@@ -8,9 +8,8 @@ mathjax: true
 lang: he
 ---
 
-<!-- lesson-back:start -->
-[הקודם: תרגול 3.1: תנאים פשוטים]({{ '/cs/Chapter3Ex3.1/' | relative_url }}){: data-sequence-nav="prev"}
-<!-- lesson-back:end -->
+
+[התרגול הקודם — תרגול 3.1 - תנאים וביטויים לוגיים]({{ '/cs/Chapter3Ex3.1/' | relative_url }}){: data-sequence-nav="prev"}
 
 ### תרגיל 3.2.1 שנה מעוברת {#id3.2.1}
 
@@ -317,7 +316,4 @@ public static void Guy(double a, double b, double c)
 
 </details>
 
-
-<!-- lesson-next:start -->
-[הבא: לולאות for]({{ '/cs/Chapter4/' | relative_url }}){: data-sequence-nav="next"}
-<!-- lesson-next:end -->
+[התרגול הבא — תרגול 4.2 - לולאות for: מונה, צובר, מינימום ומקסימום]({{ '/cs/Chapter4Ex4.2/' | relative_url }}){: data-sequence-nav="next"}

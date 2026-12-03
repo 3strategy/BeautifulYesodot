@@ -11,14 +11,7 @@ translation_of: /cs/Chapter4Ex4.2
 {: .box-note}
 Вы потренируетесь выбирать счётчики и накопители, находить крайние значения вместе с их положением и проверять выполнение циклов по таблице трассировки. В конце разберёте, почему сравнение с квадратом номера повторения не определяет, является ли введённое число полным квадратом.
 
-
-<div class="lesson-back" markdown="1">
-
-[← Предыдущая страница: Справочник — Типовые приёмы работы с for]({{ '/csru/Chapter4ForPatternsLesson/' | relative_url }}){: data-sequence-nav="prev"}
-
-[Содержание курса]({{ '/csru/' | relative_url }})
-
-</div>
+[Предыдущее упражнение — Практика 3.2. Составные условия и остаток от деления]({{ '/csru/Chapter3Ex3.2/' | relative_url }}){: data-sequence-nav="prev"}
 
 ## Упражнение 4.2.1 — Буквы в пароле {#id4.2.1}
 
@@ -261,8 +254,4 @@ for (int i = 0; i < 10; i++)
 - [Типовые приёмы работы с for]({{ '/csru/Chapter4ForPatternsLesson/' | relative_url }})
 - [Содержание курса]({{ '/csru/' | relative_url }})
 
-<div class="lesson-next" markdown="1">
-
-[Следующая страница: Практика 4.5 — Сравнение соседних значений →]({{ '/csru/Chapter4Ex4.5/' | relative_url }}){: data-sequence-nav="next"}
-
-</div>
+[Следующее упражнение — Практика 4.5 — Сравнение соседних значений]({{ '/csru/Chapter4Ex4.5/' | relative_url }}){: data-sequence-nav="next"}

@@ -23,33 +23,18 @@ explains the available swipe directions. The bottom `lesson-next` region keeps
 ordinary continuation links; only the top pair is tagged, avoiding duplicate
 swipe destinations. The shared script and footer already match Mivney.
 
-Yesodot Alef now has matching explicit routes for the Hebrew originals in `cs/`
-and their Russian translations in `csru/`. Both follow this order:
+The regular course has parallel Hebrew and Russian teaching routes across parts
+A, B and C. Both start with chapter 1. Chapter 5 continues into nested loops
+in chapter 6, and chapter 9d continues into the opening review of part C.
+The final teaching chapter covers C# fields and properties. The exact route is
+in [the teaching sequence fixture](../tests/fixtures/cs-teaching-sequence.json).
+The non-animated edition of chapter 9 has the same neighbors as chapter 9.
 
-```text
-Chapter0 → Chapter1 → Chapter1Hagashot → Chapter1Shortcuts → Chapter1Ex1.1 →
-Chapter1b → Chapter1Ex1.2 → Chapter1Char → Chapter2 → Chapter2Ex2.1 →
-ChapterSyntaxSummary → Chapter3 → Chapter3Ex3.1 → Chapter3Ex3.2 → Chapter4 →
-Chapter4b → Chapter4ForPatternsLesson → Chapter4Ex4.2 → Chapter4Ex4.5 →
-ChapterSyntaxSummary2
-```
-
-The Hebrew route contains 20 pages and starts at `/cs/Chapter0/`, with no previous
-swipe. The Russian route adds the course index `/csru/` before
-`/csru/Chapter0/`, so it contains 21 pages. Its index has no previous swipe.
-`ChapterSyntaxSummary2` is the last swipe step in both languages, with no next
-swipe; ordinary course-index links remain usable. Every other step has reciprocal
-previous and next destinations in its own language. The corresponding source
-filenames are preserved: Chapter2 covers Math and Random, and Chapter3 covers
-conditions.
-
-The route includes selected exercises and reference pages. Other links in the
-lessons remain ordinary alternatives and do not change the swipe order. The CS
-pages have their previous link near the beginning in a `lesson-back` region
-and their next link at the end in a `lesson-next` region, except for unavailable
-directions at the boundaries. On pages with an opening synopsis, the previous
-link follows that synopsis. Keep these tagged navigation regions outside hidden
-details, code blocks and interactive widgets.
+The existing part A practice pages form a separate exercise sequence. Course
+indexes, progress checklists, syntax references and optional practice links
+remain available from the menus or lesson text. On teaching pages the previous
+chapter is near the beginning, and the next chapter is at the end. Each direction
+has one tagged link outside code, details and interactive widgets.
 
 ## Tagging links
 
@@ -106,18 +91,9 @@ Both suites serve `_site` themselves and use Chromium's native touch injection i
 390×844 mobile viewport. The Taba coverage checks all 28 pages' rendered link destinations and reciprocal neighbors,
 navigation, browser history return, ordinary link clicks, boundaries, untagged
 pages, scrolling, controls, text selection, cancelled gestures, and zoom. It
-requires Playwright's Chromium browser. The CS suite checks all 41 Hebrew/Russian
-route pages, real swipes in both languages, course selection by language, LTR layout,
-and saved progress checkboxes. External resources are blocked so the
-gesture checks do not depend on third-party CDNs.
-
-For the Yesodot Alef routes, also verify all 20 Hebrew and 21 Russian pages'
-rendered destinations against the order above, including the index and final-page
-boundaries. Check that each page has only one tagged link per available direction,
-that a destination's opposite link returns to its neighbor, and that the final
-reference pages load the shared footer script. Exercise right-next and left-prev
-gestures in both languages; the Russian checklist, code blocks, wide tables and
-embedded media must retain their own interactions.
+requires Playwright's Chromium browser. The CS suite checks both regular-course teaching routes,
+their boundaries, the separate exercise route, real touch swipes, Russian menus,
+LTR layout and saved progress. It blocks external resources during these checks.
 
 For deployment acceptance, open lesson 02 on Android Chrome and iPhone Safari.
 Swipe right over a paragraph to reach 03, then left to return to 02. Also check

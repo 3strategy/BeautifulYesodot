@@ -11,13 +11,7 @@ translation_of: /cs/Chapter1b
 Вы научитесь замечать использование переменной без начального значения, менять местами два значения и отслеживать выполнение программы с помощью таблицы трассировки.
 {: .box-note}
 
-<div class="lesson-back" markdown="1">
-
-[← Предыдущая страница: Практика 1.1 — простые алгоритмы]({{ '/csru/Chapter1Ex1.1/' | relative_url }}){: data-sequence-nav="prev"}
-
-[Содержание курса]({{ '/csru/' | relative_url }})
-
-</div>
+[Предыдущая глава — Глава 1. Первая программа на C#]({{ '/csru/Chapter1/' | relative_url }}){: data-sequence-nav="prev"}
 
 ## Объявление и присваивание
 
@@ -210,8 +204,4 @@ a = 3, b = 5
 
 [Содержание курса]({{ '/csru/' | relative_url }})
 
-<div class="lesson-next" markdown="1">
-
-[Следующая страница: Практика 1.2 — переменные и вычисления →]({{ '/csru/Chapter1Ex1.2/' | relative_url }}){: data-sequence-nav="next"}
-
-</div>
+[Следующая глава — Тип char: символы и их коды]({{ '/csru/Chapter1Char/' | relative_url }}){: data-sequence-nav="next"}

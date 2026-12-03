@@ -6,6 +6,9 @@ author: גיא סידס
 lang: he
 ---
 
+
+[הפרק הקודם — פרק 6 - לולאות מקוננות]({{ '/cs2/Chapter6/' | relative_url }}){: data-sequence-nav="prev"}
+
 <head>
   <style>
     #anim-container {
@@ -304,3 +307,5 @@ public static void SayHello(string userName)
       }, 4200);
     });
   </script>
+
+[הפרק הבא — פרק 7 - פונקציות]({{ '/cs2/Chapter7Full/' | relative_url }}){: data-sequence-nav="next"}

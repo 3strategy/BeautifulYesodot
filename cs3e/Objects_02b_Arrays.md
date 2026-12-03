@@ -7,6 +7,7 @@ lang: he
 ---
 
 
+[הפרק הקודם — פרק 11.2 – בניית מחלקה ויצירת עצמים]({{ '/cs3e/Objects_02_BuildingClasses/' | relative_url }}){: data-sequence-nav="prev"}
 
 ## מה עשינו בחלק הראשון של השיעור (לולאות על מערך עצמים)
 
@@ -150,3 +151,5 @@ public string Bomba(Store s, int num)
 - [למה בדוגמת current רצים עד current ולא עד סוף המערך](https://youtu.be/ad6T_nmrWHg?t=6102)
 - [הניסוח המפורש: הטריק הוא לבדוק רק עד current](https://youtu.be/ad6T_nmrWHg?t=6122)
 - [סיכום שלך: מה שרצית להדגים הוא הלולאה עד current](https://youtu.be/ad6T_nmrWHg?t=6580)
+
+[הפרק הבא — פרק 11.2ג – סיכום שיעור 12.2.26]({{ '/cs3e/Objects_02c_12.2.26/' | relative_url }}){: data-sequence-nav="next"}

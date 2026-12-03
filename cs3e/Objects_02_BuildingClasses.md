@@ -7,8 +7,11 @@ lang: he
 full-width: true
 ---
 
+
 {: .box-note .object-lab-note}
 ב[מעבדת האובייקטים]({{ '/labs/object-lab/' | relative_url }}#gs) תשלימו פעולות מלאות, תתרגלו `gs` עם Tab פעמיים ותעקבו אחר שינוי בשדות של עצמים. אחר כך תוכלו להמשיך לתכונות C# ולקשר שלהן למודלי הנתונים ב־Taba.
+
+[הפרק הקודם — פרק 11.1 – למה לחשוב במונחים של עצמים?]({{ '/cs3e/Objects_01_WhyWhatPrinciples/' | relative_url }}){: data-sequence-nav="prev"}
 
 <details markdown="1"><summary>אחרי תרגול gs: איך משתנה הקריאה כשעוברים לתכונה?</summary>
 
@@ -310,3 +313,5 @@ public string GetName() => name; // פונקציה בכתיבה מקוצרת
   </details>
 - חזרנו שוב על **טכניקת הוספת מחלקה קיימת:** הוספת מחלקה שהורדה ל־Visual Studio דרך Add > Existing Item.
 - Assignment 11y2 — תרגלנו הוספת פעולות פנימיות וחיצוניות.
+
+[הפרק הבא — פרק 11.2ב – מערכים ולולאות על עצמים]({{ '/cs3e/Objects_02b_Arrays/' | relative_url }}){: data-sequence-nav="next"}

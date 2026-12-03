@@ -1,4 +1,5 @@
 (function () {
+    const local = (original, russian) => document.documentElement.lang === "ru" ? russian : original;
     const GRID_ROWS = 5;
     const GRID_COLS = 5;
     const MAX_TOTAL_ITERATIONS = 2000;
@@ -7,8 +8,8 @@
 
     const levels = [
         {
-            title: 'Level 1: main diagonal',
-            prompt: 'Write C# for-loops that set mat[row, col] = true for the main diagonal.',
+            title: local('Level 1: main diagonal', "Уровень 1. Главная диагональ"),
+            prompt: local('Write C# for-loops that set mat[row, col] = true for the main diagonal.', "Напишите циклы for на C#, которые присваивают mat[row, col] = true на главной диагонали."),
             target: (r, c) => r === c,
             starterCode: `bool[,] mat = new bool[5, 5];
 for (int i = 0; i < mat.GetLength(0); i++)
@@ -23,8 +24,8 @@ for (int i = 0; i < mat.GetLength(0); i++)
 }`
         },
         {
-            title: 'Level 1b: main diagonal (single loop)',
-            prompt: 'Same target, but use a single loop (no nested loops).',
+            title: local('Level 1b: main diagonal (single loop)', "Уровень 1б. Главная диагональ за один цикл"),
+            prompt: local('Same target, but use a single loop (no nested loops).', "Отметьте те же ячейки с помощью одного цикла."),
             target: (r, c) => r === c,
             requireSingleLoop: true,
             starterCode: `bool[,] mat = new bool[5, 5];
@@ -34,8 +35,8 @@ for (int i = 0; i < mat.GetLength(0); i++)
 }`
         },
         {
-            title: 'Level 2: secondary diagonal',
-            prompt: 'Write C# for-loops that set mat[row, col] = true for the secondary diagonal.',
+            title: local('Level 2: secondary diagonal', "Уровень 2. Побочная диагональ"),
+            prompt: local('Write C# for-loops that set mat[row, col] = true for the secondary diagonal.', "Напишите циклы for на C#, которые присваивают mat[row, col] = true на побочной диагонали."),
             target: (r, c) => r + c === GRID_COLS - 1,
             starterCode: `bool[,] mat = new bool[5, 5];
 for (int i = 0; i < mat.GetLength(0); i++)
@@ -44,8 +45,8 @@ for (int i = 0; i < mat.GetLength(0); i++)
       mat[i, j] = true;`
         },
         {
-            title: 'Level 2b: secondary diagonal (single loop)',
-            prompt: 'Same target, but use a single loop (no nested loops).',
+            title: local('Level 2b: secondary diagonal (single loop)', "Уровень 2б. Побочная диагональ за один цикл"),
+            prompt: local('Same target, but use a single loop (no nested loops).', "Отметьте те же ячейки с помощью одного цикла."),
             target: (r, c) => r + c === GRID_COLS - 1,
             requireSingleLoop: true,
             starterCode: `bool[,] mat = new bool[5, 5];
@@ -55,8 +56,8 @@ for (int i = 0; i < mat.GetLength(0); i++)
 }`
         },
         {
-            title: 'Level 3: contour',
-            prompt: 'Write C# for-loops that set mat[row, col] = true for the contour (outer border).',
+            title: local('Level 3: contour', "Уровень 3. Рамка"),
+            prompt: local('Write C# for-loops that set mat[row, col] = true for the contour (outer border).', "Напишите циклы for на C#, которые присваивают mat[row, col] = true на внешней границе матрицы."),
             target: (r, c) => r === 0 || c === 0 || r === GRID_ROWS - 1 || c === GRID_COLS - 1,
             starterCode: `bool[,] mat = new bool[5, 5];
 for (int i = 0; i < mat.GetLength(0); i++)
@@ -71,8 +72,8 @@ for (int i = 0; i < mat.GetLength(0); i++)
 }`
         },
         {
-            title: 'Level 4: below main diagonal',
-            prompt: 'סימון כל התאים מתחת לאלכסון הראשי.',
+            title: local('Level 4: below main diagonal', "Уровень 4. Ниже главной диагонали"),
+            prompt: local('סימון כל התאים מתחת לאלכסון הראשי.', "Отметьте все ячейки ниже главной диагонали."),
             target: (r, c) => r > c,
             starterCode: `for (int i = 0; i < mat.GetLength(0); i++)
   for (int j = 0; j < mat.GetLength(1); j++)
@@ -80,8 +81,8 @@ for (int i = 0; i < mat.GetLength(0); i++)
       mat[i, j] = true;`
         },
         {
-            title: 'Level 5: above secondary diagonal',
-            prompt: 'סימון כל התאים מעל לאלכסון המשני.',
+            title: local('Level 5: above secondary diagonal', "Уровень 5. Выше побочной диагонали"),
+            prompt: local('סימון כל התאים מעל לאלכסון המשני.', "Отметьте все ячейки выше побочной диагонали."),
             target: (r, c) => r + c < GRID_COLS - 1,
             starterCode: `for (int i = 0; i < mat.GetLength(0); i++)
 {
@@ -95,8 +96,8 @@ for (int i = 0; i < mat.GetLength(0); i++)
 }`
         },
         {
-            title: 'Level 6: checkerboard',
-            prompt: 'Checkerboard marking (one yes one no).',
+            title: local('Level 6: checkerboard', "Уровень 6. Шахматная доска"),
+            prompt: local('Checkerboard marking (one yes one no).', "Отметьте ячейки в шахматном порядке."),
             target: (r, c) => (r + c) % 2 === 0,
             starterCode: `for (int i = 0; i < mat.GetLength(0); i++)
   for (int j = 0; j < mat.GetLength(1); j++)
@@ -104,8 +105,8 @@ for (int i = 0; i < mat.GetLength(0); i++)
       mat[i, j] = true;`
         },
         {
-            title: 'Level 7: The Diamond Chalenge (single loop)',
-            prompt: 'Mark the diamond outline using a single loop.',
+            title: local('Level 7: The Diamond Chalenge (single loop)', "Уровень 7. Ромб за один цикл"),
+            prompt: local('Mark the diamond outline using a single loop.', "Отметьте контур ромба с помощью одного цикла."),
             target: (r, c) => Math.abs(r - 2) + Math.abs(c - 2) === 2,
             requireSingleLoop: true,
             starterCode: `bool[,] mat = new bool[5, 5];
@@ -234,7 +235,7 @@ for (int i = 0; i < mat.GetLength(0); i++)
                 message.innerText = '';
                 clearUserClasses();
                 saveAnswer(currentLevel, input.value);
-                showToast('Reset to starter code.');
+                showToast(local('Reset to starter code.', "Восстановлен начальный код."));
             });
         }
 
@@ -381,7 +382,7 @@ for (int i = 0; i < mat.GetLength(0); i++)
         const level = levels[currentLevel];
         if (level.requireSingleLoop && (result.forCount !== 1 || result.hasNestedFor)) {
             message.style.color = '#e06c75';
-            message.innerText = 'This level requires exactly one loop (no nested loops).';
+            message.innerText = local('This level requires exactly one loop (no nested loops).', "На этом уровне нужен ровно один цикл, без вложенных циклов.");
             return;
         }
 
@@ -389,31 +390,31 @@ for (int i = 0; i < mat.GetLength(0); i++)
         const hasOutOfBounds = result.outOfBounds > 0;
         if (!mismatch && !hasOutOfBounds) {
             message.style.color = '#98c379';
-            message.innerText = 'Nice! Your loops match the target.';
+            message.innerText = local('Nice! Your loops match the target.', "Верно! Циклы отметили нужные ячейки.");
             if (currentLevel < levels.length - 1) {
-                showToast('Great job!', { duration: 800 }).then(() => {
-                    return showToast('Level up!', { duration: 1000, variant: 'level-up' });
+                showToast(local('Great job!', "Отлично!"), { duration: 800 }).then(() => {
+                    return showToast(local('Level up!', "Следующий уровень!"), { duration: 1000, variant: 'level-up' });
                 }).then(() => {
                     setLevel(currentLevel + 1, codeDisplay, input, message, prevButton, nextButton);
                 });
             } else {
-                showToast('Great job!', { duration: 800 });
+                showToast(local('Great job!', "Отлично!"), { duration: 800 });
             }
         } else {
             const parts = [];
             const extra = mismatch ? mismatch.extra : 0;
             const missing = mismatch ? mismatch.missing : 0;
             if (extra > 0) {
-                parts.push(`extra: ${extra}`);
+                parts.push(local(`extra: ${extra}`, `лишних: ${extra}`));
             }
             if (missing > 0) {
-                parts.push(`missing: ${missing}`);
+                parts.push(local(`missing: ${missing}`, `пропущено: ${missing}`));
             }
             if (result.outOfBounds > 0) {
-                parts.push(`out of bounds: ${result.outOfBounds}`);
+                parts.push(local(`out of bounds: ${result.outOfBounds}`, `за границами: ${result.outOfBounds}`));
             }
             message.style.color = '#e06c75';
-            message.innerText = parts.length ? `Not yet (${parts.join(', ')}).` : 'Not yet.';
+            message.innerText = parts.length ? local(`Not yet (${parts.join(', ')}).`, `Пока не получилось (${parts.join(', ')}).`) : local('Not yet.', "Пока не получилось.");
         }
     }
 
@@ -484,7 +485,7 @@ for (int i = 0; i < mat.GetLength(0); i++)
         }
 
         if (!result.errors.length && result.assigned === 0) {
-            result.errors.push('No array assignments found. Try mat[i, j] = true;');
+            result.errors.push(local('No array assignments found. Try mat[i, j] = true;', "Присваивание элементу массива не найдено. Попробуйте mat[i, j] = true;"));
         }
 
         return result;
@@ -591,7 +592,7 @@ for (int i = 0; i < mat.GetLength(0); i++)
         index = skipWhitespaceAndSemicolons(src, index);
 
         if (src[index] !== '(') {
-            throw new Error('Expected "(" after for.');
+            throw new Error(local('Expected "(" after for.', "После for ожидается открывающая скобка."));
         }
 
         const headerEnd = findMatching(src, index, '(', ')');
@@ -599,7 +600,7 @@ for (int i = 0; i < mat.GetLength(0); i++)
         const parts = header.split(';');
 
         if (parts.length < 3) {
-            throw new Error('Invalid for-loop header.');
+            throw new Error(local('Invalid for-loop header.', "Проверьте заголовок цикла for."));
         }
 
         const init = parseInit(parts[0]);
@@ -607,7 +608,7 @@ for (int i = 0; i < mat.GetLength(0); i++)
         const increment = parseIncrement(parts.slice(2).join(';'), init.varName);
 
         if (!condition) {
-            throw new Error('Missing for-loop condition.');
+            throw new Error(local('Missing for-loop condition.', "В цикле for пропущено условие."));
         }
 
         const body = parseBlockOrSingle(src, headerEnd + 1);
@@ -629,7 +630,7 @@ for (int i = 0; i < mat.GetLength(0); i++)
         index = skipWhitespaceAndSemicolons(src, index);
 
         if (src[index] !== '(') {
-            throw new Error('Expected "(" after if.');
+            throw new Error(local('Expected "(" after if.', "После if ожидается открывающая скобка."));
         }
 
         const condEnd = findMatching(src, index, '(', ')');
@@ -637,7 +638,7 @@ for (int i = 0; i < mat.GetLength(0); i++)
         const body = parseBlockOrSingle(src, condEnd + 1);
 
         if (!condition) {
-            throw new Error('Missing if condition.');
+            throw new Error(local('Missing if condition.', "В if пропущено условие."));
         }
 
         return {
@@ -650,7 +651,7 @@ for (int i = 0; i < mat.GetLength(0); i++)
         const trimmed = text.trim();
         const match = trimmed.match(/^(?:int|var)?\s*([A-Za-z_]\w*)\s*=\s*(.+)$/);
         if (!match) {
-            throw new Error('Unsupported for-loop initializer.');
+            throw new Error(local('Unsupported for-loop initializer.', "Такой способ инициализации for не поддерживается."));
         }
         return { varName: match[1], expr: match[2].trim() };
     }
@@ -658,7 +659,7 @@ for (int i = 0; i < mat.GetLength(0); i++)
     function parseIncrement(text, varName) {
         const trimmed = text.trim();
         if (!trimmed) {
-            throw new Error('Missing for-loop increment.');
+            throw new Error(local('Missing for-loop increment.', "В цикле for пропущен шаг."));
         }
         if (trimmed === `${varName}++`) {
             return { varName, nextExpr: `${varName} + 1` };
@@ -682,7 +683,7 @@ for (int i = 0; i < mat.GetLength(0); i++)
             return { varName, nextExpr: match[1].trim() };
         }
 
-        throw new Error('Unsupported for-loop increment.');
+        throw new Error(local('Unsupported for-loop increment.', "Такой шаг цикла for не поддерживается."));
     }
 
     function parseBlockOrSingle(src, index) {
@@ -763,10 +764,10 @@ for (int i = 0; i < mat.GetLength(0); i++)
         const col = evaluateExpression(stmt.colExpr, env);
 
         if (!Number.isFinite(row) || !Number.isFinite(col)) {
-            throw new Error('Array index could not be evaluated.');
+            throw new Error(local('Array index could not be evaluated.', "Не удалось вычислить индекс массива."));
         }
         if (!Number.isInteger(row) || !Number.isInteger(col)) {
-            throw new Error('Array index must be an integer.');
+            throw new Error(local('Array index must be an integer.', "Индекс массива должен быть целым."));
         }
         if (row < 0 || row >= GRID_ROWS || col < 0 || col >= GRID_COLS) {
             result.outOfBounds++;
@@ -792,7 +793,7 @@ for (int i = 0; i < mat.GetLength(0); i++)
             loopIterations++;
             limits.totalIterations++;
             if (loopIterations > MAX_LOOP_ITERATIONS || limits.totalIterations > MAX_TOTAL_ITERATIONS) {
-                throw new Error('Loop limit exceeded. Check your for-loop bounds.');
+                throw new Error(local('Loop limit exceeded. Check your for-loop bounds.', "Превышен предел итераций. Проверьте границы цикла for."));
             }
         }
 
@@ -813,16 +814,16 @@ for (int i = 0; i < mat.GetLength(0); i++)
         const safe = substituted.replace(/\s+/g, ' ').trim();
 
         if (safe === '') {
-            throw new Error('Empty expression.');
+            throw new Error(local('Empty expression.', "Пустое выражение."));
         }
         if (/[^0-9+\-*/%()<>!=&|?:\s]/.test(safe)) {
-            throw new Error(`Unsupported expression: ${expr.trim()}`);
+            throw new Error(local(`Unsupported expression: ${expr.trim()}`, `Выражение не поддерживается: ${expr.trim()}`));
         }
 
         try {
             return Function(`"use strict"; return (${safe});`)();
         } catch (error) {
-            throw new Error(`Invalid expression: ${expr.trim()}`);
+            throw new Error(local(`Invalid expression: ${expr.trim()}`, `Некорректное выражение: ${expr.trim()}`));
         }
     }
 
@@ -914,7 +915,7 @@ for (int i = 0; i < mat.GetLength(0); i++)
                 }
             }
         }
-        throw new Error(`Missing "${closeChar}".`);
+        throw new Error(local(`Missing "${closeChar}".`, `Пропущен символ «${closeChar}».`));
     }
 
     function escapeHtml(text) {

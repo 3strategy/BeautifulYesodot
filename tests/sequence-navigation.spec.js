@@ -92,7 +92,7 @@ for (const [folder, nextLabel, previousLabel] of [
   ['csru', 'Следующий урок', 'Предыдущий урок'],
 ]) {
   test(`${folder}: navbar chevrons follow the lesson links after scrolling`, async ({ page }) => {
-    const lesson = `${base}/${folder}/Chapter1/`;
+    const lesson = `${base}/${folder}/Chapter1b/`;
     const title = page.locator('.navbar-page-title');
     const next = title.getByRole('link', { name: nextLabel });
     const previous = title.getByRole('link', { name: previousLabel });
@@ -108,13 +108,13 @@ for (const [folder, nextLabel, previousLabel] of [
     await expect(previous).toBeVisible();
     expect((await next.boundingBox()).x).toBeLessThan((await previous.boundingBox()).x);
     await next.click();
-    await expect(page).toHaveURL(url => url.pathname === `/${folder}/Chapter1Hagashot/`);
+    await expect(page).toHaveURL(url => url.pathname === `/${folder}/Chapter1Char/`);
 
     await scrollPastHeading();
     await previous.focus();
     await expect(previous).toBeFocused();
     await previous.press('Enter');
-    await expect(page).toHaveURL(url => url.pathname === `/${folder}/Chapter1/`);
+    await expect(page).toHaveURL(url => url.pathname === `/${folder}/Chapter1b/`);
   });
 }
 

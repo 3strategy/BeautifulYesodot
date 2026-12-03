@@ -10,9 +10,7 @@ lang: he
 {: .box-note}
 **הערה:** בפרק זה נלמד כיצד להשתמש בלולאות מסוג for לביצוע פעולות חוזרות באופן יעיל וברור.
 
-<!-- lesson-back:start -->
-[הקודם: תרגול 3.2: תנאים מורכבים]({{ '/cs/Chapter3Ex3.2/' | relative_url }}){: data-sequence-nav="prev"}
-<!-- lesson-back:end -->
+[הפרק הקודם — פרק 3 - תנאים, ביטויים לוגיים ושארית חלוקה]({{ '/cs/Chapter3/' | relative_url }}){: data-sequence-nav="prev"}
 
 ## מבנה לולאת for
 
@@ -463,7 +461,4 @@ Console.WriteLine("Number of changes: " + count);
 
 [פלייליסט השתלמות חלק א](https://www.youtube.com/playlist?list=PLnVUJu2KuoA04DlduroHvjZfhbxagO9nP){:target="_blank"}
 
-
-<!-- lesson-next:start -->
-[הבא: הרחבת תחביר for]({{ '/cs/Chapter4b/' | relative_url }}){: data-sequence-nav="next"}
-<!-- lesson-next:end -->
+[הפרק הבא — פרק 4ב' - הרחבת תחביר לולאת for]({{ '/cs/Chapter4b/' | relative_url }}){: data-sequence-nav="next"}

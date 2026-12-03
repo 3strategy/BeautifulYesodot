@@ -5,9 +5,9 @@ subtitle: "הפתרונות מוסתרים – נסו לפתור בעצמכם ל
 lang: he
 ---
 
-<!-- lesson-back:start -->
-[הקודם: השלמות: משתנים וטבלת מעקב]({{ '/cs/Chapter1b/' | relative_url }}){: data-sequence-nav="prev"}
-<!-- lesson-back:end -->
+
+[התרגול הקודם — תרגול 1.1 אלגוריתמים]({{ '/cs/Chapter1Ex1.1/' | relative_url }}){: data-sequence-nav="prev"}
+
 <!-- https://chatgpt.com/c/68009c2e-f948-800e-bec6-8222041d0f33 -->
 
 
@@ -259,7 +259,4 @@ Console.WriteLine("Cup of coffee contains: " + cupCoffee);
 
 [⬅ מעבר לתרגול 1.3 - חישובים והמרות מתקדמות](/cs/Chapter1Ex1.3)
 
-<!-- lesson-next:start -->
-[⬅ מעבר להסבר על הטיפוס char תו]({{ '/cs/Chapter1Char/' | relative_url }}){: data-sequence-nav="next"}
-<!-- lesson-next:end -->
-
+[התרגול הבא — תרגול 2.1 - המחלקות Math, Random]({{ '/cs/Chapter2Ex2.1/' | relative_url }}){: data-sequence-nav="next"}

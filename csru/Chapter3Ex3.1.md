@@ -10,14 +10,7 @@ translation_of: /cs/Chapter3Ex3.1
 {: .box-note}
 В этих задачах вы потренируетесь использовать `if`, `else` и `else if`. Сначала запишите условие своими словами, затем составьте выражение C# и проверьте несколько входных значений.
 
-
-<div class="lesson-back" markdown="1">
-
-[← Предыдущая страница: Глава 3. Условия, логические выражения и остаток от деления]({{ '/csru/Chapter3/' | relative_url }}){: data-sequence-nav="prev"}
-
-[Содержание курса]({{ '/csru/' | relative_url }})
-
-</div>
+[Предыдущее упражнение — Практика 2.1. Классы Math и Random]({{ '/csru/Chapter2Ex2.1/' | relative_url }}){: data-sequence-nav="prev"}
 
 ## 3.1.1. Проверка палиндрома {#id3.1.1}
 
@@ -132,8 +125,4 @@ static void Main()
 
 [Следующая глава: цикл for]({{ '/csru/Chapter4/' | relative_url }}) · [Содержание курса]({{ '/csru/' | relative_url }})
 
-<div class="lesson-next" markdown="1">
-
-[Следующая страница: Практика 3.2. Составные условия и остаток от деления →]({{ '/csru/Chapter3Ex3.2/' | relative_url }}){: data-sequence-nav="next"}
-
-</div>
+[Следующее упражнение — Практика 3.2. Составные условия и остаток от деления]({{ '/csru/Chapter3Ex3.2/' | relative_url }}){: data-sequence-nav="next"}

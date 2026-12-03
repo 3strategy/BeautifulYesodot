@@ -8,14 +8,11 @@ lang: he
 ---
 
 
+[התרגול הקודם — תרגול 1.2 על משתנים, קלט/פלט ופעולות חשבון בסיסיות]({{ '/cs/Chapter1Ex1.2/' | relative_url }}){: data-sequence-nav="prev"}
 
 **מומלץ לאחר השיעור: צפו בפרק 3.2 בקמפוס ופתרו את התרגילים בפרקים 3.1 ו-3.2 (כל השאלות האמריקאיות).**  
 שאלות התכנות המופיעות כאן הן שאלות רשות.
 {: .box-note}
-
-<!-- lesson-back:start -->
-[הקודם: המחלקות Math ו-Random]({{ '/cs/Chapter2/' | relative_url }}){: data-sequence-nav="prev"}
-<!-- lesson-back:end -->
 
 ---
 
@@ -349,6 +346,4 @@ static void Main()
 }
 {% endhighlight %}
 
-<!-- lesson-next:start -->
-[הבא: סיכום תחביר שיעורים 1–2]({{ '/cs/ChapterSyntaxSummary/' | relative_url }}){: data-sequence-nav="next"}
-<!-- lesson-next:end -->
+[התרגול הבא — תרגול 3.1 - תנאים וביטויים לוגיים]({{ '/cs/Chapter3Ex3.1/' | relative_url }}){: data-sequence-nav="next"}

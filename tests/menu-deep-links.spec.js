@@ -200,12 +200,14 @@ test('an invalid page tag falls back to a valid incoming URL', async ({ page }) 
   await expectMenu(page, defaultMenu);
 });
 
-test('the course selector opens the five Yesodot course pages with submission links', async ({ page }) => {
+test('the course selector opens the Yesodot course pages with submission links', async ({ page }) => {
   const courses = [
     ['חלק א', '/cs/', 'part-a'],
     ['חלק א ברוסית', '/csru/', 'part-a-ru'],
     ['חלק ב', '/cs2/', 'part-b'],
+    ['חלק ב ברוסית', '/cs2/ru/', 'part-b-ru'],
     ['חלק ג', '/cs3e/', 'part-c'],
+    ['חלק ג ברוסית', '/cs3e/ru/', 'part-c-ru'],
     ['תב״א', '/taba/00-student-roadmap/', 'taba'],
   ];
   await page.goto(base);

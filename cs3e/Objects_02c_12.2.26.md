@@ -6,6 +6,9 @@ tags: [C#, objects, arrays, null, static, Main, getters, setters, CodeClassroom,
 lang: he
 ---
 
+
+[הפרק הקודם — פרק 11.2ב – מערכים ולולאות על עצמים]({{ '/cs3e/Objects_02b_Arrays/' | relative_url }}){: data-sequence-nav="prev"}
+
 ## סיכום שיעור (12.2.26)
 
 פתחנו [בחזרה ממוקדת על שיעור קודם](https://youtu.be/9YJ5iEMb28w?t=5): מערך עצמים, לולאות, ומה עובד נקי כשאין `null`. מיד אחר כך הזכרנו את התבנית הפשוטה של “מתחילים מהאיבר הראשון ומחפשים טוב ממנו” [בהנחת מערך מלא](https://youtu.be/9YJ5iEMb28w?t=22), ואז [גרסה עם `null`](https://youtu.be/9YJ5iEMb28w?t=67). שאלתם שוב על `MaxBy` - usage of Lambda expressions -, וחזרנו על כך [שזה חד משמעית אסור בשימוש בבגרות](https://youtu.be/9YJ5iEMb28w?t=112) למרות שהוא נוח. הוא גם קשה להבנה בשלב זה.
@@ -150,3 +153,5 @@ MyType.staticField = 1;   // הצורה המומלצת
 6. מאותה הרצה הודגם גם איך שולחים פרמטרים חיצוניים ל־`Main(args)` ואיך קוראים אותם מתוך `args` [בפועל](https://youtu.be/9YJ5iEMb28w?t=5483).
 
 </details>
+
+[הפרק הבא — Don't Ask – Tell: חשיבה נכונה ב־OOP]({{ '/cs3e/Objects_03_DontAskTell/' | relative_url }}){: data-sequence-nav="next"}

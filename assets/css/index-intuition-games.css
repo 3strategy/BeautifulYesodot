@@ -1,3 +1,7 @@
+html[lang="ru"] .index-game {
+    --game-direction: ltr;
+}
+
 .index-game {
     --game-bg: #101820;
     --game-panel: #17222b;
@@ -18,7 +22,7 @@
     background: var(--game-bg);
     color: var(--game-text);
     box-shadow: 0 16px 34px rgba(0, 0, 0, 0.24);
-    direction: rtl;
+    direction: var(--game-direction, rtl);
 }
 
 .index-game * {
@@ -76,13 +80,13 @@
 }
 
 .index-game__stage {
-    direction: rtl;
-    text-align: right;
+    direction: var(--game-direction, rtl);
+    text-align: start;
 }
 
 .index-game__mission {
-    direction: rtl;
-    text-align: right;
+    direction: var(--game-direction, rtl);
+    text-align: start;
 }
 
 .index-game__story {
@@ -306,7 +310,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.8rem;
     margin-top: 0.85rem;
-    direction: rtl;
+    direction: var(--game-direction, rtl);
 }
 
 .index-game__loop-mode {

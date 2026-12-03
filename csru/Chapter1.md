@@ -11,14 +11,6 @@ translation_of: /cs/Chapter1
 В этой главе вы запустите первую программу на C#, научитесь хранить значения в переменных, читать ввод пользователя, выводить результаты и выполнять вычисления.
 {: .box-note}
 
-<div class="lesson-back" markdown="1">
-
-[← Предыдущая страница: Мой прогресс: основы программирования на C#]({{ '/csru/Chapter0/' | relative_url }}){: data-sequence-nav="prev"}
-
-[Содержание курса]({{ '/csru/' | relative_url }})
-
-</div>
-
 ## Где писать и запускать программы
 
 Можно начать в браузере на [NET Fiddle](https://dotnetfiddle.net/). Для работы на своём компьютере используйте Visual Studio Community. В обоих случаях программа будет выполнять команды C# и показывать результат в консоли — текстовом окне ввода и вывода.
@@ -318,8 +310,4 @@ C# допускает буквы других алфавитов, наприме
 
 [Содержание курса]({{ '/csru/' | relative_url }})
 
-<div class="lesson-next" markdown="1">
-
-[Следующая страница: Работа в CodeClassroom →]({{ '/csru/Chapter1Hagashot/' | relative_url }}){: data-sequence-nav="next"}
-
-</div>
+[Следующая глава — Дополнение к главе 1. Переменные и поиск ошибок]({{ '/csru/Chapter1b/' | relative_url }}){: data-sequence-nav="next"}

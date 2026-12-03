@@ -11,6 +11,8 @@ lang: he
 {: .box-note}
 **הערה:** בפרק זה נלמד כיצד להשתמש בלולאות מסוג while, שמבצעות פעולה כל עוד תנאי מסוים מתקיים.
 
+[הפרק הקודם — פרק 4 - דפוסי לולאות for]({{ '/cs/Chapter4ForPatternsLesson/' | relative_url }}){: data-sequence-nav="prev"}
+
 {: box-warning}
 **סדר הוראה:** יש מורים המעדיפים ללמד לולאת while לפני לולאת for. עשו כפי שמרגיש לכם נכון
 
@@ -324,3 +326,5 @@ else
 ## סרטונים
 
 [סרטוני פרק 6: לולאות while](https://www.youtube.com/playlist?list=PLw4P_RdfuzSiWmGL7PdjcY5Sd8Fqeguo4){:target="_blank"}
+
+[הפרק הבא — פרק 6 - לולאות מקוננות]({{ '/cs2/Chapter6/' | relative_url }}){: data-sequence-nav="next"}

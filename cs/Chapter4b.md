@@ -10,10 +10,7 @@ lang: he
 {: .box-note}
 **בקצרה**: לולאת `for` בשפת #C מאפשרת תחביר גמיש במיוחד, וניתן להשתמש באלמנטים לא שגרתיים כדי לפתור בעיות בצורה יצירתית. בפרק זה נחקור תבניות מתקדמות ונדגים שימושים בעזרת דוגמאות קצרות.
 
-
-<!-- lesson-back:start -->
-[הקודם: לולאות for]({{ '/cs/Chapter4/' | relative_url }}){: data-sequence-nav="prev"}
-<!-- lesson-back:end -->
+[הפרק הקודם — פרק 4 - לולאות for]({{ '/cs/Chapter4/' | relative_url }}){: data-sequence-nav="prev"}
 
 ### שמירה על ערך האינדקס לאחר הלולאה
 
@@ -186,8 +183,4 @@ for (int i = 3 - 1; i >= 0; i--) // חשוב לזכור תחביר וקיצור 
 ## סרטונים
 [סרטוני פרק 6: לולאות for](https://www.youtube.com/playlist?list=PLw4P_RdfuzShl0iRsytc83T2ZHm3kvUAD){:target="_blank"}
 
-
-
-<!-- lesson-next:start -->
-[הבא: דפוסי לולאות for]({{ '/cs/Chapter4ForPatternsLesson/' | relative_url }}){: data-sequence-nav="next"}
-<!-- lesson-next:end -->
+[הפרק הבא — פרק 4 - דפוסי לולאות for]({{ '/cs/Chapter4ForPatternsLesson/' | relative_url }}){: data-sequence-nav="next"}

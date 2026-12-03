@@ -7,9 +7,8 @@ mathjax: true
 lang: he
 ---
 
-<!-- lesson-back:start -->
-[הקודם: דפוסי לולאות for]({{ '/cs/Chapter4ForPatternsLesson/' | relative_url }}){: data-sequence-nav="prev"}
-<!-- lesson-back:end -->
+
+[התרגול הקודם — תרגול 3.2 - תנאים ושארית חלוקה]({{ '/cs/Chapter3Ex3.2/' | relative_url }}){: data-sequence-nav="prev"}
 
 ## תרגיל 4.2.1 {#id4.2.1}
 
@@ -209,8 +208,4 @@ Console.WriteLine(s);
 
 [⬅ חזור לתרגול 4.1 - לולאות for: שארית חלוקה](/cs/Chapter4Ex4.1)
 
-
-
-<!-- lesson-next:start -->
-[הבא: תרגול 4.5: גלגול ועוקבים]({{ '/cs/Chapter4Ex4.5/' | relative_url }}){: data-sequence-nav="next"}
-<!-- lesson-next:end -->
+[התרגול הבא — תרגול 4.5 - לולאות for: גִּלְגוּל, עוקבים]({{ '/cs/Chapter4Ex4.5/' | relative_url }}){: data-sequence-nav="next"}

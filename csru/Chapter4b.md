@@ -10,14 +10,7 @@ translation_of: /cs/Chapter4b
 {: .box-note}
 Вы исследуете, какие части заголовка `for` можно изменять, как сохранить значение счётчика после цикла и как выполнить обратный отсчёт. Сравнивайте примеры по тому, насколько легко понять порядок их выполнения.
 
-
-<div class="lesson-back" markdown="1">
-
-[← Предыдущая страница: Глава 4 — Цикл for]({{ '/csru/Chapter4/' | relative_url }}){: data-sequence-nav="prev"}
-
-[Содержание курса]({{ '/csru/' | relative_url }})
-
-</div>
+[Предыдущая глава — Глава 4 — Цикл for]({{ '/csru/Chapter4/' | relative_url }}){: data-sequence-nav="prev"}
 
 ## Переменная цикла после завершения
 
@@ -209,8 +202,4 @@ for (int i = 3 - 1; i >= 0; i--)
 - [Практика 4.5 — Сравнение соседних значений]({{ '/csru/Chapter4Ex4.5/' | relative_url }})
 - [Содержание курса]({{ '/csru/' | relative_url }})
 
-<div class="lesson-next" markdown="1">
-
-[Следующая страница: Справочник — Типовые приёмы работы с for →]({{ '/csru/Chapter4ForPatternsLesson/' | relative_url }}){: data-sequence-nav="next"}
-
-</div>
+[Следующая глава — Справочник — Типовые приёмы работы с for]({{ '/csru/Chapter4ForPatternsLesson/' | relative_url }}){: data-sequence-nav="next"}

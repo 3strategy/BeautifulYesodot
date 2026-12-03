@@ -41,12 +41,12 @@ html[lang="ru"] .task-list-item-checkbox {
   margin-inline: 0 0.5em;
 }
 
-html[lang="ru"] main .two-columns.before-after {
+html[lang="ru"] main .two-columns.before-after:where(:not(.code-diff *)) {
   flex-direction: row;
 }
 
 @media (max-width: 768px) {
-  html[lang="ru"] main .two-columns.before-after {
+  html[lang="ru"] main .two-columns.before-after:where(:not(.code-diff *)) {
     flex-direction: column;
   }
 }

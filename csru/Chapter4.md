@@ -10,14 +10,7 @@ translation_of: /cs/Chapter4
 {: .box-note}
 В этой главе вы научитесь повторять действия с помощью цикла `for`, накапливать сумму, находить наибольшее и наименьшее значения и запоминать предыдущий ввод.
 
-
-<div class="lesson-back" markdown="1">
-
-[← Предыдущая страница: Практика 3.2. Составные условия и остаток от деления]({{ '/csru/Chapter3Ex3.2/' | relative_url }}){: data-sequence-nav="prev"}
-
-[Содержание курса]({{ '/csru/' | relative_url }})
-
-</div>
+[Предыдущая глава — Глава 3. Условия, логические выражения и остаток от деления]({{ '/csru/Chapter3/' | relative_url }}){: data-sequence-nav="prev"}
 
 ## Строение цикла `for`
 
@@ -437,8 +430,4 @@ Console.WriteLine("Количество изменений: " + count);
 - [Справочник — Типовые приёмы работы с for]({{ '/csru/Chapter4ForPatternsLesson/' | relative_url }})
 - [Содержание курса]({{ '/csru/' | relative_url }})
 
-<div class="lesson-next" markdown="1">
-
-[Следующая страница: Глава 4б — Другие формы цикла for →]({{ '/csru/Chapter4b/' | relative_url }}){: data-sequence-nav="next"}
-
-</div>
+[Следующая глава — Глава 4б — Другие формы цикла for]({{ '/csru/Chapter4b/' | relative_url }}){: data-sequence-nav="next"}

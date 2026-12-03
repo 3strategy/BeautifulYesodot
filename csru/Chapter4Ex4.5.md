@@ -10,14 +10,7 @@ translation_of: /cs/Chapter4Ex4.5
 {: .box-note}
 В этих задачах вы будете сравнивать соседние символы и числа. Сохраняйте один или два предыдущих ввода, чтобы проверять пары и тройки, не запоминая всю последовательность.
 
-
-<div class="lesson-back" markdown="1">
-
-[← Предыдущая страница: Практика 4.2 — Счётчики, накопители, минимум и максимум]({{ '/csru/Chapter4Ex4.2/' | relative_url }}){: data-sequence-nav="prev"}
-
-[Содержание курса]({{ '/csru/' | relative_url }})
-
-</div>
+[Предыдущее упражнение — Практика 4.2 — Счётчики, накопители, минимум и максимум]({{ '/csru/Chapter4Ex4.2/' | relative_url }}){: data-sequence-nav="prev"}
 
 ## Упражнение 4.5.1 — Последовательные символы {#id4.5.1}
 
@@ -176,9 +169,3 @@ public static void Main()
 - [Практика 4.2 — Счётчики, накопители и экстремумы]({{ '/csru/Chapter4Ex4.2/' | relative_url }})
 - [Глава 4б — Другие формы цикла for]({{ '/csru/Chapter4b/' | relative_url }})
 - [Содержание курса]({{ '/csru/' | relative_url }})
-
-<div class="lesson-next" markdown="1">
-
-[Следующая страница: Справочник по синтаксису части A →]({{ '/csru/ChapterSyntaxSummary2/' | relative_url }}){: data-sequence-nav="next"}
-
-</div>

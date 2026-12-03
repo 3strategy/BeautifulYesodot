@@ -10,14 +10,7 @@ translation_of: /cs/Chapter2
 {: .box-note}
 В этой главе вы научитесь вычислять степени и корни, округлять числа и моделировать случайные события с помощью классов `Math` и `Random` в C#.
 
-
-<div class="lesson-back" markdown="1">
-
-[← Предыдущая страница: Тип char: символы и их коды]({{ '/csru/Chapter1Char/' | relative_url }}){: data-sequence-nav="prev"}
-
-[Содержание курса]({{ '/csru/' | relative_url }})
-
-</div>
+[Предыдущая глава — Тип char: символы и их коды]({{ '/csru/Chapter1Char/' | relative_url }}){: data-sequence-nav="prev"}
 
 ## Математические функции класса Math
 
@@ -189,8 +182,4 @@ public static void Fill()
 
 [Следующая глава: условия и логические выражения →]({{ '/csru/Chapter3/' | relative_url }}) · [Содержание курса]({{ '/csru/' | relative_url }})
 
-<div class="lesson-next" markdown="1">
-
-[Следующая страница: Практика 2.1. Классы Math и Random →]({{ '/csru/Chapter2Ex2.1/' | relative_url }}){: data-sequence-nav="next"}
-
-</div>
+[Следующая глава — Глава 3. Условия, логические выражения и остаток от деления]({{ '/csru/Chapter3/' | relative_url }}){: data-sequence-nav="next"}

@@ -10,13 +10,7 @@ translation_of: /cs/Chapter1Char
 В этом уроке вы будете хранить отдельные символы в переменных `char`, узнаете их числовые коды и научитесь преобразовывать символ в число и обратно.
 {: .box-note}
 
-<div class="lesson-back" markdown="1">
-
-[← Предыдущая страница: Практика 1.2 — переменные и вычисления]({{ '/csru/Chapter1Ex1.2/' | relative_url }}){: data-sequence-nav="prev"}
-
-[Содержание курса]({{ '/csru/' | relative_url }})
-
-</div>
+[Предыдущая глава — Дополнение к главе 1. Переменные и поиск ошибок]({{ '/csru/Chapter1b/' | relative_url }}){: data-sequence-nav="prev"}
 
 ## Один символ и строка
 
@@ -264,8 +258,4 @@ ch=c
 
 [Содержание курса]({{ '/csru/' | relative_url }})
 
-<div class="lesson-next" markdown="1">
-
-[Следующая страница: Глава 2. Классы Math и Random →]({{ '/csru/Chapter2/' | relative_url }}){: data-sequence-nav="next"}
-
-</div>
+[Следующая глава — Глава 2. Классы Math и Random]({{ '/csru/Chapter2/' | relative_url }}){: data-sequence-nav="next"}

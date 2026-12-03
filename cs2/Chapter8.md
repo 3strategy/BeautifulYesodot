@@ -12,6 +12,8 @@ lang: he
 מחלקת טיפוס הנתונים מחרוזת (String) כוללת בתכנית הלימודים, אך מוגבלת לפעולות הבאות בלבד: myString[ind], .Contains(value), .IndexOf(char), .Length
 {: .box-note}
 
+[הפרק הקודם — פרק 7 - פונקציות (המשך)]({{ '/cs2/Chapter7FullB/' | relative_url }}){: data-sequence-nav="prev"}
+
 {: .box-success}
 משחק פתיחה לתרגול אינדקסים במחרוזת: [מגדל האינדקסים]({{ '/interactive/Chapter8StringIndexInteractive' | relative_url }})
 
@@ -185,3 +187,5 @@ st = s1.Insert(2, s2);
 ## סרטונים
 
 [סרטוני פרק 8: מחרוזות](https://www.youtube.com/playlist?list=PLnVUJu2KuoA22PXymfu7FrV3hrYIinEb7){:target="_blank"}
+
+[הפרק הבא — פרק 9 מערך חד ממדי]({{ '/cs2/Chapter9/' | relative_url }}){: data-sequence-nav="next"}

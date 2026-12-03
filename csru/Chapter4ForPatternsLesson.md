@@ -10,14 +10,7 @@ translation_of: /cs/Chapter4ForPatternsLesson
 {: .box-note}
 Здесь собраны приёмы, которые часто встречаются в задачах с `for`: выбор шага, поиск делителя, досрочный выход, поиск крайних значений и сравнение соседних вводов. Выберите подходящий приём, затем проследите, что хранит каждая переменная после очередного повторения.
 
-
-<div class="lesson-back" markdown="1">
-
-[← Предыдущая страница: Глава 4б — Другие формы цикла for]({{ '/csru/Chapter4b/' | relative_url }}){: data-sequence-nav="prev"}
-
-[Содержание курса]({{ '/csru/' | relative_url }})
-
-</div>
+[Предыдущая глава — Глава 4б — Другие формы цикла for]({{ '/csru/Chapter4b/' | relative_url }}){: data-sequence-nav="prev"}
 
 ## Изменение шага
 
@@ -240,8 +233,4 @@ for (int i = 0; i < count; i++)
 - [Повторить основы цикла for]({{ '/csru/Chapter4/' | relative_url }})
 - [Содержание курса]({{ '/csru/' | relative_url }})
 
-<div class="lesson-next" markdown="1">
-
-[Следующая страница: Практика 4.2 — Счётчики, накопители, минимум и максимум →]({{ '/csru/Chapter4Ex4.2/' | relative_url }}){: data-sequence-nav="next"}
-
-</div>
+[Следующая глава — 5. Цикл while]({{ '/csru/Chapter5/' | relative_url }}){: data-sequence-nav="next"}

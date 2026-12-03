@@ -15,16 +15,15 @@ and existing Russian course styles when updating the integration.
 
 ## Existing Russian course
 
-The 20 translated lessons, exercises, and reference pages in `csru/` declare
-their corresponding `/cs/...` source using `translation_of`. Their URLs and
-lesson navigation are unchanged. `csru/index.md` is a standalone Russian course
-hub, without a corresponding Hebrew index; it is not a translation of Chapter 0.
+Part A uses the established `csru/` URLs. Russian editions for parts B and C
+live in `cs2/ru/` and `cs3e/ru/`, including indexes, teaching chapters, exercises
+and supporting materials. Each translated page declares its source with
+`translation_of`. The standalone part A hub is available at `/csru/`.
 
-Students can choose Russian and navigate through the regular Hebrew lesson
-menus: translated lessons open automatically. The existing `part-a-ru` menu is
-still available. Menu choice and language preference are independent; changing
-language does not switch the student's selected course menu or affect other
-course views. No translated lesson text was rewritten for the port.
+The navbar offers Russian course menus for all three parts. Students can also
+select Russian in the shared language selector and follow the original course
+menus. The previous and next *chapter* links follow the teaching route across
+all three parts in the current language. Practice links are separate.
 
 The mixed Hebrew/English Chapter 0 progress checklist is registered as the
 Hebrew source (`lang: he`); its existing custom presentation is retained. Its

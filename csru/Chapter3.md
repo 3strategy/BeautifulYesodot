@@ -11,14 +11,7 @@ translation_of: /cs/Chapter3
 {: .box-note}
 В этой главе вы научитесь выбирать действия с помощью `if` и `else`, составлять логические выражения и использовать остаток от деления для проверки чётности и работы с цифрами числа.
 
-
-<div class="lesson-back" markdown="1">
-
-[← Предыдущая страница: Краткий справочник по синтаксису: главы 1–2]({{ '/csru/ChapterSyntaxSummary/' | relative_url }}){: data-sequence-nav="prev"}
-
-[Содержание курса]({{ '/csru/' | relative_url }})
-
-</div>
+[Предыдущая глава — Глава 2. Классы Math и Random]({{ '/csru/Chapter2/' | relative_url }}){: data-sequence-nav="prev"}
 
 ## Как хранить решения нескольких задач
 
@@ -428,8 +421,4 @@ bool result2b = (a == b) && ((c > d) || (e <= f)); // То же, что result2
 
 [Следующая глава: цикл for →]({{ '/csru/Chapter4/' | relative_url }}) · [Содержание курса]({{ '/csru/' | relative_url }})
 
-<div class="lesson-next" markdown="1">
-
-[Следующая страница: Практика 3.1. Простые условия →]({{ '/csru/Chapter3Ex3.1/' | relative_url }}){: data-sequence-nav="next"}
-
-</div>
+[Следующая глава — Глава 4 — Цикл for]({{ '/csru/Chapter4/' | relative_url }}){: data-sequence-nav="next"}

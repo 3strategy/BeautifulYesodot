@@ -7,9 +7,9 @@ mathjax: true
 lang: he
 ---
 
-<!-- lesson-back:start -->
-[הקודם: תנאים וביטויים לוגיים]({{ '/cs/Chapter3/' | relative_url }}){: data-sequence-nav="prev"}
-<!-- lesson-back:end -->
+
+[התרגול הקודם — תרגול 2.1 - המחלקות Math, Random]({{ '/cs/Chapter2Ex2.1/' | relative_url }}){: data-sequence-nav="prev"}
+
 [⬅ מעבר לתרגול 3.2 - תרגילים בתנאים מורכבים ושארית חלוקה](/cs/Chapter3Ex3.2)
 
 [⬅ מעבר לתרגול מעבדה תחילה - תמר פז - שארית חלוקה](https://cse.net.technion.ac.il/files/2023/09/l3-cs-cond-cs.pdf){:target="_blank"}
@@ -125,8 +125,4 @@ static void Main()
 
 </details>
 
-
-
-<!-- lesson-next:start -->
-[⬅ מעבר לתרגול 3.2 - תרגילים בתנאים מורכבים]({{ '/cs/Chapter3Ex3.2/' | relative_url }}){: data-sequence-nav="next"}
-<!-- lesson-next:end -->
+[התרגול הבא — תרגול 3.2 - תנאים ושארית חלוקה]({{ '/cs/Chapter3Ex3.2/' | relative_url }}){: data-sequence-nav="next"}

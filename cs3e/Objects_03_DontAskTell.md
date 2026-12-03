@@ -9,6 +9,9 @@ tags:
   - Design Principles
 ---
 
+
+[הפרק הקודם — פרק 11.2ג – סיכום שיעור 12.2.26]({{ '/cs3e/Objects_02c_12.2.26/' | relative_url }}){: data-sequence-nav="prev"}
+
 ## Don't Ask – Tell {#dont-ask-tell}
 
 אחד המשפטים החשובים ביותר להבנת תכנות מונחה־עצמים **באמת**, ולא רק ברמת התחביר, הוא:
@@ -48,7 +51,7 @@ tags:
 
 ```csharp
 order.CalculateTotal();
-````
+```
 
 ולא ב־
 
@@ -157,3 +160,5 @@ double area = rect.GetArea();  // rect.Area in C# native propoerties.
 
 
 [practical example](/cs3e/Objects_03bSpriteDemo/)
+
+[הפרק הבא — Objects 03b Sprite Demo]({{ '/cs3e/Objects_03bSpriteDemo/' | relative_url }}){: data-sequence-nav="next"}

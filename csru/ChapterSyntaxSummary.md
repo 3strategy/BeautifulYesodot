@@ -10,15 +10,6 @@ translation_of: /cs/ChapterSyntaxSummary
 {: .box-note}
 Используйте пример как памятку по вводу, вычислениям и выводу. Запустите программу, затем изменяйте по одной строке и объясняйте, как меняется результат.
 
-
-<div class="lesson-back" markdown="1">
-
-[← Предыдущая страница: Практика 2.1. Классы Math и Random]({{ '/csru/Chapter2Ex2.1/' | relative_url }}){: data-sequence-nav="prev"}
-
-[Содержание курса]({{ '/csru/' | relative_url }})
-
-</div>
-
 ## Пример целой программы
 
 `rnd` объявлен внутри класса `Program`, но вне методов. `Main` — точка входа: выполнение начинается с него, а вызов `Q322()` запускает код примера.
@@ -84,9 +75,3 @@ public class Program
 - `==` сравнивает значения, а `=` присваивает значение. Подробнее логические выражения разобраны в главе 3.
 
 [Глава 3: условия →]({{ '/csru/Chapter3/' | relative_url }}) · [Справочник по всей части A →]({{ '/csru/ChapterSyntaxSummary2/' | relative_url }})
-
-<div class="lesson-next" markdown="1">
-
-[Следующая страница: Глава 3. Условия, логические выражения и остаток от деления →]({{ '/csru/Chapter3/' | relative_url }}){: data-sequence-nav="next"}
-
-</div>

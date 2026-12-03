@@ -120,6 +120,84 @@ navbar-links:
     - "Практика 4.2 — счётчики и трассировка": "/csru/Chapter4Ex4.2/"
     - "Практика 4.5 — соседние значения": "/csru/Chapter4Ex4.5/"
 
+  "RU · 5. Цикл while":
+    - "5. Цикл while": "/csru/Chapter5/"
+
+  "RU · 6. Вложенные циклы":
+    - "Основы программирования на C# — часть B": "/cs2/ru/"
+    - "6. Вложенные циклы": "/cs2/ru/Chapter6/"
+    - "6.1. Рисунки с помощью вложенных циклов for": "/cs2/ru/Chapter6Ex6.1/"
+    - "6.2. Задачи на вложенные циклы": "/cs2/ru/Chapter6Ex6.2/"
+    - "6.3. Числовые и символьные узоры": "/cs2/ru/Chapter6Ex6.3/"
+    - "6.4. Вложенные циклы с роботом Карелом": "/cs2/ru/Chapter6Ex6.4Karel/"
+    - "Видеозапись главы 6 — вложенные циклы": "/cs2/ru/VideoLinks/Chapter6VidLinks/"
+
+  "RU · 7. Методы":
+    - "7. Методы — краткое введение": "/cs2/ru/Chapter7Short/"
+    - "7. Методы, параметры и возвращаемые значения": "/cs2/ru/Chapter7Full/"
+    - "7. Методы — продолжение": "/cs2/ru/Chapter7FullB/"
+    - "7.1. Методы void": "/cs2/ru/Chapter7Ex7.1/"
+    - "7.2. Методы void с параметрами": "/cs2/ru/Chapter7Ex7.2/"
+    - "7.3. Методы, возвращающие значение": "/cs2/ru/Chapter7Ex7.3/"
+    - "7.3. Методы, возвращающие значение — решения": "/cs2/ru/Chapter7Ex7.3withSolutions/"
+    - "7.4. Задачи Codewars на методы": "/cs2/ru/Chapter7Ex7.4/"
+    - "7.5. Дополнительные задачи на методы": "/cs2/ru/Chapter7Ex7.5FunctionsNew/"
+    - "Ввод и вывод, параметры и возвращаемые значения": "/cs2/ru/Chapter7Disambiguation/"
+    - "Видеозапись главы 7 — методы": "/cs2/ru/VideoLinks/Chapter7VidLinks/"
+
+  "RU · 8. Строки":
+    - "8. Строки": "/cs2/ru/Chapter8/"
+    - "Индексы символов в строке": "/cs2/ru/Chapter8StringIndexInteractive/"
+    - "8.1. Задачи на строки": "/cs2/ru/Chapter8Ex8.1/"
+
+  "RU · 9. Массивы":
+    - "9. Одномерные массивы": "/cs2/ru/Chapter9/"
+    - "9а. Массивы — версия без анимации": "/cs2/ru/Chapter9a/"
+    - "9б. Массивы — примеры и пояснения": "/cs2/ru/Chapter9b/"
+    - "9в. Массивы счётчиков": "/cs2/ru/Chapter9c/"
+    - "9г. Типовые алгоритмы для массивов": "/cs2/ru/Chapter9d/"
+    - "Индексы элементов массива": "/cs2/ru/Chapter9ArrayIndexInteractive/"
+    - "9.1. Первые задачи на массивы": "/cs2/ru/Chapter9Ex9.1/"
+    - "9.2. Задачи Codewars на массивы": "/cs2/ru/Chapter9Ex9.2/"
+    - "9.3. Экзаменационные задачи на массивы и классы": "/cs2/ru/Chapter9Ex9.3/"
+    - "9.4. Дополнительные задачи Codewars": "/cs2/ru/Chapter9Ex9.4/"
+    - "Видеозапись главы 9 — массивы": "/cs2/ru/VideoLinks/Chapter9VidLinks/"
+    - "Справочник по синтаксису части B — C#": "/cs2/ru/ChapterSyntaxSummaryToPrint/"
+    - "Справочник по синтаксису части B — Java": "/cs2/ru/ChapterSyntaxSummaryToPrintJava/"
+
+  "RU · Начало части C":
+    - "Основы программирования на C# — часть C": "/cs3e/ru/"
+    - "Повторение частей A и B": "/cs3e/ru/ChapterGimelOpening/"
+    - "Групповая работа — читаем и обсуждаем код": "/cs3e/ru/team_work/"
+
+  "RU · 10. Матрицы":
+    - "10. Двумерные массивы": "/cs3e/ru/Chapter10/"
+    - "10.1.1. Строки и столбцы матрицы": "/cs3e/ru/Chapter10BidiInteractive/"
+    - "10.1.2. Диагонали матрицы": "/cs3e/ru/Chapter10BidiInteractiveDiag/"
+    - "10.1. Задачи на двумерные массивы": "/cs3e/ru/Ex/Ex10.1/"
+    - "10.2. Двумерные массивы — экзаменационные задачи": "/cs3e/ru/Ex/Ex10.2/"
+
+  "RU · 11. Объекты":
+    - "11.1. Зачем нужны объекты?": "/cs3e/ru/Objects_01_WhyWhatPrinciples/"
+    - "11y1. Используем готовые классы": "/cs3e/ru/Ex/Ex11y1UsingOurClasses/"
+    - "Игра — объекты в памяти": "/cs3e/ru/objects-array-challenge/"
+    - "11.2. Описываем класс и создаём объекты": "/cs3e/ru/Objects_02_BuildingClasses/"
+    - "11.2б. Массивы объектов и циклы": "/cs3e/ru/Objects_02b_Arrays/"
+    - "Справочник по объектам — C#": "/cs3e/ru/Objects_02_IntermediarySummary/"
+    - "11.2в. Массивы объектов, null и static": "/cs3e/ru/Objects_02c_12.2.26/"
+    - "11.3. Поручайте действия объекту": "/cs3e/ru/Objects_03_DontAskTell/"
+    - "11.3в. Разбор урока 19 февраля": "/cs3e/ru/Objects_03c_19.2.26/"
+    - "11.3б. Как объект Sprite рисует себя": "/cs3e/ru/Objects_03bSpriteDemo/"
+    - "11.4. Поля и свойства в C#": "/cs3e/ru/Objects_04_in_csharp/"
+    - "Тест по инкапсуляции": "/cs3e/ru/objectsQuestionnaire/"
+    - "Тест по наследованию": "/cs3e/ru/inheritenceQuestionnaire/"
+    - "Один объект внутри другого": "/cs3e/ru/nestedObjectsQuestionnaire/"
+    - "Экзамен 2020 — гостиница и комнаты": "/cs3e/ru/02questionnaire2020.6q3/"
+    - "Экзамен 2018 — аэропорт и рейсы": "/cs3e/ru/02questionnaire2018.6q3/"
+    - "Экзамен 2023 — автомобили и камеры": "/cs3e/ru/02questionnaire2023.6q3/"
+    - "11.9. Указатель тем главы об объектах": "/cs3e/ru/Objects_09_Links/"
+    - "Восстановление SQL Server LocalDB": "/cs3e/ru/fixLocalDB/"
+
   פרק 6 לולאות מקוננות:
     - לולאות מקוננות: "/cs2/Chapter6/"
     - תרגול 6.1: "/cs2/Chapter6Ex6.1/"
@@ -160,7 +238,7 @@ navbar-links:
     - סרטוני פרק 9: "https://www.youtube.com/playlist?list=PLnVUJu2KuoA2cT3X-Fui7j6HZJWZM6vnK"
 
 
-    - תקציר תחביר: "/cs2/ChapterSyntaxSummary"
+    - תקציר תחביר: "/cs2/ChapterSyntaxSummaryToPrint/"
 
   חלק ג — כללי:
     - CodeClassroom: &codeclassroom_link
@@ -287,6 +365,7 @@ navbar-menu-sets:
       - "RU · 2. Math и Random"
       - "RU · 3. Условия"
       - "RU · 4. Циклы for"
+      - "RU · 5. Цикл while"
   part-b:
     label: חלק ב
     url: /cs2/
@@ -295,6 +374,14 @@ navbar-menu-sets:
       - פרק 7 פעולות
       - פרק 8 מחרוזות
       - פרק 9 מערכים
+  part-b-ru:
+    label: חלק ב ברוסית
+    url: /cs2/ru/
+    items:
+      - "RU · 6. Вложенные циклы"
+      - "RU · 7. Методы"
+      - "RU · 8. Строки"
+      - "RU · 9. Массивы"
   part-c:
     label: חלק ג
     url: /cs3e/
@@ -302,6 +389,13 @@ navbar-menu-sets:
       - חלק ג — כללי
       - פרק 10 מערך דו ממדי
       - פרק 11 עצמים
+  part-c-ru:
+    label: חלק ג ברוסית
+    url: /cs3e/ru/
+    items:
+      - "RU · Начало части C"
+      - "RU · 10. Матрицы"
+      - "RU · 11. Объекты"
   taba:
     label: תב״א
     url: /taba/00-student-roadmap/
@@ -648,6 +742,26 @@ defaults:
       path: "cs4/team_work"
     values:
       menu_set: part-c
+  -
+    scope:
+      path: "cs2/ru"
+    values:
+      menu_set: part-b-ru
+      lang: ru
+      language: ru
+      direction: ltr
+      css:
+        - "/assets/css/russian-course.css"
+  -
+    scope:
+      path: "cs3e/ru"
+    values:
+      menu_set: part-c-ru
+      lang: ru
+      language: ru
+      direction: ltr
+      css:
+        - "/assets/css/russian-course.css"
   -
     scope:
       path: "interactive/Chapter10"

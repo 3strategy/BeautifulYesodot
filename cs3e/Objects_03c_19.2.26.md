@@ -6,6 +6,9 @@ tags: [C#, OOP, objects, static, current, DontAskTell, Sprite, debugging, bagrut
 lang: he
 ---
 
+
+[הפרק הקודם — Objects 03b Sprite Demo]({{ '/cs3e/Objects_03bSpriteDemo/' | relative_url }}){: data-sequence-nav="prev"}
+
 ## סיכום שיעור (19.2.26)
 
 השיעור נבנה בארבעה חלקים: [פתיח קצר](https://youtu.be/x9I7fFlODqc?t=4), מעבר ללייב־קודינג OOP, דיבוג הגשה של תלמיד, וסיום עם פתרון בגרויות בכתב־יד על הלוח.
@@ -39,3 +42,5 @@ lang: he
 - ([Don’t Ask Tell](https://youtu.be/x9I7fFlODqc?t=802)),
 - תרגול קוד אמיתי עם תקלות אמיתיות ([דיבוג הגשות](https://youtu.be/x9I7fFlODqc?t=4639)),
 - ודיוק בחשיבה לבגרות דרך פתרון מונחה־מורה על לוח ([“לא רק דיגיטלי”](https://youtu.be/x9I7fFlODqc?t=6126)).
+
+[הפרק הבא — פרק 11.4 — שדות מול תכונות ב־C#]({{ '/cs3e/Objects_04_in_csharp/' | relative_url }}){: data-sequence-nav="next"}

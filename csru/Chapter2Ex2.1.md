@@ -10,14 +10,7 @@ translation_of: /cs/Chapter2Ex2.1
 {: .box-note}
 Решите задачи на вычисления и случайный выбор. Сначала попробуйте самостоятельно, затем открывайте решения. Задания с условиями и дополнительные варианты с методами можно завершить после соответствующих глав.
 
-
-<div class="lesson-back" markdown="1">
-
-[← Предыдущая страница: Глава 2. Классы Math и Random]({{ '/csru/Chapter2/' | relative_url }}){: data-sequence-nav="prev"}
-
-[Содержание курса]({{ '/csru/' | relative_url }})
-
-</div>
+[Предыдущее упражнение — Практика 1.2 — переменные и вычисления]({{ '/csru/Chapter1Ex1.2/' | relative_url }}){: data-sequence-nav="prev"}
 
 ## 2.1.1. Площадь и диагональ прямоугольника {#id2.1.1}
 
@@ -330,8 +323,4 @@ static void Main()
 
 [Вернуться к объяснению Math и Random]({{ '/csru/Chapter2/' | relative_url }}) · [Содержание курса]({{ '/csru/' | relative_url }})
 
-<div class="lesson-next" markdown="1">
-
-[Следующая страница: Краткий справочник по синтаксису: главы 1–2 →]({{ '/csru/ChapterSyntaxSummary/' | relative_url }}){: data-sequence-nav="next"}
-
-</div>
+[Следующее упражнение — Практика 3.1. Простые условия]({{ '/csru/Chapter3Ex3.1/' | relative_url }}){: data-sequence-nav="next"}

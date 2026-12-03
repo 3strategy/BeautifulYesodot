@@ -10,15 +10,6 @@ translation_of: /cs/Chapter1Hagashot
 {: .box-note}
 На этой странице вы подготовите программу для задания из CodeClassroom, запустите её у себя и перенесёте проверенное решение в систему.
 
-
-<div class="lesson-back" markdown="1">
-
-[← Предыдущая страница: Глава 1. Первая программа на C#]({{ '/csru/Chapter1/' | relative_url }}){: data-sequence-nav="prev"}
-
-[Содержание курса]({{ '/csru/' | relative_url }})
-
-</div>
-
 ## Подготовка решения
 
 1. Откройте задание в [CodeClassroom](https://codeclassroom.io). Для присоединения к классу используйте код, который вам выдали.
@@ -88,9 +79,3 @@ public class Program
 Если система сравнивает вывод автоматически, печатайте только то, что требуется в задании. Дополнительная фраза вроде «Введите число» может изменить результат проверки.
 
 [Практика 1.1 →]({{ '/csru/Chapter1Ex1.1/' | relative_url }}) · [Продолжить: глава 1b →]({{ '/csru/Chapter1b/' | relative_url }})
-
-<div class="lesson-next" markdown="1">
-
-[Следующая страница: Сочетания клавиш в Visual Studio →]({{ '/csru/Chapter1Shortcuts/' | relative_url }}){: data-sequence-nav="next"}
-
-</div>

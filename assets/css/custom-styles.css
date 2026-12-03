@@ -630,16 +630,16 @@ body {
 }
 
 /* Russian course entries remain LTR even when selected on a Hebrew page. */
-.navbar-custom [data-menu-sets~="part-a-ru"],
-.navbar-custom [data-menu-sets~="part-a-ru"] .dropdown-menu,
-.navbar-custom [data-menu-sets~="part-a-ru"] .dropdown-menu .dropdown-item {
+.navbar-custom :is([data-menu-sets~="part-a-ru"], [data-menu-sets~="part-b-ru"], [data-menu-sets~="part-c-ru"]),
+.navbar-custom :is([data-menu-sets~="part-a-ru"], [data-menu-sets~="part-b-ru"], [data-menu-sets~="part-c-ru"]) .dropdown-menu,
+.navbar-custom :is([data-menu-sets~="part-a-ru"], [data-menu-sets~="part-b-ru"], [data-menu-sets~="part-c-ru"]) .dropdown-menu .dropdown-item {
     direction: ltr;
     text-align: left;
     white-space: normal;
 }
 
 @media (min-width: 1200px) {
-    .navbar-custom [data-menu-sets~="part-a-ru"] > .nav-link {
+    .navbar-custom :is([data-menu-sets~="part-a-ru"], [data-menu-sets~="part-b-ru"], [data-menu-sets~="part-c-ru"]) > .nav-link {
         max-inline-size: 6.75rem;
         padding-block: 0.3125rem;
         font-size: 0.75rem;

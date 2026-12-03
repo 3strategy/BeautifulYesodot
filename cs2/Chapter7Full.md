@@ -8,6 +8,9 @@ mathjax: true
 lang: he
 ---
 
+
+[הפרק הקודם — פרק 7 - פונקציות מקוצר]({{ '/cs2/Chapter7Short/' | relative_url }}){: data-sequence-nav="prev"}
+
 <head>
   <style>
     #anim-container {
@@ -642,3 +645,5 @@ s = s.ToUpper().Replace("WORLD", "C#").Replace("HELLO,", "Go");
 ## קישורים
   
 [⬅ עברו  לנקודות צפיה חשובות בסרטון שיעור 7b](/cs2/VideoLinks/Chapter7VidLinks)
+
+[הפרק הבא — פרק 7 - פונקציות (המשך)]({{ '/cs2/Chapter7FullB/' | relative_url }}){: data-sequence-nav="next"}

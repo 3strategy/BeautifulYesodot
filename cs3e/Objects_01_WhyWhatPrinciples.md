@@ -7,6 +7,9 @@ lang: he
 menu_set: part-c
 ---
 
+
+[הפרק הקודם — פרק 10 – מערך דו ממדי]({{ '/cs3e/Chapter10/' | relative_url }}){: data-sequence-nav="prev"}
+
 ## למה לחשוב במונחים של עצמים? {#id-why-procedural}
 
 **למה קוד פרוצדורלי לבדו לא מספיק?**
@@ -237,3 +240,5 @@ graph TD
 A[Class] --> B[Object 1]
 A --> C[Object 2]
 ```
+
+[הפרק הבא — פרק 11.2 – בניית מחלקה ויצירת עצמים]({{ '/cs3e/Objects_02_BuildingClasses/' | relative_url }}){: data-sequence-nav="next"}
