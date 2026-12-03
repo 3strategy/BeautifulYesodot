@@ -338,7 +338,7 @@ main {
 - Opt in using `data-sequence-nav="next"` or `data-sequence-nav="prev"` on existing
   links inside `main`. Swipe right means next; left means previous. Do not infer
   sequence order from filenames, navbar entries, or browser history.
-- Taba's student roadmap through lessons 01–27 is enabled. Lessons 07, 14, 21
+- Taba's student roadmap through lessons 01–27 is enabled. Lessons 07, 21
   and 27 are reserved slots for future content; keep their numbers and navigation.
   Preserve the tags when editing the `lesson-back` / `lesson-next` regions.
   The teacher plan, alternative setup guides under lesson 02, and final

@@ -9,8 +9,7 @@ Taba: student roadmap → 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 �
 10 → 11 → 12 → 13 → 14 → 15 → 16 → 17 → 18 → 19 → 20 → 21 → 22 →
 23 → 24 → 25 → 26 → 27. There are 28 enabled pages.
 
-Lessons 07, 14, 21 and 27 are intentionally empty reserved slots after groups
-of six, six, six and five substantive lessons. They include ordinary and swipe
+Lesson 14 opens the interactive Object Lab. Lessons 07, 21 and 27 are reserved slots. They include ordinary and swipe
 navigation so future content can replace the note without changing the route.
 The teacher plan and alternative IDE setup guides under lesson 02 are not swipe
 steps. The student roadmap has no previous swipe, and lesson 27 has no next

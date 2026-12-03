@@ -77,7 +77,7 @@ flowchart LR
 | [11 — מבינים את Razor Pages ואת התבנית המשותפת]({{ '/taba/11-razor-layout' | relative_url }}) | ליבה |
 | [12 — הדף הדינמי הראשון]({{ '/taba/12-first-dynamic-page' | relative_url }}) | ליבה |
 | [13 — מכרטיס HTML לאובייקט Animal]({{ '/taba/13-animal-model' | relative_url }}) | ליבה |
-| [14 — מקום לשיעור נוסף]({{ '/taba/14-reserved/' | relative_url }}) | מקום לשיעור נוסף |
+| [14 — מעבדת האובייקטים]({{ '/taba/14-reserved/' | relative_url }}) | עצמים והפניות, תכונות ושמירה במסד נתונים |
 | [15 — הנתונים נשמרים עם EF Core ו־SQLite]({{ '/taba/15-ef-sqlite' | relative_url }}) | ליבה |
 | [16 — מוסיפים חיה ובודקים קלט]({{ '/taba/16-create-validation' | relative_url }}) | ליבה |
 | [17 — מעדכנים ומוחקים רשומות]({{ '/taba/17-edit-delete' | relative_url }}) | ליבה |

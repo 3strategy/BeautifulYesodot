@@ -297,7 +297,7 @@ navbar-links:
     - "11 — מבינים את Razor Pages ואת התבנית המשותפת": "/taba/11-razor-layout/"
     - "12 — הדף הדינמי הראשון": "/taba/12-first-dynamic-page/"
     - "13 — מכרטיס HTML לאובייקט Animal": "/taba/13-animal-model/"
-    - "14 — מקום לשיעור נוסף": "/taba/14-reserved/"
+    - "14 — מעבדת האובייקטים": "/taba/14-reserved/"
     - "15 — הנתונים נשמרים עם EF Core ו־SQLite": "/taba/15-ef-sqlite/"
     - "16 — מוסיפים חיה ובודקים קלט": "/taba/16-create-validation/"
     - "17 — מעדכנים ומוחקים רשומות": "/taba/17-edit-delete/"
