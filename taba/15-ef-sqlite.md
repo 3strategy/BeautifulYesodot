@@ -51,9 +51,24 @@ Animal מתארת רשומה. AppDbContext מחבר את EF לטבלאות. DbSe
 
 הפקודות יוצרות את המיגרציה אצלכם. שמרו ב־Git את קובצי המיגרציות. אחרי Pull במחשב אחר הריצו `dotnet tool restore` משורש המאגר. אם התקבלו מיגרציות חדשות, עברו לתיקיית הפרויקט והריצו `dotnet ef database update`. אין לשתף מסד פעיל בין מחשבים דרך Git.
 
-### פקודות השלב
+### פותחים את חלון הפקודות
 
-פתחו טרמינל בתיקיית הפרויקט שלכם, שבה נמצא קובץ ה־`.csproj`, והוסיפו את החבילות.
+ב־**Visual Studio** פתחו את התפריט **Tools**, עברו אל **NuGet Package Manager** ובחרו **Package Manager Console**.
+
+![פתיחת Package Manager Console מתוך תפריט Tools ב־Visual Studio]({{ '/assets/img/taba/visual-studio-package-manager-console.png' | relative_url }})
+
+בחלון שנפתח תופיע השורה <bdi dir="ltr"><code>PM&gt;</code></bdi>. זה הסימן שהחלון מוכן לקבל פקודה. הקלידו אחריו רק את הפקודה ולחצו **Enter**. ב־VS Code או ב־Rider אפשר להריץ את פקודות ה־`dotnet` בטרמינל של הפרויקט.
+
+### מוצאים את תיקיית הפרויקט
+
+1. הקלידו `dir` ולחצו **Enter**. הפקודה מציגה את הקבצים והתיקיות במקום שבו אתם נמצאים כרגע.
+2. חפשו ברשימה קובץ ששמו מסתיים ב־`.csproj`, למשל `RazorPractice.csproj`. אם הוא מופיע, אתם כבר בתיקיית הפרויקט. המשיכו להתקנת החבילות.
+3. אם מופיעים קובץ פתרון (`.sln` או `.slnx`) ותיקייה בשם הפרויקט, וקובץ ה־`.csproj` חסר, אתם בתיקיית הפתרון. בדוגמה שלנו גם התיקייה החיצונית וגם הפנימית נקראות `RazorPractice`. כדי להיכנס לפנימית הקלידו `cd RazorPractice` ולחצו **Enter**. הפקודה `cd` היא קיצור של *change directory*. אחרי הרווח כותבים את שם התיקייה שרוצים להיכנס אליה, כפי שהופיע אצלכם ב־`dir`. אם השם כולל רווחים, הקיפו אותו במירכאות, למשל `cd "My Project"`.
+4. אחרי המעבר הקלידו שוב `dir`. כשתראו את קובץ ה־`.csproj` לצד `Program.cs`, אתם במקום הנכון.
+
+### מתקינים את חבילות NuGet בתיקיית הפרויקט
+
+הריצו כל שורה בנפרד והמתינו לסיום לפני השורה הבאה.
 
 ```shell
 dotnet add package Microsoft.EntityFrameworkCore.Sqlite --version 10.0.10
@@ -61,24 +76,16 @@ dotnet add package Microsoft.EntityFrameworkCore.Design --version 10.0.10
 dotnet add package SQLitePCLRaw.bundle_e_sqlite3 --version 3.0.5
 ```
 
-משורש המאגר (התיקייה שבה נמצא `.git`), התקינו פעם אחת את הכלי של EF ושמרו ב־Git גם את `.config/dotnet-tools.json` שנוצר.
+### מתקינים את כלי EF בשורש המאגר
+
+את הכלי מתקינים בתיקייה שמכילה את `.git`. ב־Package Manager Console הקלידו `dir -Force` כדי להציג גם תיקיות מוסתרות. אם אתם רואים את `.git`, הישארו כאן. אם נכנסתם לתיקיית הפרויקט שבדוגמה, הקלידו `cd ..` ולחצו **Enter** כדי לחזור לתיקיית הפתרון. שתי הנקודות מציינות את התיקייה שנמצאת קומה אחת מעליכם. הקלידו שוב `dir -Force` ובדקו שמופיעה `.git`.
+
+הריצו את שתי הפקודות הבאות פעם אחת ושמרו ב־Git גם את הקובץ `.config/dotnet-tools.json` שנוצר.
 
 ```shell
 dotnet new tool-manifest --output .config
 dotnet tool install dotnet-ef --version 10.0.10
 ```
-
-לאחר שינויי הקוד שבהמשך, חזרו לתיקיית הפרויקט, לצד קובץ ה־`.csproj`, והריצו את הפקודות ליצירת המיגרציה ולעדכון המסד.
-
-```shell
-dotnet ef migrations add InitialAnimals
-dotnet ef database update
-```
-
-{: .box-note}
-הפקודה `migrations add InitialAnimals` יוצרת בתיקיית `Migrations` שני קבצים ששמותיהם מתחילים בתאריך ובשעה ומסתיימים ב־`_InitialAnimals.cs` וב־`_InitialAnimals.Designer.cs`. המספר בתחילת השם יהיה שונה בכל יצירה — זה תקין. השאירו את השמות ואת מזהה המיגרציה כפי שנוצרו אצלכם; אין לשנות אותם כדי להתאים לצילום או לדוגמה. בנוסף נוצר `AppDbContextModelSnapshot.cs`, שמתאר את מבנה המודל הנוכחי.
-
-לאחר `database update`, בדקו שנוצר `App.db` בתיקיית הפרויקט. שמרו ב־Git את קובצי `Migrations`; מסד הנתונים המקומי נשאר מחוץ למאגר, לפי `.gitignore`.
 
 ## השינויים בקוד
 
@@ -185,6 +192,20 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
 </details>
 -->
+
+## יוצרים מיגרציה ומעדכנים את מסד הנתונים
+
+אחרי ששמרתם את שינויי הקוד, חזרו לחלון הפקודות והקלידו `dir`. אם נשארתם בתיקיית הפתרון שמעל הפרויקט, היכנסו שוב לתיקיית הפרויקט (בדוגמה שלנו, `cd RazorPractice`). ודאו בעזרת `dir` שקובץ ה־`.csproj` מופיע, ואז הריצו את הפקודות הבאות.
+
+```shell
+dotnet ef migrations add InitialAnimals
+dotnet ef database update
+```
+
+{: .box-note}
+הפקודה `migrations add InitialAnimals` יוצרת בתיקיית `Migrations` שני קבצים ששמותיהם מתחילים בתאריך ובשעה ומסתיימים ב־`_InitialAnimals.cs` וב־`_InitialAnimals.Designer.cs`. המספר בתחילת השם יהיה שונה בכל יצירה — זה תקין. השאירו את השמות ואת מזהה המיגרציה כפי שנוצרו אצלכם; אין לשנות אותם כדי להתאים לצילום או לדוגמה. בנוסף נוצר `AppDbContextModelSnapshot.cs`, שמתאר את מבנה המודל הנוכחי.
+
+לאחר `database update`, בדקו שנוצר `App.db` בתיקיית הפרויקט. שמרו ב־Git את קובצי `Migrations`; מסד הנתונים המקומי נשאר מחוץ למאגר, לפי `.gitignore`.
 
 ## מריצים ובודקים
 
