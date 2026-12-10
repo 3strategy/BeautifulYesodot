@@ -133,19 +133,13 @@ In `Pages`, create `Guide.cshtml` and enter these two lines.
 @model GuideModel
 ````
 
-In the same folder, create `Guide.cshtml.cs`. Open `Pages/Index.cshtml.cs` and find the line starting with `namespace`. Our example uses `namespace GuysRazor1.Pages`. Write the following lines at the top of **`Guide.cshtml.cs`**, replacing `GuysRazor1` with just the part between `namespace` and `.Pages` in your file. Include the semicolon at the end of the line.
-
-````csharp
-using Microsoft.AspNetCore.Mvc.RazorPages;
-
-namespace GuysRazor1.Pages;
-````
+In the same folder, create an empty file named `Guide.cshtml.cs`. We will add the full code below.
 
 </details>
 
 ### `Pages/Guide.cshtml`
 
-Keep the first two lines, `@page` and `@model`, as generated. If there is a block starting with `@{` below them, replace that block and everything after it with the following snippet. If the file ends at `@model`, add the snippet directly below it.
+Keep the `@page` and `@model` lines at the top. Paste the following snippet directly below them, replacing anything already there.
 
 ````cshtml
 @{
@@ -161,28 +155,34 @@ Keep the first two lines, `@page` and `@model`, as generated. If there is a bloc
 
 The page’s `@model` line connects it to the `GuideModel` class in this file. When the browser requests `/Guide`, `OnGet` reads the article from the fixed path `Content/care.md` and prepares it for display. The request URL cannot choose a file on your computer.
 
-1. Find the `namespace` line in this file. The name between `namespace` and `.Pages` is what you will use for `YourProject` below. For example, take just `GuysRazor1` from `namespace GuysRazor1.Pages`.
-2. At the top of `Guide.cshtml.cs`, add `using GuysRazor1.Services;` beside the other `using` lines, substituting your own name for `GuysRazor1`. We will create `Services` in the next step.
-3. If Visual Studio generated an empty class, replace the entire class from `public class GuideModel` through its closing `}` with the code below. Keep the `namespace` line and its outer braces if present. If you created the file manually, add the code after the `namespace` line.
+Open `Pages/Index.cshtml.cs` and look between `namespace` and `.Pages`. In our example, that name is `GuysRazor1`.
+
+Replace **the entire contents of `Pages/Guide.cshtml.cs`** with the code below. On the two lines marked with comments, replace only `GuysRazor1` with the name you found. We will add `MarkdownRenderer` in the next step.
 
 ````csharp
-/// <summary>טוען מאמר מקובץ ידוע. כתובת הבקשה אינה בוחרת נתיב במחשב.</summary>
-public class GuideModel(IWebHostEnvironment environment, MarkdownRenderer renderer) : PageModel
-{
-    public string ArticleHtml { get; private set; } = "";
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using GuysRazor1.Services;  // Use your project name here
 
-    /// <summary>מכין את התוכן כאשר הדפדפן מבקש את הדף.</summary>
-    public void OnGet()
+namespace GuysRazor1.Pages  // Use the same name here
+{
+    /// <summary>טוען מאמר מקובץ ידוע. כתובת הבקשה אינה בוחרת נתיב במחשב.</summary>
+    public class GuideModel(IWebHostEnvironment environment, MarkdownRenderer renderer) : PageModel
     {
-        string path = Path.Combine(environment.ContentRootPath, "Content", "care.md");
-        ArticleHtml = renderer.Render(System.IO.File.ReadAllText(path));
+        public string ArticleHtml { get; private set; } = "";
+
+        /// <summary>מכין את התוכן כאשר הדפדפן מבקש את הדף.</summary>
+        public void OnGet()
+        {
+            string path = Path.Combine(environment.ContentRootPath, "Content", "care.md");
+            ArticleHtml = renderer.Render(System.IO.File.ReadAllText(path));
+        }
     }
 }
 ````
 
 ### `Services/MarkdownRenderer.cs`
 
-If needed, create the `Services` folder alongside `Pages` and `Content`. Create `MarkdownRenderer.cs` inside it and paste the following code. In `namespace YourProject.Services;`, replace `YourProject` with the name you found in `Guide.cshtml.cs`. Our example becomes `namespace GuysRazor1.Services;`.
+If needed, create the `Services` folder alongside `Pages` and `Content`. Create `MarkdownRenderer.cs` inside it and paste the following code. Replace `YourProject` with the same name you used in `Guide.cshtml.cs`, for example `GuysRazor1`.
 
 ````csharp
 using Ganss.Xss;

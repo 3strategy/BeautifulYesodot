@@ -133,19 +133,13 @@ dotnet add package HtmlSanitizer --version 9.2.1039
 @model GuideModel
 ````
 
-В той же папке создайте `Guide.cshtml.cs`. Откройте `Pages/Index.cshtml.cs` и найдите строку, которая начинается с `namespace`. В нашем примере это `namespace GuysRazor1.Pages`. В начале файла **`Guide.cshtml.cs`** напишите следующие строки. Вместо `GuysRazor1` подставьте только ту часть, которая у вас стоит между `namespace` и `.Pages`. Обратите внимание на точку с запятой в конце строки.
-
-````csharp
-using Microsoft.AspNetCore.Mvc.RazorPages;
-
-namespace GuysRazor1.Pages;
-````
+В той же папке создайте пустой файл `Guide.cshtml.cs`. Полный код добавим ниже.
 
 </details>
 
 ### `Pages/Guide.cshtml`
 
-Сохраните первые две строки, `@page` и `@model`. Если под ними есть блок, начинающийся с `@{`, замените его и всё, что идёт за ним, следующим фрагментом. Если файл заканчивается строкой `@model`, добавьте фрагмент сразу после неё.
+Оставьте в начале файла строки `@page` и `@model`. Вставьте следующий фрагмент сразу после них, заменив всё, что было ниже.
 
 ````cshtml
 @{
@@ -161,28 +155,34 @@ namespace GuysRazor1.Pages;
 
 Строка `@model` связывает страницу с классом `GuideModel` в этом файле. Когда браузер запрашивает `/Guide`, метод `OnGet` читает статью из заранее заданного файла `Content/care.md` и готовит её к показу.
 
-1. Найдите в этом файле строку `namespace`. Имя между `namespace` и `.Pages` понадобится дальше вместо `YourProject`. Например, из `namespace GuysRazor1.Pages` берём только `GuysRazor1`.
-2. В начале `Guide.cshtml.cs` рядом с другими строками `using` добавьте `using GuysRazor1.Services;`, подставив своё имя вместо `GuysRazor1`. На следующем шаге мы создадим `Services`.
-3. Если Visual Studio создала пустой класс, замените его целиком, от строки `public class GuideModel` до закрывающей скобки `}` этого класса, кодом ниже. Сохраните строку `namespace` и внешнюю пару фигурных скобок, если она есть. Если вы создали файл вручную, добавьте код после строки `namespace`.
+Откройте `Pages/Index.cshtml.cs` и посмотрите, что написано между `namespace` и `.Pages`. В нашем примере это `GuysRazor1`.
+
+Замените **всё содержимое файла `Pages/Guide.cshtml.cs`** кодом ниже. В двух строках с комментариями замените только `GuysRazor1` на найденное имя. На следующем шаге мы добавим `MarkdownRenderer`.
 
 ````csharp
-/// <summary>טוען מאמר מקובץ ידוע. כתובת הבקשה אינה בוחרת נתיב במחשב.</summary>
-public class GuideModel(IWebHostEnvironment environment, MarkdownRenderer renderer) : PageModel
-{
-    public string ArticleHtml { get; private set; } = "";
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using GuysRazor1.Services;  // Use your project name here
 
-    /// <summary>מכין את התוכן כאשר הדפדפן מבקש את הדף.</summary>
-    public void OnGet()
+namespace GuysRazor1.Pages  // Use the same name here
+{
+    /// <summary>טוען מאמר מקובץ ידוע. כתובת הבקשה אינה בוחרת נתיב במחשב.</summary>
+    public class GuideModel(IWebHostEnvironment environment, MarkdownRenderer renderer) : PageModel
     {
-        string path = Path.Combine(environment.ContentRootPath, "Content", "care.md");
-        ArticleHtml = renderer.Render(System.IO.File.ReadAllText(path));
+        public string ArticleHtml { get; private set; } = "";
+
+        /// <summary>מכין את התוכן כאשר הדפדפן מבקש את הדף.</summary>
+        public void OnGet()
+        {
+            string path = Path.Combine(environment.ContentRootPath, "Content", "care.md");
+            ArticleHtml = renderer.Render(System.IO.File.ReadAllText(path));
+        }
     }
 }
 ````
 
 ### `Services/MarkdownRenderer.cs`
 
-Если папки `Services` ещё нет, создайте её на одном уровне с `Pages` и `Content`. Создайте в ней файл `MarkdownRenderer.cs` и вставьте следующий код. В строке `namespace YourProject.Services;` замените `YourProject` именем из `Guide.cshtml.cs`. В нашем примере получится `namespace GuysRazor1.Services;`.
+Если папки `Services` ещё нет, создайте её на одном уровне с `Pages` и `Content`. Создайте в ней файл `MarkdownRenderer.cs` и вставьте следующий код. Вместо `YourProject` напишите то же имя, что и в `Guide.cshtml.cs`, например `GuysRazor1`.
 
 ````csharp
 using Ganss.Xss;

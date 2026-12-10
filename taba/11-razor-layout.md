@@ -125,19 +125,13 @@ dotnet add package HtmlSanitizer --version 9.2.1039
 @model GuideModel
 ````
 
-באותה תיקייה צרו גם את `Guide.cshtml.cs`. פתחו את `Pages/Index.cshtml.cs` וחפשו את השורה שמתחילה ב־`namespace`. בדוגמה שלנו כתוב `namespace GuysRazor1.Pages`. כתבו בתחילת **`Guide.cshtml.cs`** את השורות הבאות, והחליפו את `GuysRazor1` רק בחלק שמופיע אצלכם בין `namespace` ל־`.Pages`. שימו לב לנקודה־פסיק בסוף השורה.
-
-````csharp
-using Microsoft.AspNetCore.Mvc.RazorPages;
-
-namespace GuysRazor1.Pages;
-````
+באותה תיקייה צרו קובץ ריק בשם `Guide.cshtml.cs`. את הקוד המלא נוסיף בהמשך.
 
 </details>
 
 ### `Pages/Guide.cshtml`
 
-השאירו את שתי השורות הראשונות, `@page` ו־`@model`, כפי שנוצרו. אם כבר מופיע מתחתיהן בלוק שמתחיל ב־`@{`, החליפו אותו ואת כל מה שאחריו בקטע הבא. אם הקובץ מסתיים בשורת `@model`, הוסיפו את הקטע מיד אחריה.
+השאירו את השורות `@page` ו־`@model` בראש הקובץ. הדביקו את הקטע הבא מיד אחריהן במקום כל מה שמופיע מתחתיהן.
 
 ````cshtml
 @{
@@ -153,28 +147,34 @@ namespace GuysRazor1.Pages;
 
 השורה `@model` בדף מחברת אותו למחלקה `GuideModel` שבקובץ הזה. כשהדפדפן מבקש את `/Guide`, הפעולה `OnGet` קוראת את המאמר מתוך `Content/care.md` ומכינה אותו להצגה.
 
-1. מצאו את שורת ה־`namespace` בקובץ הזה. השם שבין `namespace` ל־`.Pages` הוא השם שנשתמש בו בהמשך במקום `YourProject`. לדוגמה, מתוך `namespace GuysRazor1.Pages` לוקחים רק את `GuysRazor1`.
-2. בראש `Guide.cshtml.cs`, ליד שאר שורות ה־`using`, הוסיפו `using GuysRazor1.Services;` עם השם שלכם במקום `GuysRazor1`. ניצור את `Services` בצעד הבא.
-3. אם Visual Studio יצר מחלקה ריקה, החליפו את כל המחלקה, מהשורה `public class GuideModel` ועד הסוגר `}` שלה, בקוד הבא. השאירו את שורת ה־`namespace` ואת זוג הסוגריים החיצוני שלה אם הוא קיים. אם יצרתם את הקובץ ידנית, הוסיפו את הקוד אחרי שורת ה־`namespace`.
+פתחו את `Pages/Index.cshtml.cs` ובדקו מה כתוב בין `namespace` ל־`.Pages`. בדוגמה שלנו זה `GuysRazor1`.
+
+החליפו את **כל התוכן של `Pages/Guide.cshtml.cs`** בקוד הבא. בשתי השורות המסומנות בהערה החליפו רק את `GuysRazor1` בשם שמצאתם. את `MarkdownRenderer` נוסיף בצעד הבא.
 
 ````csharp
-/// <summary>טוען מאמר מקובץ ידוע. כתובת הבקשה אינה בוחרת נתיב במחשב.</summary>
-public class GuideModel(IWebHostEnvironment environment, MarkdownRenderer renderer) : PageModel
-{
-    public string ArticleHtml { get; private set; } = "";
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using GuysRazor1.Services;  // Use your project name here
 
-    /// <summary>מכין את התוכן כאשר הדפדפן מבקש את הדף.</summary>
-    public void OnGet()
+namespace GuysRazor1.Pages  // Use the same name here
+{
+    /// <summary>טוען מאמר מקובץ ידוע. כתובת הבקשה אינה בוחרת נתיב במחשב.</summary>
+    public class GuideModel(IWebHostEnvironment environment, MarkdownRenderer renderer) : PageModel
     {
-        string path = Path.Combine(environment.ContentRootPath, "Content", "care.md");
-        ArticleHtml = renderer.Render(System.IO.File.ReadAllText(path));
+        public string ArticleHtml { get; private set; } = "";
+
+        /// <summary>מכין את התוכן כאשר הדפדפן מבקש את הדף.</summary>
+        public void OnGet()
+        {
+            string path = Path.Combine(environment.ContentRootPath, "Content", "care.md");
+            ArticleHtml = renderer.Render(System.IO.File.ReadAllText(path));
+        }
     }
 }
 ````
 
 ### `Services/MarkdownRenderer.cs`
 
-צרו תיקייה בשם `Services` לצד `Pages` ו־`Content`, אם היא עדיין חסרה. בתוכה צרו את `MarkdownRenderer.cs` והדביקו בו את הקוד הבא. בשורת `namespace YourProject.Services;` החליפו את `YourProject` בשם שמצאתם ב־`Guide.cshtml.cs`. בדוגמה שלנו יתקבל `namespace GuysRazor1.Services;`.
+צרו את התיקייה `Services` לצד `Pages` ו־`Content` אם היא עדיין חסרה. בתוכה צרו את `MarkdownRenderer.cs` והדביקו בו את הקוד הבא. במקום `YourProject` כתבו את אותו שם שהשתמשתם בו ב־`Guide.cshtml.cs`, למשל `GuysRazor1`.
 
 ````csharp
 using Ganss.Xss;
