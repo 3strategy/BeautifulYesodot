@@ -69,9 +69,6 @@ dotnet ef database update
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Models/Animal.cs
-+++ b/Models/Animal.cs
-@@ -1,10 +1,19 @@
 +using System.ComponentModel.DataAnnotations;
 +
  namespace YourProject.Models;
@@ -160,9 +157,6 @@ public class CreateModel(AppDbContext db) : PageModel
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Pages/Animals/Index.cshtml
-+++ b/Pages/Animals/Index.cshtml
-@@ -3,11 +3,12 @@
  @{
      ViewData["Title"] = "החיות";
  }

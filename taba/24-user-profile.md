@@ -276,9 +276,6 @@ public class ProfileModel(UserManager<AppUser> users) : PageModel
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Pages/Shared/_LoginPartial.cshtml
-+++ b/Pages/Shared/_LoginPartial.cshtml
-@@ -1,6 +1,7 @@
  @if (User.Identity?.IsAuthenticated == true)
  {
 +    <a asp-page="/Account/Profile">הפרופיל שלי</a>

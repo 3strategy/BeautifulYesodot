@@ -67,9 +67,6 @@ dotnet ef database update --context AppDbContext
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Models/Animal.cs
-+++ b/Models/Animal.cs
-@@ -5,8 +5,10 @@ namespace YourProject.Models;
  /// <summary>חיה אחת באתר, הנשמרת כרשומה בטבלת Animals.</summary>
  public class Animal
  {
@@ -87,9 +84,6 @@ dotnet ef database update --context AppDbContext
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Models/Keeper.cs
-+++ b/Models/Keeper.cs
-@@ -5,8 +5,10 @@ namespace YourProject.Models;
  /// <summary>מטפל עסקי, שאינו חשבון כניסה לאתר.</summary>
  public class Keeper
  {
@@ -107,16 +101,14 @@ dotnet ef database update --context AppDbContext
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Pages/Animals/Create.cshtml.cs
-+++ b/Pages/Animals/Create.cshtml.cs
-@@ -1,4 +1,6 @@
 +using System.Security.Claims;
 +using Microsoft.AspNetCore.Authorization;
  using Microsoft.AspNetCore.Mvc;
  using Microsoft.AspNetCore.Mvc.RazorPages;
  using Microsoft.AspNetCore.Mvc.Rendering;
  using Microsoft.EntityFrameworkCore;
-@@ -7,8 +9,9 @@ using YourProject.Models;
+ using YourProject.Data;
+ using YourProject.Models;
 
  namespace YourProject.Pages.Animals;
 
@@ -125,8 +117,11 @@ dotnet ef database update --context AppDbContext
  public class CreateModel(AppDbContext db) : PageModel
  {
      public SelectList KeeperOptions { get; private set; } = new(Array.Empty<Keeper>(), "Id", "Name");
+````
 
-@@ -31,8 +34,9 @@ public class CreateModel(AppDbContext db) : PageModel
+באותו קובץ, בתוך `OnPostAsync`, מצאו את השורה `var animal = new Animal` והוסיפו את מזהה המשתמש לשדות של החיה החדשה.
+
+````diff
          if (!ModelState.IsValid) return Page();
 
          var animal = new Animal
@@ -143,16 +138,14 @@ dotnet ef database update --context AppDbContext
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Pages/Animals/Edit.cshtml.cs
-+++ b/Pages/Animals/Edit.cshtml.cs
-@@ -1,4 +1,6 @@
 +using System.Security.Claims;
 +using Microsoft.AspNetCore.Authorization;
  using Microsoft.AspNetCore.Mvc;
  using Microsoft.AspNetCore.Mvc.RazorPages;
  using Microsoft.AspNetCore.Mvc.Rendering;
  using Microsoft.EntityFrameworkCore;
-@@ -7,8 +9,9 @@ using YourProject.Models;
+ using YourProject.Data;
+ using YourProject.Models;
 
  namespace YourProject.Pages.Animals;
 
@@ -161,8 +154,11 @@ dotnet ef database update --context AppDbContext
  public class EditModel(AppDbContext db) : PageModel
  {
      public SelectList KeeperOptions { get; private set; } = new(Array.Empty<Keeper>(), "Id", "Name");
+````
 
-@@ -23,8 +26,9 @@ public class EditModel(AppDbContext db) : PageModel
+בהמשך אותו קובץ הוסיפו את בדיקת הבעלות בשתי הפעולות, גם ב־`OnGetAsync` וגם ב־`OnPostAsync`.
+
+````diff
      public async Task<IActionResult> OnGetAsync(int id)
      {
          var existing = await db.Animals.FindAsync(id);
@@ -172,7 +168,8 @@ dotnet ef database update --context AppDbContext
          await LoadKeepersAsync();
          return Page();
      }
-@@ -33,8 +37,9 @@ public class EditModel(AppDbContext db) : PageModel
+
+     /// <summary>מחפש מחדש לפי הכתובת; Id שהגיע בטופס אינו משנה את הרשומה שנבחרה.</summary>
      public async Task<IActionResult> OnPostAsync(int id)
      {
          var existing = await db.Animals.FindAsync(id);
@@ -189,9 +186,6 @@ dotnet ef database update --context AppDbContext
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Pages/Animals/Delete.cshtml.cs
-+++ b/Pages/Animals/Delete.cshtml.cs
-@@ -1,28 +1,33 @@
 +using System.Security.Claims;
 +using Microsoft.AspNetCore.Authorization;
  using Microsoft.AspNetCore.Mvc;
@@ -232,9 +226,6 @@ dotnet ef database update --context AppDbContext
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Pages/Keepers/Create.cshtml.cs
-+++ b/Pages/Keepers/Create.cshtml.cs
-@@ -1,12 +1,15 @@
 +using System.Security.Claims;
 +using Microsoft.AspNetCore.Authorization;
  using Microsoft.AspNetCore.Mvc;
@@ -250,7 +241,7 @@ dotnet ef database update --context AppDbContext
  {
      [BindProperty]
      public Keeper Keeper { get; set; } = new();
-@@ -14,9 +17,9 @@ public class CreateModel(AppDbContext db) : PageModel
+     public void OnGet() { }
 
      public async Task<IActionResult> OnPostAsync(int id)
      {
@@ -268,9 +259,6 @@ dotnet ef database update --context AppDbContext
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Pages/Keepers/Edit.cshtml.cs
-+++ b/Pages/Keepers/Edit.cshtml.cs
-@@ -1,20 +1,24 @@
 +using System.Security.Claims;
 +using Microsoft.AspNetCore.Authorization;
  using Microsoft.AspNetCore.Mvc;
@@ -295,7 +283,7 @@ dotnet ef database update --context AppDbContext
          return Page();
      }
 
-@@ -22,8 +26,9 @@ public class EditModel(AppDbContext db) : PageModel
+     public async Task<IActionResult> OnPostAsync(int id)
      {
 -        if (!ModelState.IsValid) return Page();
          var existing = await db.Keepers.FindAsync(id);
@@ -313,16 +301,13 @@ dotnet ef database update --context AppDbContext
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Pages/Keepers/Delete.cshtml.cs
-+++ b/Pages/Keepers/Delete.cshtml.cs
-@@ -1,4 +1,6 @@
 +using System.Security.Claims;
 +using Microsoft.AspNetCore.Authorization;
  using Microsoft.AspNetCore.Mvc;
  using Microsoft.AspNetCore.Mvc.RazorPages;
  using Microsoft.EntityFrameworkCore;
  using YourProject.Data;
-@@ -6,23 +8,26 @@ using YourProject.Models;
+ using YourProject.Models;
 
  namespace YourProject.Pages.Keepers;
 
@@ -356,9 +341,6 @@ dotnet ef database update --context AppDbContext
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Pages/Animals/Index.cshtml
-+++ b/Pages/Animals/Index.cshtml
-@@ -23,12 +23,15 @@
              <div class="card-body">
                  <h2 class="h4">@animal.Name</h2>
                  <p class="text-muted">מטפל: @(animal.Keeper?.Name ?? "טרם שויך מטפל")</p>
@@ -381,9 +363,6 @@ dotnet ef database update --context AppDbContext
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Pages/Keepers/Index.cshtml
-+++ b/Pages/Keepers/Index.cshtml
-@@ -7,9 +7,12 @@
  @foreach (var keeper in Model.Keepers)
  {
      <li class="list-group-item d-flex gap-3">
@@ -403,9 +382,6 @@ dotnet ef database update --context AppDbContext
 השאירו את שלוש השורות הקיימות ללא שינוי. בסוף הקובץ הוסיפו שורה ריקה ואחריה `@using System.Security.Claims`, כדי שנוכל לקרוא את מזהה המשתמש בדפי Razor:
 
 ````diff
---- a/Pages/_ViewImports.cshtml
-+++ b/Pages/_ViewImports.cshtml
-@@ -2,2 +2,4 @@
  @namespace YourProject.Pages
  @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 +

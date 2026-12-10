@@ -57,13 +57,9 @@ In the shared example, the Hebrew labels mean: A — choose an animal; B — lea
 
 ### `Content/care.md`
 
-Make the following change in the existing file. The `+` and `-` signs show changes and are not part of the code:
+At the end of the file, after the link to the home page, add the lines marked with `+`. Leave a blank line before the heading and omit the leading `+` signs.
 
 ````diff
---- a/Content/care.md
-+++ b/Content/care.md
-@@ -15,4 +15,13 @@
-
  ![איור של שועל](/images/fox.svg)
 
  [חזרה לדף הבית](/)

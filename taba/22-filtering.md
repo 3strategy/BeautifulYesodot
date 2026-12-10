@@ -54,9 +54,6 @@ companion_previous: b0ae1207de6baa0a51421c8458f8f4b3c87acee3
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Pages/Animals/Index.cshtml
-+++ b/Pages/Animals/Index.cshtml
-@@ -4,11 +4,16 @@
      ViewData["Title"] = "החיות";
  }
  <h1>החיות שלנו</h1>
@@ -81,9 +78,6 @@ companion_previous: b0ae1207de6baa0a51421c8458f8f4b3c87acee3
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Pages/Animals/Index.cshtml.cs
-+++ b/Pages/Animals/Index.cshtml.cs
-@@ -1,5 +1,7 @@
 +using Microsoft.AspNetCore.Mvc;
  using Microsoft.AspNetCore.Mvc.RazorPages;
 +using Microsoft.AspNetCore.Mvc.Rendering;
@@ -91,7 +85,7 @@ companion_previous: b0ae1207de6baa0a51421c8458f8f4b3c87acee3
  using YourProject.Data;
  using YourProject.Models;
 
-@@ -7,12 +9,25 @@ namespace YourProject.Pages.Animals;
+ namespace YourProject.Pages.Animals;
 
  /// <summary>קורא חיות מהמסד בלי לשנות אותן.</summary>
  public class IndexModel(AppDbContext db) : PageModel

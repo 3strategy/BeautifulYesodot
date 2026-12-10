@@ -221,9 +221,6 @@ public class EditModel(AppDbContext db) : PageModel
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Pages/Animals/Index.cshtml
-+++ b/Pages/Animals/Index.cshtml
-@@ -16,9 +16,13 @@
          <article class="card h-100">
              <img src="@animal.ImagePath" alt="איור של @animal.Name" class="card-img-top" />
              <div class="card-body">

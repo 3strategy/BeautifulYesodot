@@ -92,9 +92,6 @@ public class Keeper
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Models/Animal.cs
-+++ b/Models/Animal.cs
-@@ -5,8 +5,12 @@ namespace YourProject.Models;
  /// <summary>חיה אחת באתר, הנשמרת כרשומה בטבלת Animals.</summary>
  public class Animal
  {
@@ -114,9 +111,6 @@ public class Keeper
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Data/AppDbContext.cs
-+++ b/Data/AppDbContext.cs
-@@ -6,5 +6,15 @@ namespace YourProject.Data;
  /// <summary>החיבור בין אובייקטי האתר לבין טבלאות מסד הנתונים.</summary>
  public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
  {
@@ -139,9 +133,6 @@ public class Keeper
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Pages/Animals/Create.cshtml.cs
-+++ b/Pages/Animals/Create.cshtml.cs
-@@ -1,29 +1,42 @@
  using Microsoft.AspNetCore.Mvc;
  using Microsoft.AspNetCore.Mvc.RazorPages;
 +using Microsoft.AspNetCore.Mvc.Rendering;
@@ -193,9 +184,6 @@ public class Keeper
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Pages/Animals/Create.cshtml
-+++ b/Pages/Animals/Create.cshtml
-@@ -11,7 +11,11 @@
      <label asp-for="Animal.Description" class="form-label"></label>
      <textarea asp-for="Animal.Description" class="form-control mb-3" rows="7"></textarea>
      <label asp-for="Animal.ImagePath" class="form-label"></label>
@@ -214,9 +202,6 @@ public class Keeper
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Pages/Animals/Edit.cshtml.cs
-+++ b/Pages/Animals/Edit.cshtml.cs
-@@ -1,34 +1,48 @@
  using Microsoft.AspNetCore.Mvc;
  using Microsoft.AspNetCore.Mvc.RazorPages;
 +using Microsoft.AspNetCore.Mvc.Rendering;
@@ -272,9 +257,6 @@ public class Keeper
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Pages/Animals/Edit.cshtml
-+++ b/Pages/Animals/Edit.cshtml
-@@ -11,7 +11,11 @@
      <label asp-for="Animal.Description" class="form-label"></label>
      <textarea asp-for="Animal.Description" class="form-control mb-3" rows="7"></textarea>
      <label asp-for="Animal.ImagePath" class="form-label"></label>
@@ -308,9 +290,6 @@ public class Keeper
 בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
---- a/Pages/Animals/Index.cshtml
-+++ b/Pages/Animals/Index.cshtml
-@@ -16,8 +16,9 @@
          <article class="card h-100">
              <img src="@animal.ImagePath" alt="איור של @animal.Name" class="card-img-top" />
              <div class="card-body">
