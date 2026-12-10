@@ -52,13 +52,33 @@ Open the correct project folder. Make sure your work from the previous session i
 
 ## Another page, the same website
 
-Create `Pages/Contact.cshtml`. The `@page` line makes the page available at `/Contact`. Edit the menu once in the Layout. For now, treat `asp-page` as a page address in the project; later, we will explain how Razor creates `href`. The `type="button"` button does not submit the form. Click it and check that the page stays where it is.
+The `@page` line makes the page available at `/Contact`. Edit the menu once in the Layout. For now, treat `asp-page` as a page address in the project; later, we will explain how Razor creates `href`. The `type="button"` button does not submit the form. Click it and check that the page stays where it is.
 
 ## Code changes
 
 ### `Pages/Contact.cshtml`
 
-New file. Create `Pages/Contact.cshtml` and paste in the following content:
+In the `Pages` folder, create a file named `Contact.cshtml`. If you use Visual Studio, you can use the template shown below.
+
+<details markdown="1"><summary>How do I create the page in Visual Studio?</summary>
+
+In **Solution Explorer**, right-click the `Pages` folder and choose **Add → Razor Page…**.
+
+[![Razor Page in the Add menu for the Pages folder]({{ '/assets/img/taba/visual-studio-add-razor-page.png' | relative_url }})]({{ '/assets/img/taba/visual-studio-add-razor-page.png' | relative_url }})
+
+In **Add New Scaffolded Item**, select **Razor Pages** on the left, choose **Razor Page - Empty** and click **Add**.
+
+[![Razor Page - Empty selected under Razor Pages]({{ '/assets/img/taba/visual-studio-empty-razor-page.png' | relative_url }})]({{ '/assets/img/taba/visual-studio-empty-razor-page.png' | relative_url }})
+
+In **Add New Item**, select **Razor Page - Empty**. Enter `Contact.cshtml` in **Name** and click **Add**. If you opened this dialog directly through **Add → New Item…**, this is the only step you need.
+
+[![The empty Razor Page template with Contact.cshtml in the Name field]({{ '/assets/img/taba/visual-studio-contact-page-name.png' | relative_url }})]({{ '/assets/img/taba/visual-studio-contact-page-name.png' | relative_url }})
+
+You may also see `Contact.cshtml.cs` nested under `Contact.cshtml`. This is the page’s C# file. Leave it as Visual Studio created it. For this step, edit only `Contact.cshtml`.
+
+</details>
+
+Open `Pages/Contact.cshtml` and replace its entire contents with the code below. It already includes the `@page` line.
 
 ````cshtml
 @page

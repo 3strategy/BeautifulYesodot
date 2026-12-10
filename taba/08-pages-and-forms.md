@@ -43,13 +43,33 @@ companion_previous: fd6683d2c183607a7a808b053c0887256179d66e
 
 ## דף נוסף, אותו אתר
 
-צרו `Pages/Contact.cshtml`. השורה `@page` מאפשרת להגיע לדף בכתובת `/Contact`. את התפריט עורכים פעם אחת ב־Layout. כרגע מתייחסים ל־asp-page ככתובת לדף בפרויקט; בהמשך נסביר כיצד Razor יוצר href. הכפתור `type="button"` אינו שולח את הטופס. לחצו עליו ובדקו שהדף נשאר במקומו.
+השורה `@page` מאפשרת להגיע לדף בכתובת `/Contact`. את התפריט עורכים פעם אחת ב־Layout. כרגע מתייחסים ל־asp-page ככתובת לדף בפרויקט; בהמשך נסביר כיצד Razor יוצר href. הכפתור `type="button"` אינו שולח את הטופס. לחצו עליו ובדקו שהדף נשאר במקומו.
 
 ## השינויים בקוד
 
 ### `Pages/Contact.cshtml`
 
-קובץ חדש. צרו את `Pages/Contact.cshtml` והדביקו את התוכן הבא:
+בתיקייה `Pages` צרו קובץ בשם `Contact.cshtml`. אם אתם עובדים ב־Visual Studio, אפשר ליצור אותו בעזרת התבנית שבמדריך הבא.
+
+<details markdown="1"><summary>איך יוצרים את הדף ב־Visual Studio?</summary>
+
+בחלון **Solution Explorer** לחצו לחיצה ימנית על התיקייה `Pages`. בתפריט **Add** בחרו **Razor Page…**.
+
+[![בחירת Razor Page בתפריט Add של התיקייה Pages]({{ '/assets/img/taba/visual-studio-add-razor-page.png' | relative_url }})]({{ '/assets/img/taba/visual-studio-add-razor-page.png' | relative_url }})
+
+בחלון **Add New Scaffolded Item** בחרו **Razor Pages** בצד שמאל, סמנו **Razor Page - Empty** ולחצו על **Add**.
+
+[![בחירת Razor Page - Empty בקטגוריה Razor Pages]({{ '/assets/img/taba/visual-studio-empty-razor-page.png' | relative_url }})]({{ '/assets/img/taba/visual-studio-empty-razor-page.png' | relative_url }})
+
+בחלון **Add New Item** בחרו **Razor Page - Empty**. בשדה **Name** כתבו `Contact.cshtml` ולחצו על **Add**. אם הגעתם לחלון הזה ישירות דרך **Add** ואז **New Item…**, בצעו רק את השלב הזה.
+
+[![בחירת התבנית הריקה והקלדת Contact.cshtml בשדה Name]({{ '/assets/img/taba/visual-studio-contact-page-name.png' | relative_url }})]({{ '/assets/img/taba/visual-studio-contact-page-name.png' | relative_url }})
+
+ייתכן שמתחת ל־`Contact.cshtml` יופיע גם `Contact.cshtml.cs`. זהו קובץ ה־C# של הדף. אפשר להשאיר אותו כפי שנוצר. בשלב הזה עורכים רק את `Contact.cshtml`.
+
+</details>
+
+פתחו את `Pages/Contact.cshtml` והחליפו את כל תוכנו בקוד הבא. הקוד כבר כולל את השורה `@page`.
 
 ````cshtml
 @page
