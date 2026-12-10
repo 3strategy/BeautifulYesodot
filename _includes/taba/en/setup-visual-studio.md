@@ -4,7 +4,7 @@
 2. In the installer, select **ASP.NET and web development** and click **Install**. For an existing installation, click **Modify**, select the component and complete the change.
 3. Make sure the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) is installed. If it is missing, install it and reopen Visual Studio.
 
-A **project** contains the website's code. A **solution** is a container Visual Studio uses to open and manage projects. Ours will contain one project.
+A **project** contains the website's code. A **Solution** is a container Visual Studio uses to open and manage projects. Ours will contain one project.
 
 ## 2. Choose a location and names
 
@@ -70,10 +70,10 @@ At the bottom, you can see where the project will be created. Click **Next**. Yo
 </div>
 </div>
 
-Visual Studio will create an outer solution folder and an inner project folder, both with your chosen name. In our example, both are called `RazorPractice`.
+Visual Studio will create an outer Solution folder and an inner project folder, both with your chosen name. In our example, both are called `RazorPractice`.
 
 {: .box-note}
-If you already created the project, open it through **Open a project or solution** and choose `RazorPractice.sln` or `RazorPractice.slnx` in the existing folder. You do not need another project to continue existing work. To practise creating again, choose a new name and a new folder. Leave `first-page` from the previous lesson as it is.
+Already created your website? On the start screen, select [the Solution file with the purple icon]({{ '/taba/en/02-development-environment/#after-setup' | relative_url }}). If it is missing from the list, click **Open a project or solution** and choose the `.slnx` or `.sln` file.
 
 ## 3. Create the Razor Pages project
 
@@ -140,9 +140,9 @@ source/repos/
         └── wwwroot/
 ```
 
-`Pages` contains website pages, and `wwwroot` contains styles, images and JavaScript. Below, the path `RazorPractice/Pages/Index.cshtml` starts at the `RazorPractice` folder; in Solution Explorer, open the project and then `Pages`.
+`Pages` contains website pages, and `wwwroot` contains styles, images and JavaScript. Below, the path `RazorPractice/Pages/Index.cshtml` starts at the `RazorPractice` folder; in Solution Explorer, expand the project and then `Pages`.
 
-1. In Solution Explorer, open your project by its chosen name, then `Pages → Index.cshtml`.
+1. In Solution Explorer, expand your project by its chosen name, then `Pages → Index.cshtml`.
 2. On the heading line, replace only `Welcome` with `החיות שלי` (“My animals”) and save with **Ctrl+S**.
 3. Click the **green Play triangle** again and check that the new heading appears in the browser.
 4. Return to Visual Studio and stop using **Stop** before continuing to edit.

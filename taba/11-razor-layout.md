@@ -35,16 +35,6 @@ menu_set: taba
 - להציג Markdown בתוך העיצוב הקיים.
 - להבין שהמרת תוכן ל־HTML נעשית ברכיב ייעודי ולא בהדבקה לא מבוקרת.
 
-## מתחילים מסונכרנים
-
-פתחו את תיקיית הפרויקט הנכונה. ודאו שהעבודה מהמפגש הקודם שמורה בקבצים וב־Commit, ושאין שינויים ממתינים ב־Source Control או ב־Git Changes. כעת הפעילו **Pull**. אם Git מציג התנגשות, פנו למורה; אל תמחקו עבודה ואל תבצעו Force Push.
-
-## מתאימים את הדוגמאות לפרויקט שלכם
-
-בקטעי הקוד `YourProject` מייצג את תחילת מרחב השמות של הפרויקט שלכם. פתחו את `Pages/Index.cshtml.cs` והעתיקו משורת `namespace` את כל מה שמופיע לפני `.Pages`. למשל, אם כתוב `namespace NoaCohenRazor.Pages;`, החליפו את `YourProject` ב־`NoaCohenRazor`.
-
-השתמשו בקידומת שלכם גם ב־`namespace`, גם ב־`using`, גם בשם שאחרי `@model` וגם ברישום השירות ב־`Program.cs`. צרו בתיקיית הפרויקט את `Services` אם היא עדיין חסרה. תיקיית `Content` מהשיעורים הקודמים נמצאת לצד `Pages`.
-
 ## 1. מבינים את התבנית
 
 `_Layout.cshtml` מכיל את הראש, התפריט והכותרת התחתונה. `RenderBody` הוא המקום שבו נכנס גוף הדף. `@page` הופך קובץ לדף שניתן לבקש מהשרת. כעת לא צריך להעתיק תפריט לכל מאמר.
@@ -55,8 +45,22 @@ Mermaid היא ספרייה מוכנה שמציירת תרשימים בדפדפ�
 
 1. הורידו את <a href="{{ '/assets/downloads/taba/mermaid-11.17.2.zip' | relative_url }}" download>קובצי Mermaid לשיעור — גרסה 11.17.2 (ZIP)</a>.
 2. חלצו את קובץ ה־ZIP: ב־Windows לחצו עליו בכפתור הימני ובחרו **Extract All / חלץ הכול**; ב־macOS לחצו עליו פעמיים. בתוך התיקייה שחולצה תמצאו תיקייה בשם `mermaid`.
-3. העתיקו את תיקיית `mermaid` אל `wwwroot/lib` בתוך הפרויקט שלכם. העתיקו את התיקייה שחולצה, ולא את קובץ ה־ZIP. השאירו בתוכה גם את קובץ הרישיון ואת קובץ הגרסה.
-4. פתחו את התיקייה בעורך ובדקו שהתקבל המבנה הבא:
+
+ב־**VS Code** אפשר לגרור את התיקייה `mermaid` שחילצתם ישירות אל `lib` שבתוך `wwwroot` בעץ הקבצים. ב־macOS אפשר גם להעתיק ולהדביק ב־Finder בעזרת **⌘C** ו־**⌘V**.
+
+**העתקה דרך Visual Studio**
+
+1. הרחיבו את `wwwroot` בחלון **Solution Explorer**. לחצו לחיצה ימנית על **`lib`** ובחרו **Open in File Explorer**. השאירו את הלשונית `lib` פתוחה.
+
+   [![לחיצה ימנית על lib ובחירת Open in File Explorer]({{ '/assets/img/taba/visual-studio-mermaid-lib.png' | relative_url }})]({{ '/assets/img/taba/visual-studio-mermaid-lib.png' | relative_url }})
+
+2. לחצו על **+** בסייר הקבצים כדי לפתוח לשונית נוספת. עברו בה ל־`Downloads` ופתחו את התיקייה שחילצתם, `mermaid-11.17.2`. סמנו בלחיצה אחת את התיקייה הפנימית **`mermaid`** ולחצו **Ctrl+C**.
+
+   [![שתי לשוניות בסייר הקבצים. התיקייה mermaid מסומנת בלשונית mermaid-11.17.2 ולצדה פתוחה לשונית היעד lib]({{ '/assets/img/taba/visual-studio-mermaid-tabs.png' | relative_url }})]({{ '/assets/img/taba/visual-studio-mermaid-tabs.png' | relative_url }})
+
+3. עברו ללשונית `lib` ולחצו **Ctrl+V**. העתיקו את התיקייה בשלמותה, כולל קובצי הרישיון והגרסה. אם התיקיות פתוחות בשני חלונות, עברו ביניהם באותו אופן.
+
+בשני המסלולים, חזרו לעורך והרחיבו את `wwwroot/lib/mermaid`. כך אמור להיראות המבנה.
 
 ```text
 wwwroot/
@@ -70,17 +74,11 @@ wwwroot/
 {: .box-note}
 ודאו שהקובץ נמצא בדיוק ב־`wwwroot/lib/mermaid/mermaid.min.js`, בלי תיקיית `mermaid` נוספת בתוכו. אין צורך להעתיק את תוכן הקובץ לעורך או לערוך אותו. ב־`VERSION.txt` מופיעה הגרסה `11.17.2`.
 
-כעת התקינו את שתי חבילות NuGet בעזרת הפקודות שבהמשך, והוסיפו את השירות, דף `Guide` וקובץ JavaScript לפי קטעי הקוד. קובצי Mermaid כבר מוכנים לשימוש; בהמשך נחבר אותם לתבנית המשותפת.
+## 3. מתקינים את חבילות NuGet
 
 Markdig ממיר Markdown ל־HTML, הרכיב מנקה אותו, והדפדפן מצייר את Mermaid. `Html.Raw` מקבל רק את התוצאה הנקייה; אין להפעיל אותו על טקסט שהגיע ישירות מטופס. התרשימים מקבלים כיוון LTR משלהם בתוך הדף העברי. תקלה בתרשים משאירה את המקור והודעת תיקון מקומית.
 
-## 3. ממשיכים לכתוב תוכן
-
-לאחר שסיימתם את שינויי הקוד שבהמשך, הריצו את האתר ופתחו `/Guide`. שנו את `Content/care.md`, שמרו ורעננו. כעת המאמר והתמונה מוצגים באתר עצמו.
-
-### פקודות השלב
-
-פתחו טרמינל ב־Visual Studio או ב־VS Code, ועברו לתיקיית הפרויקט שמכילה את קובץ ה־`.csproj` שלכם. ב־VS Code זו בדרך כלל התיקייה שכבר פתחתם; אם פתחתם תיקיית פתרון חיצונית ב־Visual Studio או ב־Rider, היכנסו בטרמינל לתיקיית הפרויקט הפנימית. הריצו משם את הפקודות הבאות. הן מאתרות את קובץ הפרויקט בתיקייה הנוכחית, ולכן אין בהן שם פרויקט קבוע.
+פתחו טרמינל בעורך. אם הטרמינל נפתח בתיקיית ה־Solution, עברו בתוכו לתיקיית הפרויקט הפנימית. הריצו את הפקודות הבאות בתיקייה שבה נמצא קובץ ה־`.csproj` שלכם, כדי שיזהו את הפרויקט לפי המיקום.
 
 ```shell
 dotnet add package Markdig --version 1.3.2
@@ -114,13 +112,34 @@ dotnet add package HtmlSanitizer --version 9.2.1039
      @await RenderSectionAsync("Scripts", required: false)
 ````
 
-### `Pages/Guide.cshtml`
+### יוצרים את דף המדריך
 
-קובץ חדש. צרו את `Pages/Guide.cshtml` והדביקו את התוכן הבא:
+ב־**Visual Studio** לחצו לחיצה ימנית על `Pages` ובחרו **Add → Razor Page…**. בחרו **Razor Page - Empty** כמו ב[שיעור 8]({{ '/taba/08-pages-and-forms/' | relative_url }}), תנו לדף את השם `Guide.cshtml` ולחצו **Add**. הרחיבו את החץ ליד `Guide.cshtml` ותראו גם את `Guide.cshtml.cs`. שני הקבצים מוכנים לעריכה.
+
+<details markdown="1"><summary>יוצרים את הדף ידנית? כך מתחילים את שני הקבצים</summary>
+
+בתיקייה `Pages` צרו קובץ בשם `Guide.cshtml` וכתבו בו את שתי השורות הבאות.
 
 ````cshtml
 @page
-@model YourProject.Pages.GuideModel
+@model GuideModel
+````
+
+באותה תיקייה צרו גם את `Guide.cshtml.cs`. פתחו את `Pages/Index.cshtml.cs` וחפשו את השורה שמתחילה ב־`namespace`. בדוגמה שלנו כתוב `namespace GuysRazor1.Pages`. כתבו בתחילת **`Guide.cshtml.cs`** את השורות הבאות, והחליפו את `GuysRazor1` רק בחלק שמופיע אצלכם בין `namespace` ל־`.Pages`. שימו לב לנקודה־פסיק בסוף השורה.
+
+````csharp
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace GuysRazor1.Pages;
+````
+
+</details>
+
+### `Pages/Guide.cshtml`
+
+השאירו את שתי השורות הראשונות, `@page` ו־`@model`, כפי שנוצרו. אם כבר מופיע מתחתיהן בלוק שמתחיל ב־`@{`, החליפו אותו ואת כל מה שאחריו בקטע הבא. אם הקובץ מסתיים בשורת `@model`, הוסיפו את הקטע מיד אחריה.
+
+````cshtml
 @{
     ViewData["Title"] = "מדריך הטיפול";
 }
@@ -132,14 +151,13 @@ dotnet add package HtmlSanitizer --version 9.2.1039
 
 ### `Pages/Guide.cshtml.cs`
 
-קובץ חדש. צרו את `Pages/Guide.cshtml.cs` והדביקו את התוכן הבא:
+השורה `@model` בדף מחברת אותו למחלקה `GuideModel` שבקובץ הזה. כשהדפדפן מבקש את `/Guide`, הפעולה `OnGet` קוראת את המאמר מתוך `Content/care.md` ומכינה אותו להצגה.
+
+1. מצאו את שורת ה־`namespace` בקובץ הזה. השם שבין `namespace` ל־`.Pages` הוא השם שנשתמש בו בהמשך במקום `YourProject`. לדוגמה, מתוך `namespace GuysRazor1.Pages` לוקחים רק את `GuysRazor1`.
+2. בראש `Guide.cshtml.cs`, ליד שאר שורות ה־`using`, הוסיפו `using GuysRazor1.Services;` עם השם שלכם במקום `GuysRazor1`. ניצור את `Services` בצעד הבא.
+3. אם Visual Studio יצר מחלקה ריקה, החליפו את כל המחלקה, מהשורה `public class GuideModel` ועד הסוגר `}` שלה, בקוד הבא. השאירו את שורת ה־`namespace` ואת זוג הסוגריים החיצוני שלה אם הוא קיים. אם יצרתם את הקובץ ידנית, הוסיפו את הקוד אחרי שורת ה־`namespace`.
 
 ````csharp
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using YourProject.Services;
-
-namespace YourProject.Pages;
-
 /// <summary>טוען מאמר מקובץ ידוע. כתובת הבקשה אינה בוחרת נתיב במחשב.</summary>
 public class GuideModel(IWebHostEnvironment environment, MarkdownRenderer renderer) : PageModel
 {
@@ -156,7 +174,7 @@ public class GuideModel(IWebHostEnvironment environment, MarkdownRenderer render
 
 ### `Services/MarkdownRenderer.cs`
 
-קובץ חדש. צרו את `Services/MarkdownRenderer.cs` והדביקו את התוכן הבא:
+צרו תיקייה בשם `Services` לצד `Pages` ו־`Content`, אם היא עדיין חסרה. בתוכה צרו את `MarkdownRenderer.cs` והדביקו בו את הקוד הבא. בשורת `namespace YourProject.Services;` החליפו את `YourProject` בשם שמצאתם ב־`Guide.cshtml.cs`. בדוגמה שלנו יתקבל `namespace GuysRazor1.Services;`.
 
 ````csharp
 using Ganss.Xss;
@@ -192,7 +210,7 @@ public class MarkdownRenderer
 
 ### `Program.cs`
 
-בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
+מיד אחרי `builder.Services.AddRazorPages();` הוסיפו את השורה המסומנת ב־`+`, בלי הסימן עצמו. החליפו גם כאן את `YourProject` באותו שם שבחרתם בשורת ה־`namespace` של `MarkdownRenderer.cs`.
 
 ````diff
 
@@ -294,7 +312,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 ## מריצים ובודקים
 
-1. המאמר מוצג ב־/Guide בתוך התפריט המשותף.
+1. לחצו על **מדריך** בתפריט ובדקו שבדף `/Guide` מופיעים המאמר והתמונה. שנו מילה ב־`Content/care.md`, שמרו ורעננו את הדף כדי לראות את השינוי.
 2. התרשים מוצג כ־SVG ולא כגדר קוד.
 3. שברו חץ בתרשים: המאמר נשאר מוצג ומתקבלת הודעת תיקון. החזירו את המקור התקין.
 4. בדקו ברוחב טלפון וודאו שהטבלה והתרשים אינם שוברים את פריסת הדף.

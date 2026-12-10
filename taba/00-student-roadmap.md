@@ -64,8 +64,8 @@ flowchart LR
 | [01 — הדף הראשון שלי]({{ '/taba/01-first-page' | relative_url }}) | ליבה |
 | [02 — סביבת הפיתוח: מריצים ומשנים אתר]({{ '/taba/02-development-environment' | relative_url }}) | ליבה |
 | [הקמה ב־VS Code: טרמינל ופרויקט Razor]({{ '/taba/02-setup-vscode/' | relative_url }}) | בוחרים מסלול הקמה אחד |
-| [הקמה ב־Visual Studio: פתרון ופרויקט Razor]({{ '/taba/02-setup-visual-studio/' | relative_url }}) | בוחרים מסלול הקמה אחד |
-| [הקמה ב־Rider: פתרון ופרויקט Razor]({{ '/taba/02-setup-rider/' | relative_url }}) | בוחרים מסלול הקמה אחד |
+| [הקמה ב־Visual Studio: Solution ופרויקט Razor]({{ '/taba/02-setup-visual-studio/' | relative_url }}) | בוחרים מסלול הקמה אחד |
+| [הקמה ב־Rider: Solution ופרויקט Razor]({{ '/taba/02-setup-rider/' | relative_url }}) | בוחרים מסלול הקמה אחד |
 | [03 — האתר הופך לשלי]({{ '/taba/03-my-theme' | relative_url }}) | ליבה |
 | [04 — מעצבים עם CSS]({{ '/taba/04-css-classes' | relative_url }}) | ליבה |
 | [05 — אתר שנראה טוב עם Bootstrap]({{ '/taba/05-bootstrap' | relative_url }}) | ליבה |

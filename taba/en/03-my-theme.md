@@ -44,11 +44,9 @@ On a touchscreen, swipe right for the next lesson and left for the previous less
 - Distinguish between your own content and the website's shared structure.
 
 {: .box-note}
-This is still the practice stage, before registering your year-long project. You can work in your chosen experiment or create a new one in a separate folder using the [02 — setup guides]({{ '/taba/en/02-development-environment/' | relative_url }}). If you start again, apply the earlier lesson changes needed for the examples below. Keep your previous experiments; you do not need to publish to GitHub yet.
+You can experiment with different topics until lesson 6. Today we’ll use the home page from lesson 2 to list three things visitors will find on our site.
 
-## Open and run
-
-Open the project folder you have been working in, save the files and run the website. Check that the previous session's change appears before trying a new change.
+In Visual Studio, choose [the Solution file with the purple icon]({{ '/taba/en/02-development-environment/#after-setup' | relative_url }}) (`.slnx` or `.sln`). In VS Code, open the folder containing `Program.cs`. Run the website and check that you see the heading and image from lesson 2.
 
 ## Choose a small topic
 

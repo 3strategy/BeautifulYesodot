@@ -44,13 +44,11 @@ On a touchscreen, swipe right for the next lesson and left for the previous less
 - Combine Bootstrap classes with your own CSS.
 
 {: .box-note}
-This is still the practice stage, before registering your year-long project. You can work in your chosen experiment or create a new one in a separate folder using the [02 — setup guides]({{ '/taba/en/02-development-environment/' | relative_url }}). If you start again, apply the earlier lesson changes needed for the examples below. Keep your previous experiments; you do not need to publish to GitHub yet.
-
-## Open and run
-
-Open the project folder you have been working in, save the files and run the website. Check that the previous session's change appears before trying a new change.
+We’ll add a button to the intro section from lesson 4 that scrolls down to three cards. Then we’ll narrow the browser window and watch the cards move from a row into a single column.
 
 ## Build in three areas
+
+Run the website and look at the intro section you styled in lesson 4 before changing its layout.
 
 The introduction area uses two columns on a large screen. The card area uses three columns from `md` upwards; on a narrow screen, the cards stack. `g-4` sets the gaps and `h-100` equalises height. Choose one Bootstrap class at a time and change it to see what it does. Bootstrap files already came with the Razor Pages template and are in `wwwroot/lib/bootstrap`; do not add or edit a library. The template loads them before `wwwroot/css/site.css`, so we will append our customisations to `site.css`. The top menu also remains the template's menu.
 
@@ -130,7 +128,7 @@ Make the following change in the existing file. The `+` and `-` signs show chang
 Adapt three cards to your topic. Change the content first, then the colours. Check that the cards stay readable even when their text lengths differ.
 
 {: .box-success}
-After a change: save the files, check the website in the browser and explain what you changed. You can continue with this experiment or practise again in a separate project; note where you saved each experiment.
+Save the files, check the website in the browser and explain what you changed.
 
 {: .box-note}
 AI can help you understand an error message and troubleshoot a problem. You are responsible for writing, testing and explaining the code; do not run an agent to write the project for you.
@@ -160,7 +158,7 @@ class_periods: 3
 teacher-notes:end -->
 
 {: .box-note}
-In the next lesson, we will choose a working website from our experiments and register it as our year-long project. Prepare your chosen website folder, check that it runs and that you can identify its content and style files. Until registration, you can still experiment and start again; afterwards, we will open the same project and keep its progress history.
+In the next lesson you will register one website as your year-long project. Choose a working website and check that you can find its content and style files.
 
 <!-- lesson-next:start -->
 ---

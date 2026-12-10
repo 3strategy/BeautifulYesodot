@@ -86,9 +86,14 @@ You know how to create a website, stop it and reopen existing work. Now choose o
 
 ### 1. Open your existing work
 
-In VS Code, open the project folder with your chosen name using **File → Open Folder**. In Visual Studio, open the solution file with your chosen name, such as `GuysRazor.slnx` or `GuysRazor.sln`, from your solution folder. You do not need to create a project to reopen existing work. In Rider, open the solution file using **Open**.
+In **Visual Studio**, find your **Solution file** on the start screen. The screenshot shows two entries with the same name. Choose **the first entry**, `GuysRazor1.slnx`, with the purple icon. The second entry, `GuysRazor1`, opens a folder. Your name may differ, so look for the `.slnx` or `.sln` extension.
 
-To continue an existing experiment, open its folder, save and run. To create a new experiment, return to the guide and choose a new name and folder.
+[![The recent list in Visual Studio shows the GuysRazor1.slnx Solution file above the GuysRazor1 folder]({{ '/assets/img/taba/visual-studio-recent-solution.png' | relative_url }})]({{ '/assets/img/taba/visual-studio-recent-solution.png' | relative_url }})
+
+If the file is missing from the list, click **Open a project or solution** and select the Solution file where you saved your website.
+
+- **VS Code** — Choose **File → Open Folder** and open the folder containing `Program.cs` and the `.csproj` file.
+- **Rider** — Click **Open** and select the Solution file.
 
 ### 2. Edit your website
 
@@ -98,7 +103,7 @@ Keep the browser beside your editor. In Visual Studio or Rider, run the **http**
 dotnet watch --launch-profile http
 ```
 
-Now adapt the home page and shared layout for Hebrew. The file paths in these lessons start inside your project folder, where the `.csproj` file is. For example, to reach `Pages/Index.cshtml` from the solution folder, open your project folder first, then `Pages`. If your editor is already open in the project folder, start directly in `Pages`.
+Now adapt the home page and shared layout for Hebrew. Paths in these lessons start in the project folder containing the `.csproj` file. To reach `Pages/Index.cshtml` in Visual Studio, expand your project in **Solution Explorer**, expand `Pages` and double-click `Index.cshtml`.
 
 In your project's `wwwroot` folder, create an `images` folder and copy in the `fox.svg` file you saved in `first-page` in the previous lesson. The image will be at `wwwroot/images/fox.svg`.
 
@@ -250,7 +255,7 @@ Leave `Program.cs`, `Properties/launchSettings.json` and the original CSS rules 
 Change one sentence and explain which file you edited and how you checked the result.
 
 {: .box-success}
-Save the files and show the website running. Note where the project folder is so you can open it in the next session.
+Save your files and show the website running. Make sure you can recognise it by name next time.
 
 {: .box-note}
 AI can help you understand an error message and troubleshoot a problem. You are responsible for writing, testing and explaining the code; do not run an agent to write the project for you.

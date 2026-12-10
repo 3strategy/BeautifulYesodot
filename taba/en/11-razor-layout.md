@@ -43,16 +43,6 @@ On a touchscreen, swipe right for the next lesson and left for the previous less
 - Display Markdown inside the existing design.
 - Understand that a dedicated component converts content to HTML, rather than pasting it without checks.
 
-## Start in sync
-
-Open the correct project folder. Make sure your work from the previous session is saved both in the files and in a Commit, and that there are no pending changes in Source Control or Git Changes. Now **Pull**. If Git reports a conflict, ask the teacher; do not delete work or Force Push.
-
-## Adapt the examples to our project name
-
-In the code examples, `YourProject` stands for your project's namespace prefix. Open `Pages/Index.cshtml.cs` and copy everything before `.Pages` on the `namespace` line. For example, if it says `namespace NoaCohenRazor.Pages;`, replace `YourProject` with `NoaCohenRazor`.
-
-Use your prefix in `namespace` and `using` statements, in the name after `@model`, and in the service registration in `Program.cs`. Create `Services` in your project folder if needed. The `Content` folder from the previous lessons is next to `Pages`.
-
 ## 1. Understand the layout
 
 `_Layout.cshtml` contains the head, menu and footer. `RenderBody` is where the page body is inserted. `@page` makes a file into a page that can be requested from the server. You no longer need to copy a menu into every article.
@@ -63,8 +53,22 @@ Mermaid is a ready-made library that draws diagrams in the browser. We will add 
 
 1. Download the <a href="{{ '/assets/downloads/taba/mermaid-11.17.2.zip' | relative_url }}" download>Mermaid files for this lesson — version 11.17.2 (ZIP)</a>.
 2. Extract the ZIP file: in Windows, right-click it and choose **Extract All**; in macOS, double-click it. Inside the extracted folder, you will find a folder named `mermaid`.
-3. Copy the `mermaid` folder into `wwwroot/lib` inside your project. Copy the extracted folder, not the ZIP file. Keep the licence and version files inside it too.
-4. Open the folder in the editor and check that you have this structure:
+
+In **VS Code**, you can drag the extracted `mermaid` folder straight onto `lib` under `wwwroot` in Explorer. On macOS you can also copy and paste in Finder with **⌘C** and **⌘V**.
+
+**Copying the folder from Visual Studio**
+
+1. In **Solution Explorer**, expand `wwwroot`. Right-click **`lib`** and choose **Open in File Explorer**. Leave the `lib` tab open.
+
+   [![Right-clicking lib and choosing Open in File Explorer]({{ '/assets/img/taba/visual-studio-mermaid-lib.png' | relative_url }})]({{ '/assets/img/taba/visual-studio-mermaid-lib.png' | relative_url }})
+
+2. Click **+** in File Explorer to open a second tab. In that tab, go to `Downloads` and open the extracted folder, `mermaid-11.17.2`. Click the inner **`mermaid`** folder once to select it and press **Ctrl+C**.
+
+   [![File Explorer with mermaid selected in the mermaid-11.17.2 tab and the destination lib open in the other tab]({{ '/assets/img/taba/visual-studio-mermaid-tabs.png' | relative_url }})]({{ '/assets/img/taba/visual-studio-mermaid-tabs.png' | relative_url }})
+
+3. Switch to the `lib` tab and press **Ctrl+V**. Copy the whole folder, including its licence and version files. If the folders opened in separate windows, switch between those windows instead.
+
+Whichever editor you use, expand `wwwroot/lib/mermaid` in the editor and check that it looks like this.
 
 ```text
 wwwroot/
@@ -78,17 +82,11 @@ wwwroot/
 {: .box-note}
 Make sure the file is exactly at `wwwroot/lib/mermaid/mermaid.min.js`, without an extra `mermaid` folder nested inside. You do not need to paste its content into the editor or edit it. `VERSION.txt` shows version `11.17.2`.
 
-Now install the two NuGet packages using the commands below, and add the service, `Guide` page and JavaScript file following the code excerpts. The Mermaid files are ready to use; we will connect them to the shared layout below.
+## 3. Install the NuGet packages
 
 Markdig converts Markdown to HTML, the component sanitises it, and the browser draws Mermaid. `Html.Raw` receives only the sanitised result; do not use it on text received directly from a form. Diagrams have their own LTR direction inside the Hebrew page. A diagram error leaves its source visible with a nearby correction message.
 
-## 3. Keep writing content
-
-After completing the code changes below, run the website and open `/Guide`. Change `Content/care.md`, save and refresh. The article and image now appear on the website itself.
-
-### Commands for this step
-
-Open a terminal in Visual Studio or VS Code and move to your project folder containing its `.csproj` file. In VS Code, this is usually the folder you already opened; if you opened an outer solution folder in Visual Studio or Rider, move into the inner project folder in the terminal. Run the following commands there. They find the project file in the current folder, so they do not contain a fixed project name.
+Open a terminal in your editor. If it starts in the Solution folder, move into the project folder inside it. Run the following commands in the folder containing your `.csproj` file so they can locate your project.
 
 ```shell
 dotnet add package Markdig --version 1.3.2
@@ -122,13 +120,34 @@ Make the following change in the existing file. The `+` and `-` signs show chang
      @await RenderSectionAsync("Scripts", required: false)
 ````
 
-### `Pages/Guide.cshtml`
+### Create the Guide page
 
-New file. Create `Pages/Guide.cshtml` and paste in the following content:
+In **Visual Studio**, right-click `Pages` and choose **Add → Razor Page…**. Select **Razor Page - Empty** as in [lesson 8]({{ '/taba/en/08-pages-and-forms/' | relative_url }}), name the page `Guide.cshtml` and click **Add**. Expand the arrow beside `Guide.cshtml` to see `Guide.cshtml.cs`. Both files are ready to edit.
+
+<details markdown="1"><summary>Creating the page manually? Start both files here</summary>
+
+In `Pages`, create `Guide.cshtml` and enter these two lines.
 
 ````cshtml
 @page
-@model YourProject.Pages.GuideModel
+@model GuideModel
+````
+
+In the same folder, create `Guide.cshtml.cs`. Open `Pages/Index.cshtml.cs` and find the line starting with `namespace`. Our example uses `namespace GuysRazor1.Pages`. Write the following lines at the top of **`Guide.cshtml.cs`**, replacing `GuysRazor1` with just the part between `namespace` and `.Pages` in your file. Include the semicolon at the end of the line.
+
+````csharp
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace GuysRazor1.Pages;
+````
+
+</details>
+
+### `Pages/Guide.cshtml`
+
+Keep the first two lines, `@page` and `@model`, as generated. If there is a block starting with `@{` below them, replace that block and everything after it with the following snippet. If the file ends at `@model`, add the snippet directly below it.
+
+````cshtml
 @{
     ViewData["Title"] = "מדריך הטיפול";
 }
@@ -140,16 +159,13 @@ New file. Create `Pages/Guide.cshtml` and paste in the following content:
 
 ### `Pages/Guide.cshtml.cs`
 
-`GuideModel` loads the known file `Content/care.md` from your project. The request URL does not choose a file path on your computer. Its `OnGet` method prepares the article when the browser requests the page.
+The page’s `@model` line connects it to the `GuideModel` class in this file. When the browser requests `/Guide`, `OnGet` reads the article from the fixed path `Content/care.md` and prepares it for display. The request URL cannot choose a file on your computer.
 
-New file. Create `Pages/Guide.cshtml.cs` and paste in the following content:
+1. Find the `namespace` line in this file. The name between `namespace` and `.Pages` is what you will use for `YourProject` below. For example, take just `GuysRazor1` from `namespace GuysRazor1.Pages`.
+2. At the top of `Guide.cshtml.cs`, add `using GuysRazor1.Services;` beside the other `using` lines, substituting your own name for `GuysRazor1`. We will create `Services` in the next step.
+3. If Visual Studio generated an empty class, replace the entire class from `public class GuideModel` through its closing `}` with the code below. Keep the `namespace` line and its outer braces if present. If you created the file manually, add the code after the `namespace` line.
 
 ````csharp
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using YourProject.Services;
-
-namespace YourProject.Pages;
-
 /// <summary>טוען מאמר מקובץ ידוע. כתובת הבקשה אינה בוחרת נתיב במחשב.</summary>
 public class GuideModel(IWebHostEnvironment environment, MarkdownRenderer renderer) : PageModel
 {
@@ -166,7 +182,7 @@ public class GuideModel(IWebHostEnvironment environment, MarkdownRenderer render
 
 ### `Services/MarkdownRenderer.cs`
 
-New file. Create `Services/MarkdownRenderer.cs` and paste in the following content:
+If needed, create the `Services` folder alongside `Pages` and `Content`. Create `MarkdownRenderer.cs` inside it and paste the following code. In `namespace YourProject.Services;`, replace `YourProject` with the name you found in `Guide.cshtml.cs`. Our example becomes `namespace GuysRazor1.Services;`.
 
 ````csharp
 using Ganss.Xss;
@@ -202,7 +218,7 @@ public class MarkdownRenderer
 
 ### `Program.cs`
 
-Make the following change in the existing file. The `+` and `-` signs show changes and are not part of the code:
+Immediately after `builder.Services.AddRazorPages();`, add the line marked with `+`, omitting the marker. Replace `YourProject` with the same name you used in the `namespace` line of `MarkdownRenderer.cs`.
 
 ````diff
 
@@ -304,7 +320,7 @@ Check that the file contains two `ItemGroup` sections: the first contains both p
 
 ## Run and check
 
-1. The article appears at `/Guide` inside the shared menu.
+1. Click **מדריך** (Guide) in the menu and check that `/Guide` shows the article and image. Change a word in `Content/care.md`, save and refresh the page to see the change.
 2. The diagram appears as SVG rather than a code fence.
 3. Break an arrow in the diagram: the article stays visible and a correction message appears. Restore the valid source.
 4. Check at phone width and make sure the table and diagram do not break the page layout.

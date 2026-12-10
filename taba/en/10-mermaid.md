@@ -43,10 +43,6 @@ On a touchscreen, swipe right for the next lesson and left for the previous less
 - Connect nodes with arrows.
 - Read and explain the diagram instead of treating it as an uneditable image.
 
-## Start in sync
-
-Open the correct project folder. Make sure your work from the previous session is saved both in the files and in a Commit, and that there are no pending changes in Source Control or Git Changes. Now **Pull**. If Git reports a conflict, ask the teacher; do not delete work or Force Push.
-
 ## A little syntax, a clear result
 
 Inside a code fence with the language `mermaid`, write `flowchart LR`. The letters `A` and `B` are identifiers; the Hebrew labels are in quotation marks. If your editor's Markdown preview does not display Mermaid, read the source or use the preview demonstrated by the teacher; in the next lesson, the website itself will render the diagram. A diagram produced with a tool must still fit the content and be understandable to you.

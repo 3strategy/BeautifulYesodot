@@ -2,12 +2,12 @@
 
 התקינו [JetBrains Rider](https://www.jetbrains.com/rider/download/) ואת [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) למערכת ההפעלה שלכם. ב־Mac בחרו Arm64 למחשב Apple Silicon או x64 למחשב Intel. אם Rider היה פתוח בזמן ההתקנה, פתחו אותו מחדש.
 
-## 2. יוצרים פתרון ופרויקט דרך הממשק
+## 2. יוצרים Solution ופרויקט דרך הממשק
 
 <div class="two-columns">
 <div markdown="1" class="column">
 
-במסך הפתיחה של Rider לחצו **New Solution**, כפי שמוצג בצילום. אם כבר פתוח פתרון, בחרו **File → New Solution**.
+במסך הפתיחה של Rider לחצו **New Solution**, כפי שמוצג בצילום. אם כבר פתוח Solution, בחרו **File → New Solution**.
 
 </div>
 <div markdown="1" class="column">
@@ -38,7 +38,7 @@
 
 1. ב־**Solution name** הקלידו שם חופשי באנגלית ללא רווחים, למשל `RazorPractice`. השאירו את **Project name** זהה.
 2. ב־**Solution directory** בחרו תיקיית אב משלכם, למשל `WebProjects` בתיקיית הבית. בדקו את הנתיב המלא לפני אישור היצירה. אין לבחור תיקייה של פרויקט אחר.
-3. השאירו **Put solution and project in the same directory** לא מסומן. כך יש תיקיית פתרון חיצונית ותיקיית פרויקט פנימית.
+3. השאירו **Put solution and project in the same directory** לא מסומן. כך יש תיקייה חיצונית ל־Solution ותיקיית פרויקט פנימית.
 4. בחרו **C#** ומסגרת **net10.0**. גללו את החלון כלפי מטה באמצעות פס הגלילה החיצוני הימני, מעבר לרשימת התבניות, כדי לראות את האפשרויות הנוספות.
 5. השאירו **Do not use top-level statements** לא מסומן. בשדה **Auth** בחרו **No authentication**. השאירו **Add Dockerfile** לא מסומן. אין צורך לשנות אפשרויות ב־Advanced Settings.
 6. הסירו את הסימון **Create Git repository**. בשלב הזה מתנסים ביצירה ובהרצה; שיתוף ב־GitHub יגיע אחרי Bootstrap.
@@ -80,7 +80,7 @@
 
 ## 4. ממשיכים או מנסים שוב
 
-לעבודה קיימת בחרו **Open** ופתחו את קובץ הפתרון `.sln` או `.slnx`. לתרגול יצירה מחדש עצרו את ההרצה, חזרו ל־**New Solution** ובחרו שם חדש, למשל `RazorPractice2`, ותיקייה חדשה לצד הראשונה. שמרו את הניסוי הקודם; אין צורך למחוק אותו.
+לעבודה קיימת בחרו **Open** ופתחו את קובץ ה־Solution `.sln` או `.slnx`. לתרגול יצירה מחדש עצרו את ההרצה, חזרו ל־**New Solution** ובחרו שם חדש, למשל `RazorPractice2`, ותיקייה חדשה לצד הראשונה. שמרו את הניסוי הקודם; אין צורך למחוק אותו.
 
 השאירו את `Program.cs`, את הגדרות ההרצה ואת קובצי התבנית במקומם. אין צורך לפרסם דבר לרשת.
 

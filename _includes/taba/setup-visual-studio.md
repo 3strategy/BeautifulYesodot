@@ -4,7 +4,7 @@
 2. בחלון ההתקנה סמנו **ASP.NET and web development** ולחצו **Install**. בהתקנה קיימת לחצו **Modify**, סמנו את הרכיב והשלימו את השינוי.
 3. ודאו שמותקן [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). אם הוא חסר, התקינו אותו ופתחו מחדש את Visual Studio.
 
-**פרויקט** מכיל את הקוד של האתר. **Solution / פתרון** הוא מסגרת ש־Visual Studio משתמש בה כדי לפתוח ולנהל פרויקטים. אצלנו יהיה בו פרויקט אחד.
+**פרויקט** מכיל את הקוד של האתר. **Solution** הוא מסגרת ש־Visual Studio משתמש בה כדי לפתוח ולנהל פרויקטים. אצלנו יהיה בו פרויקט אחד.
 
 ## 2. בוחרים מקום ושמות
 
@@ -70,10 +70,10 @@
 </div>
 </div>
 
-Visual Studio ייצור תיקייה חיצונית לפתרון ותיקייה פנימית לפרויקט, שתיהן בשם שבחרתם. בדוגמה שלנו שתיהן נקראות `RazorPractice`.
+Visual Studio ייצור תיקייה חיצונית ל־Solution ותיקייה פנימית לפרויקט, שתיהן בשם שבחרתם. בדוגמה שלנו שתיהן נקראות `RazorPractice`.
 
 {: .box-note}
-אם כבר יצרתם את הפרויקט, פתחו אותו דרך **Open a project or solution** ובחרו את `RazorPractice.sln` או `RazorPractice.slnx` שבתיקייה הקיימת. כדי להמשיך עבודה קיימת אין צורך ליצור פרויקט נוסף. לתרגול יצירה מחדש בחרו שם חדש ותיקייה חדשה. את `first-page` מהשיעור הקודם נשאיר כפי שהיא.
+כבר יצרתם את האתר? במסך הפתיחה בחרו [בקובץ ה־Solution עם הסמל הסגול]({{ '/taba/02-development-environment/#after-setup' | relative_url }}). אם הוא חסר ברשימה, לחצו על **Open a project or solution** ובחרו בקובץ `.slnx` או `.sln`.
 
 ## 3. יוצרים את פרויקט Razor Pages
 
@@ -140,9 +140,9 @@ source/repos/
         └── wwwroot/
 ```
 
-`Pages` מכילה דפי אתר ו־`wwwroot` מכילה עיצוב, תמונות ו־JavaScript. בהמשך, הנתיב `RazorPractice/Pages/Index.cshtml` מתחיל מתיקיית `RazorPractice`; ב־Solution Explorer פותחים את הפרויקט ואז את `Pages`.
+`Pages` מכילה דפי אתר ו־`wwwroot` מכילה עיצוב, תמונות ו־JavaScript. בהמשך, הנתיב `RazorPractice/Pages/Index.cshtml` מתחיל מתיקיית `RazorPractice`; ב־Solution Explorer מרחיבים את הפרויקט ואז את `Pages`.
 
-1. ב־Solution Explorer פתחו את הפרויקט בשם שבחרתם, ואז `Pages → Index.cshtml`.
+1. ב־Solution Explorer הרחיבו את הפרויקט בשם שבחרתם, ואז `Pages → Index.cshtml`.
 2. בשורת הכותרת החליפו רק את `Welcome` ב־`החיות שלי` ושמרו עם **Ctrl+S**.
 3. לחצו שוב על **המשולש הירוק Play** ובדקו שבדפדפן מופיעה הכותרת החדשה.
 4. חזרו ל־Visual Studio ועצרו באמצעות **Stop** לפני שממשיכים לעריכה.
@@ -152,7 +152,7 @@ source/repos/
 
 ## איך משתמשים בשמות שלכם בשיעורים הבאים?
 
-התרשים מראה פרויקט לדוגמה. ב־Solution Explorer פתחו את הפרויקט בשם שבחרתם ואז את `Pages`. כשבאחד השיעורים מופיע `Pages/Index.cshtml`, זה הקובץ שבתיקיית `Pages` של הפרויקט שלכם.
+התרשים מראה פרויקט לדוגמה. ב־Solution Explorer הרחיבו את הפרויקט בשם שבחרתם ואז את `Pages`. כשבאחד השיעורים מופיע `Pages/Index.cshtml`, זה הקובץ שבתיקיית `Pages` של הפרויקט שלכם.
 
 השאירו את `Program.cs` ואת `Properties/launchSettings.json` כפי שנוצרו. בשלב הזה עורכים תוכן ועיצוב בלבד. אין צורך ליצור מאגר Git או לפרסם ל־GitHub.
 

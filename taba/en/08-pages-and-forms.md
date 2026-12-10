@@ -44,11 +44,9 @@ On a touchscreen, swipe right for the next lesson and left for the previous less
 - Distinguish between a styled form and saving data.
 
 {: .box-note}
-From this lesson onwards, we will gradually build the year-long project you registered in the Git lesson. Open your personal `FirstNameLastNameRazor` repository with your own details, and make sure the teacher has confirmed access. Add the new page to this website; do not create a new project for each lesson. If registration or sharing is incomplete, return to [06 — the registration checkpoint]({{ '/taba/en/06-git-github/' | relative_url }}) and complete it with the teacher.
+Continue with the website you registered in [lesson 6]({{ '/taba/en/06-git-github/' | relative_url }}). Check that the teacher has confirmed access to your personal repository (`FirstNameLastNameRazor`). If registration or sharing is incomplete, finish it with the teacher before adding the page.
 
-## Start in sync
-
-Open the correct project folder. Make sure your work from the previous session is saved both in the files and in a Commit, and that there are no pending changes in Source Control or Git Changes. Now **Pull**. If Git reports a conflict, ask the teacher; do not delete work or Force Push.
+At the start of each session, check that your previous work is committed and that **Git Changes** or **Source Control** shows no pending changes. Run **Pull**. If Git reports a conflict, ask the teacher for help. Keep your work and avoid Force Push.
 
 ## Another page, the same website
 

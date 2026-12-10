@@ -43,10 +43,6 @@ On a touchscreen, swipe right for the next lesson and left for the previous less
 - Combine `if` and `foreach` in Razor.
 - Distinguish between data in memory and saved data.
 
-## Start in sync
-
-Open the correct project folder. Make sure your work from the previous session is saved both in the files and in a Commit, and that there are no pending changes in Source Control or Git Changes. Now **Pull**. If Git reports a conflict, ask the teacher; do not delete work or Force Push.
-
 {: .box-note}
 In the code examples, replace `YourProject` with your project's namespace prefix. Find it before `.Pages` on the `namespace` line in `Pages/Index.cshtml.cs`.
 

@@ -44,13 +44,11 @@ On a touchscreen, swipe right for the next lesson and left for the previous less
 - See the immediate result of a CSS change.
 
 {: .box-note}
-This is still the practice stage, before registering your year-long project. You can work in your chosen experiment or create a new one in a separate folder using the [02 — setup guides]({{ '/taba/en/02-development-environment/' | relative_url }}). If you start again, apply the earlier lesson changes needed for the examples below. Keep your previous experiments; you do not need to publish to GitHub yet.
-
-## Open and run
-
-Open the project folder you have been working in, save the files and run the website. Check that the previous session's change appears before trying a new change.
+We’ll group the heading, list and image from lesson 3 in one section with the class `intro`. Then we’ll change the background colour and the space around the content and check the result in the browser.
 
 ## A small styling experiment
+
+Run the website and check that the home page shows the list you wrote in lesson 3.
 
 Open `wwwroot/css/site.css`. Keep the template rules and append the style rules shown below. Run dotnet watch or Hot Reload. After adding them, change only `--forest`, save and observe the result. Then change padding and restore a value that looks comfortable. `class="intro"` connects an HTML area to the `.intro` rule. A CSS class is the name of a style rule; it is not a C# class. CSS variables bring the colour palette together in one place.
 
@@ -113,7 +111,7 @@ Append the following rules to the file, after its last closing brace. Keep the t
 Choose your own palette and change one spacing value. Explain which selector affects the heading and which affects the links. Save and check the colour change before trying another change.
 
 {: .box-success}
-After a change: save the files, check the website in the browser and explain what you changed. You can continue with this experiment or practise again in a separate project; note where you saved each experiment.
+Save the files, check the website in the browser and explain what you changed.
 
 {: .box-note}
 AI can help you understand an error message and troubleshoot a problem. You are responsible for writing, testing and explaining the code; do not run an agent to write the project for you.

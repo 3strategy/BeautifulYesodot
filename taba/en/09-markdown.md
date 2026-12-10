@@ -43,10 +43,6 @@ On a touchscreen, swipe right for the next lesson and left for the previous less
 - Build a table and identify the source file.
 - Separate the meaning of the content from the page's styling.
 
-## Start in sync
-
-Open the correct project folder. Make sure your work from the previous session is saved both in the files and in a Commit, and that there are no pending changes in Source Control or Git Changes. Now **Pull**. If Git reports a conflict, ask the teacher; do not delete work or Force Push.
-
 ## Where does the new folder go?
 
 In the last lesson you added `Contact.cshtml` to the `Pages` folder. This time you will write an article in a text file named `care.md`. The `.md` extension tells the editor that the text is written in Markdown.

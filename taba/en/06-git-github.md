@@ -72,7 +72,7 @@ After registering the project, continue in the same repository and keep its hist
 
 ## Part one: save versions on your computer with Git
 
-**Git** keeps history inside the project folder on your computer. **GitHub** is an online service where we will upload that history in part two. You can Commit and compare versions without an internet connection.
+**Git** keeps history in the repository folder on your computer. **GitHub** is an online service where we will upload that history in part two. You can Commit and compare versions without an internet connection.
 
 | Action | What is saved or displayed? |
 | :--- | :--- |
@@ -85,7 +85,7 @@ After registering the project, continue in the same repository and keep its hist
 
 If you created the website in Rider, use the **VS Code** route for Git actions in this lesson. Install [VS Code](https://code.visualstudio.com/) if it is not installed yet, and use **File → Open Folder** to open the same repository folder as explained below. You can continue editing and running the website in Rider; opening the folder in VS Code does not create a new project or replace your existing work.
 
-In Visual Studio, choose the outer solution folder containing the `.sln` or `.slnx` file and the project folder. In VS Code, choose the folder containing all the website files; if there is a solution with an inner project folder, choose the outer solution folder.
+In Visual Studio, open the Solution file (`.slnx` or `.sln`). When creating the Git repository, use the outer folder containing that file and the project folder as the repository root. In VS Code, choose the folder containing all the website files. If you have a Solution file, use the folder containing it.
 
 This is the folder for your one website. Do not choose `source/repos`, which also contains other projects, and do not create another repository inside `Pages`.
 

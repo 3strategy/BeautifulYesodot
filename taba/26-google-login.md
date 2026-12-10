@@ -35,10 +35,6 @@ companion_previous: e5a7ef42c23879040e8c0d2398ecbc722a33ad36
 - להתאים כתובת callback לשרת המקומי.
 - להוסיף ספק כניסה בלי לשבור את המסלול הקיים.
 
-## מתחילים מסונכרנים
-
-פתחו את תיקיית הפרויקט הנכונה, בדקו שאין שינוי לא שמור והפעילו **Pull**. אם Git מציג התנגשות, פנו למורה; אל תמחקו עבודה ואל תבצעו Force Push.
-
 ## 1. מכינים ספק חיצוני
 
 עקבו אחר [הוראות Microsoft להגדרת Google](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/social/google-logins?view=aspnetcore-10.0). צרו פרויקט ב־Google Cloud, הגדירו מסך הסכמה ולקוח OAuth מסוג Web application. במצב בדיקה הוסיפו את חשבונות התרגול כמשתמשי בדיקה בהתאם להגדרות החשבון.
