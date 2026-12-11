@@ -20,8 +20,6 @@ companion_previous: 98ed9acb039c2d584629f2f45eeb1b0660e931f2
 
 <!-- lesson-back:start -->
 [הפרק הקודם: 12 — הדף הדינמי הראשון]({{ '/taba/12-first-dynamic-page/' | relative_url }}){: data-sequence-nav="prev"} · [הפרק הבא: 14 — מעבדת האובייקטים]({{ '/taba/14-reserved/' | relative_url }}){: data-sequence-nav="next"}
-
-במסך מגע אפשר להחליק ימינה לפרק הבא ושמאלה לפרק הקודם.
 <!-- lesson-back:end -->
 
 <!--

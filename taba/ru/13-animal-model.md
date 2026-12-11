@@ -29,8 +29,6 @@ main {
 
 <!-- lesson-back:start -->
 [Предыдущий урок: 12 — Первая динамическая страница]({{ '/taba/ru/12-first-dynamic-page/' | relative_url }}){: data-sequence-nav="prev"} · [Следующий урок: 14 — Лаборатория объектов (на иврите)]({{ '/taba/14-reserved/' | relative_url }}){: data-sequence-nav="next"}
-
-На сенсорном экране проведите вправо для перехода к следующему уроку, влево — к предыдущему.
 <!-- lesson-back:end -->
 
 <!--

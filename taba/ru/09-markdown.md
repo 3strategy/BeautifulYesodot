@@ -29,8 +29,6 @@ main {
 
 <!-- lesson-back:start -->
 [Предыдущий урок: 08 — Соединяем страницы и создаём форму]({{ '/taba/ru/08-pages-and-forms/' | relative_url }}){: data-sequence-nav="prev"} · [Следующий урок: 10 — Рисуем с помощью текста: Mermaid]({{ '/taba/ru/10-mermaid/' | relative_url }}){: data-sequence-nav="next"}
-
-На сенсорном экране проведите вправо для перехода к следующему уроку, влево — к предыдущему.
 <!-- lesson-back:end -->
 
 <!--

@@ -29,8 +29,6 @@ main {
 
 <!-- lesson-back:start -->
 [Previous lesson: 11 — Understand Razor Pages and the shared layout]({{ '/taba/en/11-razor-layout/' | relative_url }}){: data-sequence-nav="prev"} · [Next lesson: 13 — From an HTML card to an Animal object (Hebrew)]({{ '/taba/en/13-animal-model/' | relative_url }}){: data-sequence-nav="next"}
-
-On a touchscreen, swipe right for the next lesson and left for the previous lesson.
 <!-- lesson-back:end -->
 
 <!--

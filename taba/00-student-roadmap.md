@@ -80,7 +80,7 @@ flowchart LR
 | [15 — הנתונים נשמרים עם EF Core ו־SQLite]({{ '/taba/15-ef-sqlite' | relative_url }}) | ליבה |
 | [16 — מוסיפים חיה ובודקים קלט]({{ '/taba/16-create-validation' | relative_url }}) | ליבה |
 | [17 — מעדכנים ומוחקים רשומות]({{ '/taba/17-edit-delete' | relative_url }}) | ליבה |
-| [18 — משלימים ומציגים אתר אישי עם CRUD]({{ '/taba/18-core-project' | relative_url }}) | ליבה |
+| [18 — ביקורת עמיתים ולמידה משותפת]({{ '/taba/18-core-project' | relative_url }}) | ליבה |
 | [19 — מטפל וחיות: קשר אחד־לרבים]({{ '/taba/19-keepers-animals' | relative_url }}) | הרחבה |
 | [20 — מנהלים מטפלים: CRUD וקשר קיים]({{ '/taba/20-keeper-crud' | relative_url }}) | הרחבה |
 | [21 — מקום לשיעור נוסף]({{ '/taba/21-reserved/' | relative_url }}) | מקום לשיעור נוסף |

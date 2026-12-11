@@ -29,8 +29,6 @@ main {
 
 <!-- lesson-back:start -->
 [Previous lesson: 09 — Write content in Markdown]({{ '/taba/en/09-markdown/' | relative_url }}){: data-sequence-nav="prev"} · [Next lesson: 11 — Understand Razor Pages and the shared layout]({{ '/taba/en/11-razor-layout/' | relative_url }}){: data-sequence-nav="next"}
-
-On a touchscreen, swipe right for the next lesson and left for the previous lesson.
 <!-- lesson-back:end -->
 
 <!--

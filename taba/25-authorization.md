@@ -20,8 +20,6 @@ companion_previous: c764eefcddcd4ac804fae73eb1ba835df63aeb2b
 
 <!-- lesson-back:start -->
 [הפרק הקודם: 24 — מרחיבים את פרופיל המשתמש]({{ '/taba/24-user-profile/' | relative_url }}){: data-sequence-nav="prev"} · [הפרק הבא: 26 — כניסה עם Google — הרחבת רשות]({{ '/taba/26-google-login/' | relative_url }}){: data-sequence-nav="next"}
-
-במסך מגע אפשר להחליק ימינה לפרק הבא ושמאלה לפרק הקודם.
 <!-- lesson-back:end -->
 
 <!--
@@ -43,15 +41,6 @@ KeeperId הוא קשר עסקי בתוך מסד היישום. OwnerUserId מזה
 Authorize דורש כניסה. בכל GET ו־POST של Edit ו־Delete בודקים גם בעלות. הסתרת קישור היא נוחות בלבד: גם כתובת שהוקלדה ידנית או POST שנבנה מחוץ לדפדפן חייבים להידחות. הטפסים מעתיקים רק שדות תוכן ולכן אי אפשר לשנות בעלות באמצעות שדה מוסתר נוסף.
 
 רשומות שנוצרו לפני הפרק נשארות ללא בעלים ואינן ניתנות לעריכה דרך האתר. לא נותנים למשתמש הראשון בעלות אוטומטית על עבודת אחרים. לצורך התרגול יוצרים רשומות חדשות אחרי כניסה. מטפל הדוגמה נשאר זמין לבחירה אך אינו ניתן לשינוי.
-
-### פקודות השלב
-
-אחרי שינויי הקוד, פתחו טרמינל בתיקיית הפרויקט שלכם, שבה נמצא קובץ ה־`.csproj`, והריצו משם את הפקודות.
-
-```shell
-dotnet ef migrations add RecordOwnership --context AppDbContext
-dotnet ef database update --context AppDbContext
-```
 
 ## השינויים בקוד
 
@@ -396,7 +385,22 @@ dotnet ef database update --context AppDbContext
 </details>
 -->
 
+## מעדכנים את מסד החיות
+
+<div markdown="1" class="box-warning">
+
+**עצרו את האתר ושמרו את הקוד.** הבעלות נשמרת ברשומת החיה ב־`App.db`, ולכן הפעם נשתמש ב־`AppDbContext`. הריצו את הפקודות לפי הסדר בתיקיית הפרויקט שמכילה את קובץ ה־`.csproj`.
+
+```shell
+dotnet ef migrations add RecordOwnership --context AppDbContext
+dotnet ef database update --context AppDbContext
+```
+
+</div>
+
 ## מריצים ובודקים
+
+הפעילו שוב את האתר.
 
 1. פתחו חלון רגיל וחלון פרטי והיכנסו כשני משתמשים שונים.
 2. משתמש א יוצר חיה ויכול לערוך אותה.

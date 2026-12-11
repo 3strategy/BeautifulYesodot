@@ -29,8 +29,6 @@ main {
 
 <!-- lesson-back:start -->
 [Previous lesson: 08 — Connect pages and build a form]({{ '/taba/en/08-pages-and-forms/' | relative_url }}){: data-sequence-nav="prev"} · [Next lesson: 10 — Draw with text: Mermaid]({{ '/taba/en/10-mermaid/' | relative_url }}){: data-sequence-nav="next"}
-
-On a touchscreen, swipe right for the next lesson and left for the previous lesson.
 <!-- lesson-back:end -->
 
 <!--

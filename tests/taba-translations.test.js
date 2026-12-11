@@ -5,9 +5,10 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n');
-const sources = fs.readdirSync(path.join(root, 'taba'))
-  .filter(name => /^(0[1-9]|1[0-3])-.*\.md$/.test(name)).sort();
-const lessons = sources.filter(name => !name.startsWith('02-setup-'));
+const course = fs.readdirSync(path.join(root, 'taba'))
+  .filter(name => /^(0[1-9]|1\d|2[0-7])-.*\.md$/.test(name)).sort();
+const sources = course.filter(name => /^(0[1-9]|1[0-35-8])-/.test(name));
+const lessons = course.filter(name => !name.startsWith('02-setup-'));
 const includes = ['setup-rider.md', 'setup-visual-studio.md'];
 const metadata = (text, key) => text.match(new RegExp(`^${key}:\\s*(.+)$`, 'm'))?.[1].replace(/^["']|["']$/g, '');
 
@@ -46,7 +47,7 @@ test('lesson 13 highlights the object lab in every edition', () => {
 
 for (const language of ['en', 'ru']) {
   test(`${language}: complete bounded edition, metadata and unchanged copyable code`, () => {
-    assert.equal(lessons.length, 13);
+    assert.equal(sources.length, 19);
     assert.deepEqual(fs.readdirSync(path.join(root, 'taba', language)).filter(name => name.endsWith('.md')).sort(), sources);
     for (const name of sources) {
       const original = read(`taba/${name}`), translated = read(`taba/${language}/${name}`);
@@ -88,15 +89,15 @@ for (const language of ['en', 'ru']) {
       const index = lessons.indexOf(name);
       if (index < 0) continue; // Setup guides are alternatives, not swipe steps.
       for (const [direction, neighbor] of [['prev', lessons[index - 1]], ['next', lessons[index + 1]]]) {
-        const target = neighbor ? `/taba/${language}/${neighbor.slice(0, -3)}/` :
-          direction === 'prev' ? '/taba/00-student-roadmap/' : '/taba/14-reserved/';
+        const prefix = sources.includes(neighbor) ? `${language}/` : '';
+        const target = neighbor ? `/taba/${prefix}${neighbor.slice(0, -3)}/` : '/taba/00-student-roadmap/';
         const links = [...main.matchAll(/<a\b([^>]*data-sequence-nav="(?:prev|next)"[^>]*)>/g)]
           .map(match => match[1]).filter(attributes => attributes.includes(`data-sequence-nav="${direction}"`));
         assert.equal(links.length, 1, `${name}: ${direction} count`);
         assert.ok(links[0].includes(`href="${target}"`), `${name}: ${direction} should lead to ${target}`);
       }
     }
-    for (const stem of ['00-student-roadmap', '14-reserved']) {
+    for (const stem of ['00-student-roadmap', '14-reserved', '19-keepers-animals']) {
       const html = read(`_site/taba/${stem}/index.html`);
       const data = JSON.parse(html.match(/<script id="lesson-language-data"[^>]*>([\s\S]*?)<\/script>/)[1]);
       assert.deepEqual(data.versions, {}, `${stem}: outside translation scope`);

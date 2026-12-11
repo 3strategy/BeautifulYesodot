@@ -29,8 +29,6 @@ main {
 
 <!-- lesson-back:start -->
 [Previous lesson: 12 — The first dynamic page]({{ '/taba/en/12-first-dynamic-page/' | relative_url }}){: data-sequence-nav="prev"} · [Next lesson: 14 — Object Lab (Hebrew)]({{ '/taba/14-reserved/' | relative_url }}){: data-sequence-nav="next"}
-
-On a touchscreen, swipe right for the next lesson and left for the previous lesson.
 <!-- lesson-back:end -->
 
 <!--

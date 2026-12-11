@@ -29,8 +29,6 @@ main {
 
 <!-- lesson-back:start -->
 [Предыдущий урок: 10 — Рисуем с помощью текста: Mermaid]({{ '/taba/ru/10-mermaid/' | relative_url }}){: data-sequence-nav="prev"} · [Следующий урок: 12 — Первая динамическая страница]({{ '/taba/ru/12-first-dynamic-page/' | relative_url }}){: data-sequence-nav="next"}
-
-На сенсорном экране проведите вправо для перехода к следующему уроку, влево — к предыдущему.
 <!-- lesson-back:end -->
 
 <!--

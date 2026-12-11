@@ -20,8 +20,6 @@ companion_previous: ac696838547401ac23a50a09097079f44d97d6a6
 
 <!-- lesson-back:start -->
 [הפרק הקודם: 09 — כותבים תוכן ב־Markdown]({{ '/taba/09-markdown/' | relative_url }}){: data-sequence-nav="prev"} · [הפרק הבא: 11 — מבינים את Razor Pages ואת התבנית המשותפת]({{ '/taba/11-razor-layout/' | relative_url }}){: data-sequence-nav="next"}
-
-במסך מגע אפשר להחליק ימינה לפרק הבא ושמאלה לפרק הקודם.
 <!-- lesson-back:end -->
 
 <!--

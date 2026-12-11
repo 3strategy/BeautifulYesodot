@@ -13,8 +13,6 @@ published: true
 
 <!-- lesson-back:start -->
 [הפרק הקודם: 13 — מכרטיס HTML לאובייקט Animal]({{ '/taba/13-animal-model/' | relative_url }}){: data-sequence-nav="prev"} · [הפרק הבא: 15 — הנתונים נשמרים עם EF Core ו־SQLite]({{ '/taba/15-ef-sqlite/' | relative_url }}){: data-sequence-nav="next"}
-
-במסך מגע אפשר להחליק ימינה לפרק הבא ושמאלה לפרק הקודם.
 <!-- lesson-back:end -->
 
 ## תחנות המעבדה

@@ -29,8 +29,6 @@ main {
 
 <!-- lesson-back:start -->
 [Предыдущий урок: 07 — Место для дополнительного урока]({{ '/taba/ru/07-reserved/' | relative_url }}){: data-sequence-nav="prev"} · [Следующий урок: 09 — Пишем содержимое в Markdown]({{ '/taba/ru/09-markdown/' | relative_url }}){: data-sequence-nav="next"}
-
-На сенсорном экране проведите вправо для перехода к следующему уроку, влево — к предыдущему.
 <!-- lesson-back:end -->
 
 <!--

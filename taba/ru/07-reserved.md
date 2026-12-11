@@ -24,8 +24,6 @@ main {
 
 <!-- lesson-back:start -->
 [Предыдущий урок: 06 — Сохраняем версии с Git и публикуем на GitHub]({{ '/taba/ru/06-git-github/' | relative_url }}){: data-sequence-nav="prev"} · [Следующий урок: 08 — Соединяем страницы и создаём форму]({{ '/taba/ru/08-pages-and-forms/' | relative_url }}){: data-sequence-nav="next"}
-
-На сенсорном экране проведите вправо для перехода к следующему уроку, влево — к предыдущему.
 <!-- lesson-back:end -->
 
 <!-- lesson-next:start -->

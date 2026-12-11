@@ -20,8 +20,6 @@ companion_previous: 2307d2e1aa18db15dd9675c618ace510fe87528c
 
 <!-- lesson-back:start -->
 [הפרק הקודם: 11 — מבינים את Razor Pages ואת התבנית המשותפת]({{ '/taba/11-razor-layout/' | relative_url }}){: data-sequence-nav="prev"} · [הפרק הבא: 13 — מכרטיס HTML לאובייקט Animal]({{ '/taba/13-animal-model/' | relative_url }}){: data-sequence-nav="next"}
-
-במסך מגע אפשר להחליק ימינה לפרק הבא ושמאלה לפרק הקודם.
 <!-- lesson-back:end -->
 
 <!--

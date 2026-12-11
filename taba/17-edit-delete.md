@@ -19,10 +19,19 @@ companion_previous: 74695cb50e2a89e83e455430447e06233becc92d
 נוסיף לכל חיה דף פרטים, טופס עריכה ואישור מחיקה. נציג את תיאור החיה כמאמר עם Markdown ותרשים Mermaid.
 
 <!-- lesson-back:start -->
-[הפרק הקודם: 16 — מוסיפים חיה ובודקים קלט]({{ '/taba/16-create-validation/' | relative_url }}){: data-sequence-nav="prev"} · [הפרק הבא: 18 — משלימים ומציגים אתר אישי עם CRUD]({{ '/taba/18-core-project/' | relative_url }}){: data-sequence-nav="next"}
-
-במסך מגע אפשר להחליק ימינה לפרק הבא ושמאלה לפרק הקודם.
+[הפרק הקודם: 16 — מוסיפים חיה ובודקים קלט]({{ '/taba/16-create-validation/' | relative_url }}){: data-sequence-nav="prev"} · [הפרק הבא: 18 — ביקורת עמיתים ולמידה משותפת]({{ '/taba/18-core-project/' | relative_url }}){: data-sequence-nav="next"}
 <!-- lesson-back:end -->
+
+## מה זה CRUD?
+
+**CRUD** הוא קיצור של שמות ארבע פעולות על רשומות. כבר יצרתם חיות וקראתם אותן מהמסד. בשיעור הזה תוסיפו עריכה ומחיקה ותוכלו לבצע את כל ארבע הפעולות.
+
+| פעולה באנגלית | משמעות | דוגמה מאתר החיות |
+| :--- | ---: | ---: |
+| **C**reate | יצירה | שומרים חיה חדשה בטופס **הוספת חיה** ונוספת שורה לטבלה. |
+| **R**ead | קריאה | לוחצים על **לסיפור המלא** ורואים את התיאור שנשמר. |
+| **U**pdate | עדכון | לוחצים על **עריכה**, משנים את התיאור ושומרים באותה שורה. |
+| **D**elete | מחיקה | מאשרים **כן, למחוק** והשורה של החיה נמחקת מהטבלה. |
 
 <!--
 [קוד השלב](https://github.com/3strategy/razortaba/tree/5d8e9218600a868ac051cdf0034d25b3f189ebd2) · [השינוי מהשלב הקודם](https://github.com/3strategy/razortaba/compare/74695cb50e2a89e83e455430447e06233becc92d...5d8e9218600a868ac051cdf0034d25b3f189ebd2)
@@ -264,5 +273,5 @@ teacher-notes:end -->
 
 ## המשך
 
-- [המשך: 18 — משלימים ומציגים אתר אישי עם CRUD]({{ '/taba/18-core-project/' | relative_url }})
+- [המשך: 18 — ביקורת עמיתים ולמידה משותפת]({{ '/taba/18-core-project/' | relative_url }})
 <!-- lesson-next:end -->

@@ -20,8 +20,6 @@ companion_previous: b0ae1207de6baa0a51421c8458f8f4b3c87acee3
 
 <!-- lesson-back:start -->
 [הפרק הקודם: 21 — מקום לשיעור נוסף]({{ '/taba/21-reserved/' | relative_url }}){: data-sequence-nav="prev"} · [הפרק הבא: 23 — הרשמה וכניסה עם Microsoft Identity]({{ '/taba/23-local-identity/' | relative_url }}){: data-sequence-nav="next"}
-
-במסך מגע אפשר להחליק ימינה לפרק הבא ושמאלה לפרק הקודם.
 <!-- lesson-back:end -->
 
 <!--

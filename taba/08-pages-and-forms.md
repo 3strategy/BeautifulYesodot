@@ -20,8 +20,6 @@ companion_previous: fd6683d2c183607a7a808b053c0887256179d66e
 
 <!-- lesson-back:start -->
 [הפרק הקודם: 07 — מקום לשיעור נוסף]({{ '/taba/07-reserved/' | relative_url }}){: data-sequence-nav="prev"} · [הפרק הבא: 09 — כותבים תוכן ב־Markdown]({{ '/taba/09-markdown/' | relative_url }}){: data-sequence-nav="next"}
-
-במסך מגע אפשר להחליק ימינה לפרק הבא ושמאלה לפרק הקודם.
 <!-- lesson-back:end -->
 
 <!--

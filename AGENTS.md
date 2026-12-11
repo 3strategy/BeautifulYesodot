@@ -12,6 +12,21 @@
   - Highschool students.
   - Highschool teachers.
 
+## Taba development environments
+
+- Use JetBrains Rider or Microsoft Visual Studio throughout the Taba course.
+  This applies to setup, lesson instructions, examples, extensions, database
+  tools (including SQLite), troubleshooting, and screenshots.
+- Do not use or recommend Visual Studio Code (VS Code) for Taba.
+
+## Taba database migrations
+
+- In every Taba lesson, show migration commands only once, at the point
+  students should run them, after the relevant code changes and immediately
+  before running and testing the site.
+- Wrap the instructions and fenced commands together in
+  `<div markdown="1" class="box-warning">` … `</div>`, as in lessons 16 and 19.
+
 ## Current status
 
 - Active teaching project.

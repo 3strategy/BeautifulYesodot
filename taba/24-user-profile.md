@@ -21,8 +21,6 @@ companion_previous: 244fcb9eb927473b464314b49eee37651b9f10a9
 
 <!-- lesson-back:start -->
 [הפרק הקודם: 23 — הרשמה וכניסה עם Microsoft Identity]({{ '/taba/23-local-identity/' | relative_url }}){: data-sequence-nav="prev"} · [הפרק הבא: 25 — מי רשאי לערוך? בעלות והרשאות]({{ '/taba/25-authorization/' | relative_url }}){: data-sequence-nav="next"}
-
-במסך מגע אפשר להחליק ימינה לפרק הבא ושמאלה לפרק הקודם.
 <!-- lesson-back:end -->
 
 <!--
@@ -40,15 +38,6 @@ companion_previous: 244fcb9eb927473b464314b49eee37651b9f10a9
 AppUser יורשת מ־IdentityUser. מחליפים את הטיפוס באותם מקומות שבהם נרשמה תשתית Identity ומוסיפים מיגרציה למסד החשבונות בלבד. פרופיל קורא את המשתמש המחובר באמצעות GetUserAsync(User). אין שדה UserId בטופס. `[Authorize]` דורש כניסה לפני פתיחת הפרופיל.
 
 TempData משמשת להודעת הצלחה אחרי הפניה; היא אינה המקום שבו הפרופיל נשמר. השדות נשמרים במסד דרך UpdateAsync.
-
-### פקודות השלב
-
-אחרי שינויי הקוד, פתחו טרמינל בתיקיית הפרויקט שלכם, שבה נמצא קובץ ה־`.csproj`, והריצו משם את הפקודות.
-
-```shell
-dotnet ef migrations add ExtendProfile --context AuthDbContext --output-dir Migrations/Auth
-dotnet ef database update --context AuthDbContext
-```
 
 ## השינויים בקוד
 
@@ -297,7 +286,22 @@ public class ProfileModel(UserManager<AppUser> users) : PageModel
 </details>
 -->
 
+## מעדכנים את מסד החשבונות
+
+<div markdown="1" class="box-warning">
+
+**עצרו את האתר ושמרו את הקוד.** שדות הפרופיל שייכים למסד החשבונות `Accounts.db`, ולכן נשתמש ב־`AuthDbContext`. הריצו את הפקודות לפי הסדר בתיקיית הפרויקט שמכילה את קובץ ה־`.csproj`.
+
+```shell
+dotnet ef migrations add ExtendProfile --context AuthDbContext --output-dir Migrations/Auth
+dotnet ef database update --context AuthDbContext
+```
+
+</div>
+
 ## מריצים ובודקים
+
+הפעילו שוב את האתר.
 
 1. משתמש לא מחובר מופנה לכניסה בפתיחת הפרופיל.
 2. שנו שם, עיר וסימון תחביב; צאו והיכנסו וודאו שנשמרו.

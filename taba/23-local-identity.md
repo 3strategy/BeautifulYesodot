@@ -20,8 +20,6 @@ companion_previous: 5558a52e9c7eda905a0d375f9b8dc6ab135d0df3
 
 <!-- lesson-back:start -->
 [הפרק הקודם: 22 — מחפשים ומסננים נתונים]({{ '/taba/22-filtering/' | relative_url }}){: data-sequence-nav="prev"} · [הפרק הבא: 24 — מרחיבים את פרופיל המשתמש]({{ '/taba/24-user-profile/' | relative_url }}){: data-sequence-nav="next"}
-
-במסך מגע אפשר להחליק ימינה לפרק הבא ושמאלה לפרק הקודם.
 <!-- lesson-back:end -->
 
 <!--
@@ -36,7 +34,7 @@ companion_previous: 5558a52e9c7eda905a0d375f9b8dc6ab135d0df3
 
 ## 1. שני תחומי נתונים
 
-AppDbContext ממשיך לנהל חיות ומטפלים ב־App.db. AuthDbContext מנהל חשבונות ב־Accounts.db. בדקו ששני הקבצים נמצאים בתיקיית הפרויקט. מעכשיו מציינים `--context` בכל פקודת EF.
+AppDbContext ממשיך לנהל חיות ומטפלים ב־App.db. AuthDbContext מנהל חשבונות ב־Accounts.db. מעכשיו מציינים `--context` בכל פקודת EF.
 
 ## 2. משתמשים בתשתית Identity
 
@@ -46,20 +44,13 @@ UserManager יוצר משתמש ושומר גיבוב סיסמה. SignInManager 
 
 אחרי כניסה התפריט מציג את שם החשבון ואת כפתור היציאה. הכניסה מזהה את המשתמש; ההחלטה אילו רשומות מותר לו לערוך תתווסף בשיעור ההרשאות. יציאה מתבצעת ב־POST. כתובת ReturnUrl נבדקת כדי לא להפנות לאתר חיצוני.
 
-### פקודות השלב
+### מתקינים את חבילות Identity
 
 פתחו טרמינל בתיקיית הפרויקט שלכם, שבה נמצא קובץ ה־`.csproj`, והריצו משם את הפקודות.
 
 ```shell
 dotnet add package Microsoft.AspNetCore.Identity.EntityFrameworkCore --version 10.0.10
 dotnet add package Microsoft.AspNetCore.Identity.UI --version 10.0.10
-```
-
-אחרי שינויי הקוד, הריצו מאותה תיקייה את הפקודות ליצירת המיגרציה ולעדכון המסד.
-
-```shell
-dotnet ef migrations add InitialIdentity --context AuthDbContext --output-dir Migrations/Auth
-dotnet ef database update --context AuthDbContext
 ```
 
 ## השינויים בקוד
@@ -353,7 +344,22 @@ else
 </details>
 -->
 
+## יוצרים את מסד החשבונות
+
+<div markdown="1" class="box-warning">
+
+**עצרו את האתר ושמרו את הקוד.** ליצירת טבלאות הכניסה ב־`Accounts.db` בחרו ב־`AuthDbContext`. הריצו את הפקודות לפי הסדר בתיקיית הפרויקט שמכילה את קובץ ה־`.csproj`.
+
+```shell
+dotnet ef migrations add InitialIdentity --context AuthDbContext --output-dir Migrations/Auth
+dotnet ef database update --context AuthDbContext
+```
+
+</div>
+
 ## מריצים ובודקים
+
+ודאו שבתיקיית הפרויקט מופיעים `App.db` ו־`Accounts.db`, ואז הפעילו שוב את האתר.
 
 1. הרשמה עם סיסמה תקינה מציגה משתמש בתפריט.
 2. הרשמה עם סיסמה חלשה מציגה שגיאה.

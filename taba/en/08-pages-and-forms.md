@@ -29,8 +29,6 @@ main {
 
 <!-- lesson-back:start -->
 [Previous lesson: 07 — Space for another lesson]({{ '/taba/en/07-reserved/' | relative_url }}){: data-sequence-nav="prev"} · [Next lesson: 09 — Write content in Markdown]({{ '/taba/en/09-markdown/' | relative_url }}){: data-sequence-nav="next"}
-
-On a touchscreen, swipe right for the next lesson and left for the previous lesson.
 <!-- lesson-back:end -->
 
 <!--
