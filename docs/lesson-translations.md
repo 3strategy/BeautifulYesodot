@@ -70,7 +70,7 @@ Links within the translated section stay in the same language; links at its
 boundaries identify the Hebrew destination. The existing language selector also
 opens these editions from the ordinary course menu.
 
-Lesson 19 localizes the added explanatory comments in the `AppDbContext` diff.
+Lesson 19 localizes the added explanatory comments in the `Animal` and `AppDbContext` diffs.
 All other copyable code, commands and diff examples retain the Hebrew source exactly,
 including visible example strings and the example site's RTL settings. This
 keeps a single project progression when students continue beyond lesson 13.

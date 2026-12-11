@@ -32,8 +32,9 @@ function codeBlocks(text) {
   blocks.push(...text.matchAll(/{%\s*(?:code_diff|highlight)\b[\s\S]*?{%\s*end(?:code_diff|highlight)\s*%}/g));
   return blocks.map(block => {
     const code = String(block);
-    // Lesson 19 translates the added explanatory comments in the context diff.
-    if (code.includes('public class AppDbContext(') && code.includes('DeleteBehavior.Restrict')) {
+    // Lesson 19 translates the added explanatory comments in these two diffs.
+    if ((code.includes('public class AppDbContext(') && code.includes('HasDefaultValue(1)')) ||
+        (code.includes('public class Animal') && code.includes('[DeleteBehavior(DeleteBehavior.Restrict)]'))) {
       return code.replace(/^\+ +\/\/ .*\n/gm, '');
     }
     return code;

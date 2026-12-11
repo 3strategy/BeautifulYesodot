@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "19 — Keepers and animals: a one-to-many relationship"
-subtitle: "Choose a keeper, display their name and follow the checks from the form to SQLite"
+subtitle: "How do two classes become linked tables, and who will care for the animals already in the database?"
 lang: en
 language: en
 translation_of: /taba/19-keepers-animals/
@@ -14,12 +14,11 @@ tags:
 sequence: 20
 track: extension
 published: true
-companion_commit: 29e43eb541435c0b2bed9bd14841af47bc246b4f
 companion_previous: 0c0c792177b8e55c202e007909d5ea5d0e856589
 ---
 
 {: .box-note}
-Assign a keeper to each animal using a drop-down list. Display the keeper’s name next to each animal and see how the two tables connect.
+Give each animal one keeper. Define the relationship in the `Animal` and `Keeper` classes, assign existing animals to the shelter team and display the keeper’s name beside each animal.
 
 <style>
 main {
@@ -32,15 +31,12 @@ main {
 [Previous lesson: 18 — Peer review and learning together]({{ '/taba/en/18-core-project/' | relative_url }}){: data-sequence-nav="prev"} · [Next lesson: 20 — Managing keepers and existing relationships (Hebrew)]({{ '/taba/20-keeper-crud/' | relative_url }}){: data-sequence-nav="next"}
 <!-- lesson-back:end -->
 
-<!--
-[קוד השלב](https://github.com/3strategy/razortaba/tree/29e43eb541435c0b2bed9bd14841af47bc246b4f) · [השינוי מהשלב הקודם](https://github.com/3strategy/razortaba/compare/0c0c792177b8e55c202e007909d5ea5d0e856589...29e43eb541435c0b2bed9bd14841af47bc246b4f)
--->
-
 ## Who cares for Luna, Milo and Nala?
 
 Each animal has its own ID in `Animals`. Follow the arrows from Luna (לונה), Milo (מילו) and Nala (נלה) to a single row in `Keepers`.
 
-<div markdown="1" style="--text-col: #0d8178; text-align: center;">
+<div class="two-columns" style="align-items: center;">
+<div markdown="1" class="column" style="--text-col: #0d8178; text-align: center;">
 
 ```mermaid
 %%{init: {"flowchart": {"curve": "bumpX", "nodeSpacing": 16, "rankSpacing": 70, "padding": 12, "subGraphTitleMargin": {"top": 6, "bottom": 22}}}}%%
@@ -63,6 +59,20 @@ flowchart RL
 ```
 
 </div>
+<div markdown="1" class="column">
+
+[![Rider database diagram with an arrow from Animals to Keepers]({{ '/assets/img/taba/rider-animals-keepers.png' | relative_url }})]({{ '/assets/img/taba/rider-animals-keepers.png' | relative_url }})
+
+In the Rider screenshot, the arrow label shows that `Animals.KeeperId` references `Keepers.Id`.
+
+**Open the diagram yourself after applying the migration**
+
+1. In Rider, open the **Database** tool window, refresh `App.db`, then expand `main` and `tables`.
+2. Click `Animals`. Hold **Ctrl** (**⌘** on macOS) and click `Keepers` so both tables are selected.
+3. Right-click either selected table. Under **Diagrams**, choose **Show Diagram** and look for `KeeperId:Id` on the arrow.
+
+</div>
+</div>
 
 ### Primary key (PK)
 
@@ -76,7 +86,7 @@ Luna has `Id = 12`. The database rejects a second animal with `Id = 12`. A keepe
 
 To save an animal with `KeeperId = 2`, a row with `Id = 2` must already exist in `Keepers`. Otherwise the database rejects the insert. Add the keeper first. The same rule applies when changing an animal’s keeper.
 
-We allow `NULL` in `KeeperId` to preserve older records. It means no keeper has been assigned yet. Any number we store must refer to an existing keeper.
+What happens if you try to save an animal without choosing a keeper? Every animal in this lesson must have a keeper, including animals saved in earlier lessons.
 
 {: .box-note}
 **Database integrity** means that stored data follows rules that keep it valid and consistent. Primary key uniqueness is one such rule. **Referential integrity** means every reference points to an existing row. We will also prevent deletion of a keeper while animals still refer to that keeper.
@@ -84,33 +94,16 @@ We allow `NULL` in `KeeperId` to preserve older records. It means no keeper has 
 {: .box-success}
 Milo moves to keeper `2`. What should you check in `Keepers` first? Which field in Milo’s row changes? What value will `Animals.Id` keep?
 
-## What you’ll learn
+## 1. Describe the relationship in two classes
 
-- Distinguish a foreign key from a display name.
-- Select a related record with a `select` element.
-- Update the database schema while preserving existing data.
-
-## 1. Store the relationship using an ID
-
-{: .box-note .object-lab-note}
-How does a keeper’s ID differ from the keeper object? In the [object lab]({{ '/labs/object-lab/' | relative_url }}#navigation), compare `KeeperId` and `Keeper`. Predict what loads with and without `Include`.
-
-A `Keeper` represents a person or team. `Identity` manages sign-in accounts separately. If the shelter team changes its name, update one row in `Keepers`. All three animals still point to that row. With `Include`, we can load the keeper along with the animals and display the name.
-
-## 2. What happens to existing animals?
-
-Keep the database. The migration adds the shelter team. Older animals appear as unassigned until you edit them and choose a keeper. The database allows `NULL`, while both the create and edit forms require a selection.
-
-## 3. Choose a keeper from the database
-
-`SelectList` builds the choices from `Keepers`. Reload the choices before showing the form again after a validation error.
-
-## Code changes
+Each animal has one keeper, and a keeper can care for many animals. Which class should store the keeper’s ID? Make a prediction before reading the code.
 
 {: .box-note}
-Replace `YourProject` with the namespace prefix before `.Pages` in the `namespace` line of `Pages/Index.cshtml.cs`. Keep the Hebrew strings used by the sample site.
+Replace `YourProject` with the namespace prefix before `.Pages` in the `namespace` line of `Pages/Index.cshtml.cs`. In existing files, the `+` and `-` markers indicate changes. Omit them when entering the code.
 
 ### `Models/Keeper.cs`
+
+A keeper can be a person or a team. For now, keep just the ID and the name to display. Several animal records can store the same keeper ID, so this class needs no list of animal IDs.
 
 Create `Models/Keeper.cs` and paste in the following code.
 
@@ -131,97 +124,92 @@ public class Keeper
 
 ### `Models/Animal.cs`
 
-Update the existing file. The `+` and `-` markers show changes and are not part of the code.
+Return to Milo. His row will store the number `1`. To display the name “shelter team”, we will ask EF to load the keeper object. Add the two properties below.
 
 ````diff
+ using System.ComponentModel.DataAnnotations;
++using Microsoft.EntityFrameworkCore;
+
+ namespace YourProject.Models;
+
  /// <summary>חיה אחת באתר, הנשמרת כרשומה בטבלת Animals.</summary>
  public class Animal
  {
      public int Id { get; set; }
-+    [Required(ErrorMessage = "בחרו מטפל")]
++
++    // The table stores the foreign key. Every animal must have a keeper ID.
 +    [Display(Name = "מטפל")]
-+    public int? KeeperId { get; set; }
++    [Range(1, int.MaxValue, ErrorMessage = "בחרו מטפל")]
++    public int KeeperId { get; set; }
++
++    // This navigation property gives access to the keeper once EF loads it.
++    // The database blocks deletion while an animal references that keeper.
++    [DeleteBehavior(DeleteBehavior.Restrict)]
 +    public Keeper? Keeper { get; set; }
++
      [Required(ErrorMessage = "כתבו שם לחיה"), StringLength(60)]
      [Display(Name = "שם")]
      public string Name { get; set; } = "";
-     [Required(ErrorMessage = "כתבו תיאור"), StringLength(6000)]
 ````
+
+### How does EF recognize a one-to-many relationship?
+
+| What we wrote in the classes | What EF infers by convention |
+| :--- | :--- |
+| Each class has an `Id` | It is the primary key of its table. |
+| `Animal` has a single reference of type `Keeper` | Each animal points to one keeper. Many animals can point to that same keeper. |
+| The numeric property is named `KeeperId` | Its name combines `Keeper` and `Id`. It is the foreign key referencing `Keepers.Id`. |
+| `KeeperId` has type `int` | The database column requires a value. |
+
+{: .box-note}
+**Why does only `Keeper` have a question mark?** We can know the keeper’s ID is `1` before we fetch the keeper’s details. The database requires `KeeperId`. In memory, `Keeper` can be `null` until we load the object. The table stores one column for the relationship, `KeeperId`.
+
+We added two rules. `Range` checks that the form contains a positive number. `DeleteBehavior.Restrict` changes EF’s default behavior for a required relationship. The database blocks deletion of a keeper who still has animals. This protects the animals if someone tries to delete the shelter team.
+
+{: .box-note .object-lab-note}
+In the [object lab]({{ '/labs/object-lab/' | relative_url }}#navigation), predict the values of `KeeperId` and `Keeper` when you load an animal with and without `Include`.
+
+## 2. Who will care for the animals already in the database?
+
+Milo already has a row in `Animals`. Which number should go in the new required column? Create the shelter team (צוות המקלט) as the first keeper, with `Id = 1`. The database update will assign all existing animals to the team. You can choose a different keeper later.
 
 ### `Data/AppDbContext.cs`
 
-Update the existing file. The `+` and `-` markers show changes and are not part of the code.
-
 ````diff
- /// <summary>החיבור בין אובייקטי האתר לבין טבלאות מסד הנתונים.</summary>
  public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
  {
      public DbSet<Animal> Animals => Set<Animal>();
-+    // Use db.Keepers to work with keepers through this context.
-+    // Set<Keeper>() returns the set we use to build queries and add keepers.
-+    // Accessing the property alone does not load all the rows.
++
++    // Use db.Keepers to query keepers and add new ones.
 +    public DbSet<Keeper> Keepers => Set<Keeper>();
 +
-+    // We override a method inherited from DbContext. EF calls it when building the model.
-+    // By convention, EF recognizes the one-to-many relationship and its foreign key
-+    // from Keeper and KeeperId on Animal. It also reads attributes such as [Required].
-+    // Here we add database rules or override what EF inferred from the classes.
-+    // For example, we allow NULL and prevent automatic deletion of a keeper's animals.
-+    // The database enforces these rules once we apply the migration.
++    // EF infers the tables and their relationship from the classes and attributes.
++    // In OnModelCreating we can add rules or override conventions.
++    // Here we define the shelter team and make it the default keeper.
 +    protected override void OnModelCreating(ModelBuilder modelBuilder)
 +    {
-+        // Start with Animal because the column belongs to the Animals table.
-+        modelBuilder.Entity<Animal>()
-+            // For an animal a, select the numeric property that stores the keeper's ID.
-+            .Property(a => a.KeeperId)
-+            // Allow NULL so existing animals can stay unassigned.
-+            // This overrides [Required] in the EF model. Server-side form validation
-+            // still requires a selection.
-+            .IsRequired(false);
++        // The migration inserts one keeper with a fixed ID.
++        modelBuilder.Entity<Keeper>().HasData(new Keeper { Id = 1, Name = "צוות המקלט" });
 +
-+        // Describe the relationship starting from the animal.
-+        modelBuilder.Entity<Animal>()
-+            // Keeper is a navigation property pointing to at most one keeper object.
-+            .HasOne(a => a.Keeper)
-+            // One keeper can care for many animals. The parentheses are empty
-+            // because Keeper has no collection property for its animals.
-+            .WithMany()
-+            // Animals.KeeperId references the primary key Keepers.Id.
-+            // Every number stored here must identify an existing keeper.
-+            .HasForeignKey(a => a.KeeperId)
-+            // The migration creates an ON DELETE RESTRICT rule. SQLite rejects
-+            // a delete if any animal still references that keeper at deletion time.
-+            .OnDelete(DeleteBehavior.Restrict);
-+
-+        // Select the keeper entity to define its initial data.
-+        modelBuilder.Entity<Keeper>()
-+            // The migration inserts the shelter team with the fixed ID 1.
-+            // Existing animals stay unassigned until we select a keeper for them.
-+            .HasData(new Keeper { Id = 1, Name = "צוות המקלט" });
++        // HasData adds the team. This default assigns existing animals to it.
++        // Without it, existing rows would get 0. No keeper has ID 0, so the migration would fail.
++        modelBuilder.Entity<Animal>().Property(a => a.KeeperId).HasDefaultValue(1);
 +    }
  }
 ````
 
-#### Who checks Milo’s keeper?
+{: .box-success}
+Follow Milo’s row through the update. `HasData` adds the shelter team to the keepers table. `HasDefaultValue` sets the number written into Milo’s row when the foreign key column is added.
 
-Suppose the only keeper is the shelter team with ID `1`. What happens if a request sets Milo’s `KeeperId` to `999`?
+## 3. Choose a keeper on the form
 
-1. **In the browser**, the list shows names and sends the selected ID. Someone can change a request before sending it, so the list alone cannot guarantee a valid ID.
-2. **On the server**, `[Required]` checks for a value. The number `999` passes this check. In the form handler below, `AnyAsync` asks the database whether that keeper exists. If the answer is no, we add an error to `ModelState` and show the form again before reaching `SaveChangesAsync`.
-3. **In the database**, once the migration is applied, SQLite enforces the foreign key on the project’s connection. Even if a keeper disappears between the server check and the save, the database rejects the invalid reference.
+The list shows the name “shelter team” and sends the value `1`. Give the “Choose a keeper” option the value `0` so the form can detect a missing selection.
 
-{: .box-note}
-`OnModelCreating` describes the EF Core model. Creating a migration translates the change into operations such as `AddForeignKey`. Applying the migration changes `App.db`. The database then allows `NULL` for any animal, even a new one, but every number must match an existing keeper. Requiring a selection on the forms is an additional rule of the website.
-
-<details markdown="1"><summary>Why check again before deleting a keeper in lesson 20?</summary>
-
-`RESTRICT` checks the references that still exist when the database receives the delete command. If EF is already tracking the related animals, it may set their `KeeperId` values to `NULL` before deleting the keeper because the relationship is optional. To prevent that detachment too, we will check for animals before calling `Remove`.
-
-</details>
+1. **In the browser**, display the options read from `Keepers`. After a validation error, load the options again before showing the form.
+2. **On the server**, `Range` rejects `0`. A number such as `999` passes the range check, so use `AnyAsync` to check that a keeper with that ID exists.
+3. **In the database**, the foreign key protects the relationship even if the keeper is deleted between the server check and the save.
 
 ### `Pages/Animals/Create.cshtml.cs`
-
-Update the existing file. The `+` and `-` markers show changes and are not part of the code.
 
 ````diff
  using Microsoft.AspNetCore.Mvc;
@@ -253,7 +241,7 @@ Update the existing file. The `+` and `-` markers show changes and are not part 
      public async Task<IActionResult> OnPostAsync()
      {
 +        await LoadKeepersAsync();
-+        if (!await db.Keepers.AnyAsync(k => k.Id == Animal.KeeperId))
++        if (ModelState.IsValid && !await db.Keepers.AnyAsync(k => k.Id == Animal.KeeperId))
 +            ModelState.AddModelError("Animal.KeeperId", "בחרו מטפל קיים");
          if (!ModelState.IsValid) return Page();
 
@@ -272,8 +260,6 @@ Update the existing file. The `+` and `-` markers show changes and are not part 
 
 ### `Pages/Animals/Create.cshtml`
 
-Update the existing file. The `+` and `-` markers show changes and are not part of the code.
-
 ````diff
      <label asp-for="Animal.Description" class="form-label"></label>
      <textarea asp-for="Animal.Description" class="form-control mb-3" rows="7"></textarea>
@@ -281,7 +267,7 @@ Update the existing file. The `+` and `-` markers show changes and are not part 
      <input asp-for="Animal.ImagePath" class="form-control mb-3" dir="ltr" />
 +    <label asp-for="Animal.KeeperId" class="form-label"></label>
 +    <select asp-for="Animal.KeeperId" asp-items="Model.KeeperOptions" class="form-select mb-3">
-+        <option value="">בחרו מטפל</option>
++        <option value="0">בחרו מטפל</option>
 +    </select>
      <button class="btn btn-primary" type="submit">הוספת חיה</button>
      <a asp-page="Index" class="mt-3">חזרה לרשימה</a>
@@ -289,8 +275,6 @@ Update the existing file. The `+` and `-` markers show changes and are not part 
 ````
 
 ### `Pages/Animals/Edit.cshtml.cs`
-
-Update the existing file. The `+` and `-` markers show changes and are not part of the code.
 
 ````diff
  using Microsoft.AspNetCore.Mvc;
@@ -330,7 +314,7 @@ Update the existing file. The `+` and `-` markers show changes and are not part 
          var existing = await db.Animals.FindAsync(id);
          if (existing is null) return NotFound();
 +        await LoadKeepersAsync();
-+        if (!await db.Keepers.AnyAsync(k => k.Id == Animal.KeeperId))
++        if (ModelState.IsValid && !await db.Keepers.AnyAsync(k => k.Id == Animal.KeeperId))
 +            ModelState.AddModelError("Animal.KeeperId", "בחרו מטפל קיים");
          if (!ModelState.IsValid) return Page();
          existing.Name = Animal.Name;
@@ -345,8 +329,6 @@ Update the existing file. The `+` and `-` markers show changes and are not part 
 
 ### `Pages/Animals/Edit.cshtml`
 
-Update the existing file. The `+` and `-` markers show changes and are not part of the code.
-
 ````diff
      <label asp-for="Animal.Description" class="form-label"></label>
      <textarea asp-for="Animal.Description" class="form-control mb-3" rows="7"></textarea>
@@ -354,12 +336,14 @@ Update the existing file. The `+` and `-` markers show changes and are not part 
      <input asp-for="Animal.ImagePath" class="form-control mb-3" dir="ltr" />
 +    <label asp-for="Animal.KeeperId" class="form-label"></label>
 +    <select asp-for="Animal.KeeperId" asp-items="Model.KeeperOptions" class="form-select mb-3">
-+        <option value="">בחרו מטפל</option>
++        <option value="0">בחרו מטפל</option>
 +    </select>
      <button class="btn btn-primary" type="submit">שמירת שינויים</button>
      <a asp-page="Index" class="mt-3">חזרה לרשימה</a>
  </form>
 ````
+
+## 4. Display each animal’s keeper
 
 ### `Pages/Animals/Index.cshtml.cs`
 
@@ -378,59 +362,43 @@ Inside `OnGetAsync`, add `.Include(a => a.Keeper)` to load each animal’s keepe
 
 ### `Pages/Animals/Index.cshtml`
 
-Update the existing file. The `+` and `-` markers show changes and are not part of the code.
-
 ````diff
          <article class="card h-100">
              <img src="@animal.ImagePath" alt="איור של @animal.Name" class="card-img-top" />
              <div class="card-body">
                  <h2 class="h4">@animal.Name</h2>
-+                <p class="text-muted">מטפל: @(animal.Keeper?.Name ?? "טרם שויך מטפל")</p>
++                <p class="text-muted">מטפל: @animal.Keeper?.Name</p>
                  <a asp-page="Details" asp-route-id="@animal.Id">לסיפור המלא</a>
                  <div class="d-flex gap-3 mt-3">
                      <a asp-page="Edit" asp-route-id="@animal.Id">עריכה</a>
                      <a asp-page="Delete" asp-route-id="@animal.Id">מחיקה</a>
 ````
 
-<!--
-<details open markdown="1"><summary>קבצים חדשים שנוספו או נוצרו בשלב</summary>
-
-אלה הקבצים החדשים שנוספו או נוצרו בשלב הזה. קובצי מיגרציה או תשתית שנוצרים בפקודה אין להעתיק ידנית.
-
-- [RazorTaba/Migrations/20260905070131_AddKeepers.Designer.cs](https://github.com/3strategy/razortaba/blob/29e43eb541435c0b2bed9bd14841af47bc246b4f/RazorTaba/Migrations/20260905070131_AddKeepers.Designer.cs)
-- [RazorTaba/Migrations/20260905070131_AddKeepers.cs](https://github.com/3strategy/razortaba/blob/29e43eb541435c0b2bed9bd14841af47bc246b4f/RazorTaba/Migrations/20260905070131_AddKeepers.cs)
-- [RazorTaba/Migrations/AppDbContextModelSnapshot.cs](https://github.com/3strategy/razortaba/blob/29e43eb541435c0b2bed9bd14841af47bc246b4f/RazorTaba/Migrations/AppDbContextModelSnapshot.cs)
-
-</details>
--->
-
-## Update the database before assigning keepers
+## 5. Assign existing animals to the shelter team
 
 <div markdown="1" class="box-warning">
 
-**Stop the site and save your code.** Run these commands in order in the project folder containing the `.csproj` file. If `Migrations` already contains a file ending in `_AddKeepers.cs`, run only the second command.
+**Stop the site and save your code.** Open a terminal in the project folder containing the `.csproj` file. Run the commands in order and wait for each to succeed.
 
 ```shell
 dotnet ef migrations add AddKeepers
 dotnet ef database update
 ```
 
-The update creates `Keepers` with the shelter team and adds the foreign key `KeeperId` to `Animals`.
-
 </div>
 
-## Run and check
+## 6. Run and check
 
-Restart the site and open the animal list.
+Restart the site and open the list of animals.
 
-1. Check that an existing animal is still listed after the migration.
-2. Edit it, select צוות המקלט (shelter team) and check that the name appears.
-3. Submit the form without a keeper and check for an error.
-4. Assign two animals to the same keeper.
+1. Find an animal you added in an earlier lesson. Check its name and description and look for the shelter team beside it.
+2. Open the animal for editing. Check that the team is already selected.
+3. Try adding an animal while the list still shows “Choose a keeper”. Check that the form displays an error.
+4. Choose the shelter team and save. Find two different animals with the same keeper in the list.
 
 ## Individual task and reflection
 
-Draw two keepers and three animals. Connect them with lines and explain why the animal’s description does not need to store the keeper’s name.
+Milo was already in the database before you added keepers. How did he get a keeper without anyone opening the edit form? Explain using `HasData` and `HasDefaultValue`.
 
 {: .box-success}
 After each significant change, review the diff, stage your files, write a descriptive commit message and push. Check GitHub. Make at least 50 meaningful commits over the year, even if you always use the same laptop.

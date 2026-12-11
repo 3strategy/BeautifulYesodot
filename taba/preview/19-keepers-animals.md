@@ -166,7 +166,8 @@ public class Keeper
 +        // המיגרציה תוסיף לטבלת המטפלים רשומה עם מזהה קבוע.
 +        modelBuilder.Entity<Keeper>().HasData(new Keeper { Id = 1, Name = "צוות המקלט" });
 +
-+        // צוות המקלט הוא ברירת המחדל. כך גם החיות שכבר שמורות יקבלו מטפל.
++        // HasData מוסיף את הצוות. ברירת המחדל משייכת אליו את החיות הקיימות.
++        // בלעדיה השורות הקיימות יקבלו 0. אין מטפל כזה, ולכן המיגרציה תיכשל.
 +        modelBuilder.Entity<Animal>().Property(a => a.KeeperId).HasDefaultValue(1);
 +    }
  }
