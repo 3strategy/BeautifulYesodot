@@ -28,7 +28,7 @@ main {
 </style>
 
 <!-- lesson-back:start -->
-[Предыдущий урок: 17 — Изменяем и удаляем записи]({{ '/taba/ru/17-edit-delete/' | relative_url }}){: data-sequence-nav="prev"} · [Следующий урок: 19 — Смотритель и животные — связь один ко многим (на иврите)]({{ '/taba/19-keepers-animals/' | relative_url }}){: data-sequence-nav="next"}
+[Предыдущий урок: 17 — Изменяем и удаляем записи]({{ '/taba/ru/17-edit-delete/' | relative_url }}){: data-sequence-nav="prev"} · [Следующий урок: 19 — Смотритель и животные — связь один ко многим]({{ '/taba/ru/19-keepers-animals/' | relative_url }}){: data-sequence-nav="next"}
 <!-- lesson-back:end -->
 
 <!--
@@ -146,6 +146,6 @@ teacher-notes:end -->
 
 ## Дальше
 
-- [Дальше: 19 — Смотритель и животные — связь один ко многим (на иврите)]({{ '/taba/19-keepers-animals/' | relative_url }})
+- [Дальше: 19 — Смотритель и животные — связь один ко многим]({{ '/taba/ru/19-keepers-animals/' | relative_url }})
 - [Завершить основной курс и вернуться к плану (на иврите)]({{ '/taba/00-student-roadmap/' | relative_url }})
 <!-- lesson-next:end -->

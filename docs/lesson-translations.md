@@ -62,15 +62,16 @@ between BeautifulYesodot and BeautifulMivney.
 ## Taba: deliberately limited translation scope
 
 The English and Russian editions live under `taba/en/` and `taba/ru/`, using
-the Hebrew source filenames. They cover lessons 01–13 and 15–18 (including the
+the Hebrew source filenames. They cover lessons 01–13 and 15–19 (including the
 reserved lesson 07) and the two alternative setup pages for lesson 02.
 Their translated setup instructions are in `_includes/taba/en/` and
-`_includes/taba/ru/`. The roadmap, teacher plan and lessons 14 and 19–27 remain Hebrew.
+`_includes/taba/ru/`. The roadmap, teacher plan and lessons 14 and 20–27 remain Hebrew.
 Links within the translated section stay in the same language; links at its
 boundaries identify the Hebrew destination. The existing language selector also
 opens these editions from the ordinary course menu.
 
-Copyable code, commands and diff examples retain the Hebrew source exactly,
+Lesson 19 localizes the added explanatory comments in the `AppDbContext` diff.
+All other copyable code, commands and diff examples retain the Hebrew source exactly,
 including visible example strings and the example site's RTL settings. This
 keeps a single project progression when students continue beyond lesson 13.
 The translated explanations introduce this choice and explain the example
@@ -91,7 +92,7 @@ node --test tests/taba-translations.test.js
 ```
 
 The Taba checks require a current normal build. They verify the bounded set of
-19 pages per language, metadata, unchanged copyable examples (including setup
+20 pages per language, metadata, unchanged executable examples (including setup
 includes), generated version maps, local assets, lesson links and swipe route.
 Browser coverage is available with the repository's Playwright dependency:
 

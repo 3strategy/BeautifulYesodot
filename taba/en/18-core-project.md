@@ -28,7 +28,7 @@ main {
 </style>
 
 <!-- lesson-back:start -->
-[Previous lesson: 17 — Edit and delete records]({{ '/taba/en/17-edit-delete/' | relative_url }}){: data-sequence-nav="prev"} · [Next lesson: 19 — Keepers and animals — one-to-many relationships (Hebrew)]({{ '/taba/19-keepers-animals/' | relative_url }}){: data-sequence-nav="next"}
+[Previous lesson: 17 — Edit and delete records]({{ '/taba/en/17-edit-delete/' | relative_url }}){: data-sequence-nav="prev"} · [Next lesson: 19 — Keepers and animals — one-to-many relationships]({{ '/taba/en/19-keepers-animals/' | relative_url }}){: data-sequence-nav="next"}
 <!-- lesson-back:end -->
 
 <!--
@@ -146,6 +146,6 @@ teacher-notes:end -->
 
 ## Next steps
 
-- [Continue: 19 — Keepers and animals — one-to-many relationships (Hebrew)]({{ '/taba/19-keepers-animals/' | relative_url }})
+- [Continue: 19 — Keepers and animals — one-to-many relationships]({{ '/taba/en/19-keepers-animals/' | relative_url }})
 - [Finish the core course and return to the roadmap (Hebrew)]({{ '/taba/00-student-roadmap/' | relative_url }})
 <!-- lesson-next:end -->
