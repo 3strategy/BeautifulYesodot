@@ -36,7 +36,7 @@ for (const language of ['en', 'ru']) {
     await page.locator('main [data-sequence-nav="next"]').click();
     await page.waitForURL(`${base}/taba/${language}/02-development-environment/`);
     // Visual Studio's setup also contains a nested HTTPS troubleshooting note.
-    await expect(page.locator('main details:not(details details)')).toHaveCount(3);
+    await expect(page.locator('main details:not(details details) > summary')).toHaveText([/Visual Studio/, /Rider/]);
     const headings = language === 'en' ? ['Before', 'After'] : ['До', 'После'];
     const comparison = page.locator('.code-diff').first();
     await expect(comparison.locator('h4')).toHaveText(headings);

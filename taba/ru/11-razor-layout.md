@@ -54,7 +54,7 @@ Mermaid — готовая библиотека, рисующая схемы в 
 1. Скачайте <a href="{{ '/assets/downloads/taba/mermaid-11.17.2.zip' | relative_url }}" download>файлы Mermaid для урока — версия 11.17.2 (ZIP)</a>.
 2. Распакуйте ZIP: в Windows нажмите на него правой кнопкой и выберите **Extract All / Извлечь всё**; в macOS дважды щёлкните файл. В распакованной папке найдите папку `mermaid`.
 
-В **VS Code** можно перетащить распакованную папку `mermaid` прямо на папку `lib` внутри `wwwroot` в дереве файлов. В macOS можно также скопировать и вставить папку в Finder с помощью **⌘C** и **⌘V**.
+На **Mac** откройте распакованную папку в Finder. Выделите вложенную папку `mermaid` и нажмите **⌘C**. В папке проекта с файлом `Program.cs` откройте `wwwroot`, затем `lib` и нажмите **⌘V**. Вернитесь в Rider и проверьте структуру папок под снимками экрана.
 
 **Копирование папки через Visual Studio**
 
@@ -95,94 +95,11 @@ dotnet add package HtmlSanitizer --version 9.2.1039
 
 ## Изменения в коде
 
-### `Pages/Shared/_Layout.cshtml`
-
-Внесите следующее изменение в существующий файл. Знаки `+` и `-` обозначают изменения и не являются частью кода:
-
-````diff
-                         <li class="nav-item">
-                             <a class="nav-link text-dark" asp-area="" asp-page="/Contact">קשר</a>
-                         </li>
-+                        <li class="nav-item">
-+                            <a class="nav-link text-dark" asp-area="" asp-page="/Guide">מדריך</a>
-+                        </li>
-                     </ul>
-                 </div>
-             </div>
- ⁞
-
-     <script src="~/lib/jquery/dist/jquery.min.js"></script>
-     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-+    <script src="~/lib/mermaid/mermaid.min.js"></script>
-+    <script src="~/js/markdown.js" defer></script>
-     <script src="~/js/site.js" asp-append-version="true"></script>
-
-     @await RenderSectionAsync("Scripts", required: false)
-````
-
-### Создаём страницу Guide
-
-В **Visual Studio** щёлкните правой кнопкой мыши по `Pages` и выберите **Add → Razor Page…**. Выберите **Razor Page - Empty**, как на [уроке 8]({{ '/taba/ru/08-pages-and-forms/' | relative_url }}), введите имя `Guide.cshtml` и нажмите **Add**. Нажмите стрелку рядом с `Guide.cshtml`, чтобы увидеть `Guide.cshtml.cs`. Оба файла готовы к редактированию.
-
-<details markdown="1"><summary>Создаёте страницу вручную? Начните с этих двух файлов</summary>
-
-В папке `Pages` создайте файл `Guide.cshtml` и введите две строки.
-
-````cshtml
-@page
-@model GuideModel
-````
-
-В той же папке создайте пустой файл `Guide.cshtml.cs`. Полный код добавим ниже.
-
-</details>
-
-### `Pages/Guide.cshtml`
-
-Оставьте в начале файла строки `@page` и `@model`. Вставьте следующий фрагмент сразу после них, заменив всё, что было ниже.
-
-````cshtml
-@{
-    ViewData["Title"] = "מדריך הטיפול";
-}
-<article class="markdown-content card p-4 p-md-5">
-    @* מציגים רק את התוצאה שעברה ניקוי ב־MarkdownRenderer. *@
-    @Html.Raw(Model.ArticleHtml)
-</article>
-````
-
-### `Pages/Guide.cshtml.cs`
-
-Строка `@model` связывает страницу с классом `GuideModel` в этом файле. Когда браузер запрашивает `/Guide`, метод `OnGet` читает статью из заранее заданного файла `Content/care.md` и готовит её к показу.
+### `Services/MarkdownRenderer.cs`
 
 Откройте `Pages/Index.cshtml.cs` и посмотрите, что написано между `namespace` и `.Pages`. В нашем примере это `GuysRazor1`.
 
-Замените **всё содержимое файла `Pages/Guide.cshtml.cs`** кодом ниже. В двух строках с комментариями замените только `GuysRazor1` на найденное имя. На следующем шаге мы добавим `MarkdownRenderer`.
-
-````csharp
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using GuysRazor1.Services;  // Use your project name here
-
-namespace GuysRazor1.Pages  // Use the same name here
-{
-    /// <summary>טוען מאמר מקובץ ידוע. כתובת הבקשה אינה בוחרת נתיב במחשב.</summary>
-    public class GuideModel(IWebHostEnvironment environment, MarkdownRenderer renderer) : PageModel
-    {
-        public string ArticleHtml { get; private set; } = "";
-
-        /// <summary>מכין את התוכן כאשר הדפדפן מבקש את הדף.</summary>
-        public void OnGet()
-        {
-            string path = Path.Combine(environment.ContentRootPath, "Content", "care.md");
-            ArticleHtml = renderer.Render(System.IO.File.ReadAllText(path));
-        }
-    }
-}
-````
-
-### `Services/MarkdownRenderer.cs`
-
-Если папки `Services` ещё нет, создайте её на одном уровне с `Pages` и `Content`. Создайте в ней файл `MarkdownRenderer.cs` и вставьте следующий код. Вместо `YourProject` напишите то же имя, что и в `Guide.cshtml.cs`, например `GuysRazor1`.
+Если папки `Services` ещё нет, создайте её рядом с `Pages` и `Content`. Создайте в ней файл `MarkdownRenderer.cs` и вставьте код ниже. В строке `namespace` замените `YourProject` на найденное имя.
 
 ````csharp
 using Ganss.Xss;
@@ -218,7 +135,7 @@ public class MarkdownRenderer
 
 ### `Program.cs`
 
-Сразу после `builder.Services.AddRazorPages();` добавьте строку со знаком `+`, опустив сам знак. Замените `YourProject` тем же именем, что и в строке `namespace` файла `MarkdownRenderer.cs`.
+Зарегистрируем `MarkdownRenderer`, чтобы сайт мог передать его модели страницы Guide. Сразу после `builder.Services.AddRazorPages();` добавьте строку со знаком `+`, опустив сам знак. Замените `YourProject` тем же именем, что и в строке `namespace` файла `MarkdownRenderer.cs`.
 
 ````diff
 
@@ -228,6 +145,69 @@ public class MarkdownRenderer
 
  var app = builder.Build();
 
+````
+
+### Создаём страницу Guide
+
+Создайте в `Pages` одну страницу **Razor Page** с именем `Guide`. Выберите способ для своего редактора.
+
+<details markdown="1"><summary>Visual Studio — Add → Razor Page…</summary>
+
+1. В **Solution Explorer** щёлкните правой кнопкой мыши по `Pages` и выберите **Add → Razor Page…**.
+2. В окне **Add New Scaffolded Item** выберите **Razor Pages → Razor Page - Empty** и нажмите **Add**.
+3. В окне **Add New Item** выберите **Razor Page - Empty**, введите `Guide.cshtml` и нажмите **Add**. На [снимках из урока 8]({{ '/taba/ru/08-pages-and-forms/' | relative_url }}#razor-page) показаны те же действия с именем `Contact`.
+
+</details>
+
+<details markdown="1"><summary>Rider — Add → Razor Page</summary>
+
+В окне **Solution** щёлкните правой кнопкой мыши по `Pages` и выберите **Add → Razor Page**. Введите `Guide` и подтвердите. Если есть флажок создания **PageModel** / **Code-behind**, оставьте его включённым.
+
+</details>
+
+Проверьте, что в `Pages` за один шаг появились **два файла**, `Guide.cshtml` и `Guide.cshtml.cs`. Если виден только первый, нажмите стрелку рядом с ним, чтобы увидеть файл C#. Сначала откройте `Guide.cshtml.cs`.
+
+### `Pages/Guide.cshtml.cs`
+
+Сначала подготовим статью в C#. Когда браузер запрашивает `/Guide`, метод `OnGet` читает `Content/care.md`. Компонент `MarkdownRenderer` преобразует текст в HTML и очищает его. Модель сохраняет результат в свойстве `ArticleHtml` для вывода на странице.
+
+Замените **всё содержимое `Guide.cshtml.cs`** кодом ниже. В двух строках с комментариями замените `GuysRazor1` на имя из `MarkdownRenderer.cs`. Сохраните файл.
+
+````csharp
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using GuysRazor1.Services;  // Use your project name here
+
+namespace GuysRazor1.Pages  // Use the same name here
+{
+    /// <summary>טוען מאמר מקובץ ידוע. כתובת הבקשה אינה בוחרת נתיב במחשב.</summary>
+    public class GuideModel(IWebHostEnvironment environment, MarkdownRenderer renderer) : PageModel
+    {
+        public string ArticleHtml { get; private set; } = "";
+
+        /// <summary>מכין את התוכן כאשר הדפדפן מבקש את הדף.</summary>
+        public void OnGet()
+        {
+            string path = Path.Combine(environment.ContentRootPath, "Content", "care.md");
+            ArticleHtml = renderer.Render(System.IO.File.ReadAllText(path));
+        }
+    }
+}
+````
+
+### `Pages/Guide.cshtml`
+
+Оставьте в начале файла строки `@page` и `@model`. Строка `@model` задаёт тип модели страницы — `GuideModel`. Замените всё, что идёт после этих двух строк, следующим кодом.
+
+Попробуйте сами набрать последнюю строку внутри `<article>`. Остановитесь после точки в `@Html.Raw(Model.` и найдите в подсказках свойство `ArticleHtml`, которое вы только что создали. Допишите строку по образцу.
+
+````cshtml
+@{
+    ViewData["Title"] = "מדריך הטיפול";
+}
+<article class="markdown-content card p-4 p-md-5">
+    @* מציגים רק את התוצאה שעברה ניקוי ב־MarkdownRenderer. *@
+    @Html.Raw(Model.ArticleHtml)
+</article>
 ````
 
 ### `wwwroot/js/markdown.js`
@@ -277,6 +257,31 @@ document.addEventListener("DOMContentLoaded", async () => {
 +pre { direction: ltr; text-align: left; background: #eef1e9; padding: 1rem; overflow: auto; }
 +.mermaid-diagram { overflow-x: auto; text-align: center; margin-block: 1.5rem; }
 +.mermaid-diagram svg { max-width: 100%; height: auto; }
+````
+
+### `Pages/Shared/_Layout.cshtml`
+
+Внесите следующее изменение в существующий файл. Знаки `+` и `-` обозначают изменения и не являются частью кода:
+
+````diff
+                         <li class="nav-item">
+                             <a class="nav-link text-dark" asp-area="" asp-page="/Contact">קשר</a>
+                         </li>
++                        <li class="nav-item">
++                            <a class="nav-link text-dark" asp-area="" asp-page="/Guide">מדריך</a>
++                        </li>
+                     </ul>
+                 </div>
+             </div>
+ ⁞
+
+     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
++    <script src="~/lib/mermaid/mermaid.min.js"></script>
++    <script src="~/js/markdown.js" defer></script>
+     <script src="~/js/site.js" asp-append-version="true"></script>
+
+     @await RenderSectionAsync("Scripts", required: false)
 ````
 
 ### Файл `.csproj` вашего проекта

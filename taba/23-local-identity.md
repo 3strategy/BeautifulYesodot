@@ -126,9 +126,13 @@ public class AuthDbContext(DbContextOptions<AuthDbContext> options) : IdentityDb
  app.MapStaticAssets();
 ````
 
+### יוצרים דפי Razor בתיקייה `Pages/Account`
+
+לחצו לחיצה ימנית על `Pages` וצרו בתוכה תיקייה בשם `Account`. ב־Visual Studio בחרו **Add → New Folder**. בתיקייה `Account` צרו **Razor Page** נפרד לכל אחד מהשמות `Register`, `Login`, `Logout` ו־`Denied` [כמו בשיעור 8]({{ '/taba/08-pages-and-forms/' | relative_url }}#razor-page). לכל דף נוצרים יחד `.cshtml` ו־`.cshtml.cs`. התחילו בקובץ ה־C# של כל דף. בדף `Denied` נשאיר אותו כפי שנוצר.
+
 ### `Pages/Account/Register.cshtml.cs`
 
-קובץ חדש. צרו את `Pages/Account/Register.cshtml.cs` והדביקו את התוכן הבא:
+החליפו את תוכן הקובץ שנוצר בקוד הבא ושמרו.
 
 ````csharp
 using System.ComponentModel.DataAnnotations;
@@ -166,7 +170,7 @@ public class RegisterModel(UserManager<IdentityUser> users, SignInManager<Identi
 
 ### `Pages/Account/Register.cshtml`
 
-קובץ חדש. צרו את `Pages/Account/Register.cshtml` והדביקו את התוכן הבא:
+עברו לקובץ התצוגה של אותו דף והחליפו את תוכנו בקוד הבא.
 
 ````cshtml
 @page
@@ -185,7 +189,7 @@ public class RegisterModel(UserManager<IdentityUser> users, SignInManager<Identi
 
 ### `Pages/Account/Login.cshtml.cs`
 
-קובץ חדש. צרו את `Pages/Account/Login.cshtml.cs` והדביקו את התוכן הבא:
+החליפו את תוכן הקובץ שנוצר בקוד הבא ושמרו.
 
 ````csharp
 using System.ComponentModel.DataAnnotations;
@@ -221,7 +225,7 @@ public class LoginModel(SignInManager<IdentityUser> signIn) : PageModel
 
 ### `Pages/Account/Login.cshtml`
 
-קובץ חדש. צרו את `Pages/Account/Login.cshtml` והדביקו את התוכן הבא:
+עברו לקובץ התצוגה של אותו דף והחליפו את תוכנו בקוד הבא.
 
 ````cshtml
 @page
@@ -240,7 +244,7 @@ public class LoginModel(SignInManager<IdentityUser> signIn) : PageModel
 
 ### `Pages/Account/Logout.cshtml.cs`
 
-קובץ חדש. צרו את `Pages/Account/Logout.cshtml.cs` והדביקו את התוכן הבא:
+החליפו את תוכן הקובץ שנוצר בקוד הבא ושמרו.
 
 ````csharp
 using Microsoft.AspNetCore.Identity;
@@ -263,7 +267,7 @@ public class LogoutModel(SignInManager<IdentityUser> signIn) : PageModel
 
 ### `Pages/Account/Logout.cshtml`
 
-קובץ חדש. צרו את `Pages/Account/Logout.cshtml` והדביקו את התוכן הבא:
+עברו לקובץ התצוגה של אותו דף והחליפו את תוכנו בקוד הבא.
 
 ````cshtml
 @page
@@ -272,10 +276,9 @@ public class LogoutModel(SignInManager<IdentityUser> signIn) : PageModel
 
 ### `Pages/Account/Denied.cshtml`
 
-קובץ חדש. צרו את `Pages/Account/Denied.cshtml` והדביקו את התוכן הבא:
+בדף הזה מציגים הודעה קבועה. השאירו את `Denied.cshtml.cs` ואת השורות `@page` ו־`@model` כפי שנוצרו. החליפו את כל מה שמתחת לשתי השורות בקוד הבא.
 
 ````cshtml
-@page
 @{ ViewData["Title"] = "אין הרשאה"; Response.StatusCode = 403; }
 <h1>אין הרשאה לשינוי הזה</h1>
 <p>אפשר לחזור לרשימה ולבחור רשומה שיצרתם בעצמכם.</p>
@@ -284,7 +287,7 @@ public class LogoutModel(SignInManager<IdentityUser> signIn) : PageModel
 
 ### `Pages/Shared/_LoginPartial.cshtml`
 
-קובץ חדש. צרו את `Pages/Shared/_LoginPartial.cshtml` והדביקו את התוכן הבא:
+זהו קטע תצוגה משותף (Partial View) שמשולב בתפריט. בתיקייה `Pages/Shared` צרו את `_LoginPartial.cshtml` כקובץ בודד, בלי `@page` ובלי קובץ C# נלווה. הדביקו בו את הקוד הבא.
 
 ````cshtml
 @if (User.Identity?.IsAuthenticated == true)

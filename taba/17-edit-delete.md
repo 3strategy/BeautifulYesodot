@@ -45,27 +45,13 @@ Delete מציגה שאלה ב־GET. רק POST מבצעת Remove ו־SaveChangesA
 {: .box-note}
 בקטעי הקוד החליפו את `YourProject` בקידומת מרחב השמות של הפרויקט שלכם. תמצאו אותה לפני `.Pages` בשורת `namespace` שבקובץ `Pages/Index.cshtml.cs`.
 
-### `Pages/Animals/Delete.cshtml`
+### יוצרים דפי Razor בתיקייה `Pages/Animals`
 
-קובץ חדש. צרו את `Pages/Animals/Delete.cshtml` והדביקו את התוכן הבא:
-
-````cshtml
-@page "{id:int}"
-@model YourProject.Pages.Animals.DeleteModel
-@{
-    ViewData["Title"] = "מחיקת חיה";
-}
-<h1>למחוק את @Model.Animal.Name?</h1>
-<p>המחיקה מתבצעת רק לאחר אישור. היא אינה מוחקת קובצי תמונה.</p>
-<form method="post">
-    <button class="btn btn-danger" type="submit">כן, למחוק</button>
-    <a asp-page="Index" class="btn btn-outline-secondary">ביטול</a>
-</form>
-````
+בתיקייה `Animals` צרו **Razor Page** נפרד לכל אחד מהשמות `Delete`, `Details` ו־`Edit` [כמו בשיעור 8]({{ '/taba/08-pages-and-forms/' | relative_url }}#razor-page). לכל דף נוצרים יחד `.cshtml` ו־`.cshtml.cs`. התחילו בעריכת קובץ ה־C#.
 
 ### `Pages/Animals/Delete.cshtml.cs`
 
-קובץ חדש. צרו את `Pages/Animals/Delete.cshtml.cs` והדביקו את התוכן הבא:
+החליפו את תוכן הקובץ שנוצר בקוד הבא ושמרו.
 
 ````csharp
 using Microsoft.AspNetCore.Mvc;
@@ -99,27 +85,27 @@ public class DeleteModel(AppDbContext db) : PageModel
 }
 ````
 
-### `Pages/Animals/Details.cshtml`
+### `Pages/Animals/Delete.cshtml`
 
-קובץ חדש. צרו את `Pages/Animals/Details.cshtml` והדביקו את התוכן הבא:
+עברו לקובץ התצוגה של אותו דף והחליפו את תוכנו בקוד הבא.
 
 ````cshtml
 @page "{id:int}"
-@model YourProject.Pages.Animals.DetailsModel
+@model YourProject.Pages.Animals.DeleteModel
 @{
-    ViewData["Title"] = Model.Animal.Name;
+    ViewData["Title"] = "מחיקת חיה";
 }
-<article class="markdown-content card p-4">
-    <h1>@Model.Animal.Name</h1>
-    <img src="@Model.Animal.ImagePath" alt="איור של @Model.Animal.Name" />
-    @Html.Raw(Model.DescriptionHtml)
-</article>
-<a asp-page="Index">חזרה לחיות</a>
+<h1>למחוק את @Model.Animal.Name?</h1>
+<p>המחיקה מתבצעת רק לאחר אישור. היא אינה מוחקת קובצי תמונה.</p>
+<form method="post">
+    <button class="btn btn-danger" type="submit">כן, למחוק</button>
+    <a asp-page="Index" class="btn btn-outline-secondary">ביטול</a>
+</form>
 ````
 
 ### `Pages/Animals/Details.cshtml.cs`
 
-קובץ חדש. צרו את `Pages/Animals/Details.cshtml.cs` והדביקו את התוכן הבא:
+החליפו את תוכן הקובץ שנוצר בקוד הבא ושמרו.
 
 ````csharp
 using Microsoft.AspNetCore.Mvc;
@@ -147,33 +133,27 @@ public class DetailsModel(AppDbContext db, MarkdownRenderer renderer) : PageMode
 }
 ````
 
-### `Pages/Animals/Edit.cshtml`
+### `Pages/Animals/Details.cshtml`
 
-קובץ חדש. צרו את `Pages/Animals/Edit.cshtml` והדביקו את התוכן הבא:
+עברו לקובץ התצוגה של אותו דף והחליפו את תוכנו בקוד הבא.
 
 ````cshtml
 @page "{id:int}"
-@model YourProject.Pages.Animals.EditModel
+@model YourProject.Pages.Animals.DetailsModel
 @{
-    ViewData["Title"] = "שמירת שינויים";
+    ViewData["Title"] = Model.Animal.Name;
 }
-<h1>שמירת שינויים</h1>
-<form method="post" class="card p-4 col-lg-8">
-    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
-    <label asp-for="Animal.Name" class="form-label"></label>
-    <input asp-for="Animal.Name" class="form-control mb-3" />
-    <label asp-for="Animal.Description" class="form-label"></label>
-    <textarea asp-for="Animal.Description" class="form-control mb-3" rows="7"></textarea>
-    <label asp-for="Animal.ImagePath" class="form-label"></label>
-    <input asp-for="Animal.ImagePath" class="form-control mb-3" dir="ltr" />
-    <button class="btn btn-primary" type="submit">שמירת שינויים</button>
-    <a asp-page="Index" class="mt-3">חזרה לרשימה</a>
-</form>
+<article class="markdown-content card p-4">
+    <h1>@Model.Animal.Name</h1>
+    <img src="@Model.Animal.ImagePath" alt="איור של @Model.Animal.Name" />
+    @Html.Raw(Model.DescriptionHtml)
+</article>
+<a asp-page="Index">חזרה לחיות</a>
 ````
 
 ### `Pages/Animals/Edit.cshtml.cs`
 
-קובץ חדש. צרו את `Pages/Animals/Edit.cshtml.cs` והדביקו את התוכן הבא:
+החליפו את תוכן הקובץ שנוצר בקוד הבא ושמרו.
 
 ````csharp
 using Microsoft.AspNetCore.Mvc;
@@ -210,6 +190,30 @@ public class EditModel(AppDbContext db) : PageModel
         return RedirectToPage("Index");
     }
 }
+````
+
+### `Pages/Animals/Edit.cshtml`
+
+עברו לקובץ התצוגה של אותו דף והחליפו את תוכנו בקוד הבא.
+
+````cshtml
+@page "{id:int}"
+@model YourProject.Pages.Animals.EditModel
+@{
+    ViewData["Title"] = "שמירת שינויים";
+}
+<h1>שמירת שינויים</h1>
+<form method="post" class="card p-4 col-lg-8">
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    <label asp-for="Animal.Name" class="form-label"></label>
+    <input asp-for="Animal.Name" class="form-control mb-3" />
+    <label asp-for="Animal.Description" class="form-label"></label>
+    <textarea asp-for="Animal.Description" class="form-control mb-3" rows="7"></textarea>
+    <label asp-for="Animal.ImagePath" class="form-label"></label>
+    <input asp-for="Animal.ImagePath" class="form-control mb-3" dir="ltr" />
+    <button class="btn btn-primary" type="submit">שמירת שינויים</button>
+    <a asp-page="Index" class="mt-3">חזרה לרשימה</a>
+</form>
 ````
 
 ### `Pages/Animals/Index.cshtml`

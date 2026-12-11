@@ -8,7 +8,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\
 const sources = fs.readdirSync(path.join(root, 'taba'))
   .filter(name => /^(0[1-9]|1[0-2])-.*\.md$/.test(name)).sort();
 const lessons = sources.filter(name => !name.startsWith('02-setup-'));
-const includes = ['setup-rider.md', 'setup-visual-studio.md', 'setup-vscode.md'];
+const includes = ['setup-rider.md', 'setup-visual-studio.md'];
 const metadata = (text, key) => text.match(new RegExp(`^${key}:\\s*(.+)$`, 'm'))?.[1].replace(/^["']|["']$/g, '');
 
 function codeBlocks(text) {
@@ -31,6 +31,10 @@ function codeBlocks(text) {
   blocks.push(...text.matchAll(/{%\s*(?:code_diff|highlight)\b[\s\S]*?{%\s*end(?:code_diff|highlight)\s*%}/g));
   return blocks.map(String);
 }
+
+test('setup guides match the two course environments', () => {
+  assert.deepEqual(sources.filter(name => name.startsWith('02-setup-')), includes.map(name => '02-' + name));
+});
 
 for (const language of ['en', 'ru']) {
   test(`${language}: complete bounded edition, metadata and unchanged copyable code`, () => {

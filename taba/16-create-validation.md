@@ -86,33 +86,13 @@ dotnet ef database update
  }
 ````
 
-### `Pages/Animals/Create.cshtml`
+### יוצרים דף Razor בתיקייה `Pages/Animals`
 
-קובץ חדש. צרו את `Pages/Animals/Create.cshtml` והדביקו את התוכן הבא:
-
-````cshtml
-@page
-@model YourProject.Pages.Animals.CreateModel
-@{
-    ViewData["Title"] = "הוספת חיה";
-}
-<h1>הוספת חיה</h1>
-<form method="post" class="card p-4 col-lg-8">
-    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
-    <label asp-for="Animal.Name" class="form-label"></label>
-    <input asp-for="Animal.Name" class="form-control mb-3" />
-    <label asp-for="Animal.Description" class="form-label"></label>
-    <textarea asp-for="Animal.Description" class="form-control mb-3" rows="7"></textarea>
-    <label asp-for="Animal.ImagePath" class="form-label"></label>
-    <input asp-for="Animal.ImagePath" class="form-control mb-3" dir="ltr" />
-    <button class="btn btn-primary" type="submit">הוספת חיה</button>
-    <a asp-page="Index" class="mt-3">חזרה לרשימה</a>
-</form>
-````
+בתיקייה `Animals` צרו **Razor Page** בשם `Create` [כמו בשיעור 8]({{ '/taba/08-pages-and-forms/' | relative_url }}#razor-page). פתחו קודם את `Create.cshtml.cs` שנוצר עם הדף.
 
 ### `Pages/Animals/Create.cshtml.cs`
 
-קובץ חדש. צרו את `Pages/Animals/Create.cshtml.cs` והדביקו את התוכן הבא:
+החליפו את תוכן הקובץ שנוצר בקוד הבא ושמרו.
 
 ````csharp
 using Microsoft.AspNetCore.Mvc;
@@ -146,6 +126,30 @@ public class CreateModel(AppDbContext db) : PageModel
         return RedirectToPage("Index");
     }
 }
+````
+
+### `Pages/Animals/Create.cshtml`
+
+עברו לקובץ התצוגה של אותו דף והחליפו את תוכנו בקוד הבא.
+
+````cshtml
+@page
+@model YourProject.Pages.Animals.CreateModel
+@{
+    ViewData["Title"] = "הוספת חיה";
+}
+<h1>הוספת חיה</h1>
+<form method="post" class="card p-4 col-lg-8">
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    <label asp-for="Animal.Name" class="form-label"></label>
+    <input asp-for="Animal.Name" class="form-control mb-3" />
+    <label asp-for="Animal.Description" class="form-label"></label>
+    <textarea asp-for="Animal.Description" class="form-control mb-3" rows="7"></textarea>
+    <label asp-for="Animal.ImagePath" class="form-label"></label>
+    <input asp-for="Animal.ImagePath" class="form-control mb-3" dir="ltr" />
+    <button class="btn btn-primary" type="submit">הוספת חיה</button>
+    <a asp-page="Index" class="mt-3">חזרה לרשימה</a>
+</form>
 ````
 
 ### `Pages/Animals/Index.cshtml`

@@ -63,9 +63,41 @@ public class Animal
 }
 ````
 
+### יוצרים דף Razor בתיקייה `Pages/Animals`
+
+לחצו לחיצה ימנית על `Pages` וצרו בתוכה תיקייה בשם `Animals`. ב־Visual Studio בחרו **Add → New Folder**. הפעם יוצרים את `Index` **בתוך `Animals`**. דף הבית `Pages/Index.cshtml` נשאר במקומו.
+
+בתיקייה `Animals` צרו **Razor Page** בשם `Index` [כמו בשיעור 8]({{ '/taba/08-pages-and-forms/' | relative_url }}#razor-page). ב־Visual Studio וב־Rider לחצו לחיצה ימנית על `Animals` ובחרו **Add → Razor Page**. ב־Visual Studio בחרו **Razor Page - Empty**. פתחו קודם את `Index.cshtml.cs` שנוצר עם הדף.
+
+### `Pages/Animals/Index.cshtml.cs`
+
+החליפו את תוכן הקובץ שנוצר בקוד הבא ושמרו.
+
+````csharp
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using YourProject.Models;
+
+namespace YourProject.Pages.Animals;
+
+/// <summary>מציג כרטיסים מתוך אובייקטים של Animal.</summary>
+public class IndexModel : PageModel
+{
+    public List<Animal> Animals { get; private set; } = new();
+
+    /// <summary>יוצר אובייקט לדוגמה לכל בקשה, ללא שמירה.</summary>
+    public void OnGet()
+    {
+        Animals = new List<Animal>
+        {
+            new Animal { Id = 1, Name = "נורי", Description = "שועל סקרן שאוהב ללמוד." }
+        };
+    }
+}
+````
+
 ### `Pages/Animals/Index.cshtml`
 
-קובץ חדש. צרו את `Pages/Animals/Index.cshtml` והדביקו את התוכן הבא:
+עברו לקובץ התצוגה של אותו דף והחליפו את תוכנו בקוד הבא.
 
 ````cshtml
 @page
@@ -92,32 +124,6 @@ public class Animal
     </div>
 }
 </div>
-````
-
-### `Pages/Animals/Index.cshtml.cs`
-
-קובץ חדש. צרו את `Pages/Animals/Index.cshtml.cs` והדביקו את התוכן הבא:
-
-````csharp
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using YourProject.Models;
-
-namespace YourProject.Pages.Animals;
-
-/// <summary>מציג כרטיסים מתוך אובייקטים של Animal.</summary>
-public class IndexModel : PageModel
-{
-    public List<Animal> Animals { get; private set; } = new();
-
-    /// <summary>יוצר אובייקט לדוגמה לכל בקשה, ללא שמירה.</summary>
-    public void OnGet()
-    {
-        Animals = new List<Animal>
-        {
-            new Animal { Id = 1, Name = "נורי", Description = "שועל סקרן שאוהב ללמוד." }
-        };
-    }
-}
 ````
 
 ### `Pages/Shared/_Layout.cshtml`

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "03 — Сайт становится моим"
-subtitle: Настраиваем HTML работающего проекта Razor в Visual Studio или VS Code; своя тема, ссылки и списки; сохранение и проверка в браузере
+subtitle: Настраиваем HTML работающего проекта Razor в Visual Studio или Rider; своя тема, ссылки и списки; сохранение и проверка в браузере
 lang: ru
 language: ru
 translation_of: /taba/03-my-theme/
@@ -46,7 +46,7 @@ main {
 {: .box-note}
 До урока 6 можно пробовать разные темы. Сегодня на главной странице из урока 2 мы перечислим три вещи, которые посетители найдут на нашем сайте.
 
-В Visual Studio выберите [файл Solution с фиолетовым значком]({{ '/taba/ru/02-development-environment/#after-setup' | relative_url }}) (`.slnx` или `.sln`). В VS Code откройте папку, в которой лежит `Program.cs`. Запустите сайт и проверьте, что видны заголовок и картинка из урока 2.
+В Visual Studio выберите [файл Solution с фиолетовым значком]({{ '/taba/ru/02-development-environment/#after-setup' | relative_url }}) (`.slnx` или `.sln`). В Rider нажмите **Open** и выберите файл Solution. Запустите сайт и проверьте, что видны заголовок и картинка из урока 2.
 
 ## Выбираем небольшую тему
 

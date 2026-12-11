@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "03 — האתר הופך לשלי"
-subtitle: התאמת תוכן HTML בפרויקט Razor שכבר רץ ב־Visual Studio או VS Code; נושא אישי, קישורים ורשימות; שמירה ובדיקת התוצאה בדפדפן
+subtitle: התאמת תוכן HTML בפרויקט Razor שכבר רץ ב־Visual Studio או Rider; נושא אישי, קישורים ורשימות; שמירה ובדיקת התוצאה בדפדפן
 lang: he
 tags:
 - CSharp
@@ -37,7 +37,7 @@ companion_previous: 4ba9f9dd7bf4b634ba111f8bbbb55756bdfb91b2
 {: .box-note}
 עד שיעור 6 אפשר להתנסות בנושאים שונים. היום ניקח את דף הבית משיעור 2 ונכתוב בו שלושה דברים שהמבקרים יוכלו למצוא באתר שלנו.
 
-ב־Visual Studio בחרו [בקובץ ה־Solution עם הסמל הסגול]({{ '/taba/02-development-environment/#after-setup' | relative_url }}) (`.slnx` או `.sln`). ב־VS Code פתחו את התיקייה שמכילה את `Program.cs`. הריצו את האתר ובדקו שמופיעות הכותרת והתמונה משיעור 2.
+ב־Visual Studio בחרו [בקובץ ה־Solution עם הסמל הסגול]({{ '/taba/02-development-environment/#after-setup' | relative_url }}) (`.slnx` או `.sln`). ב־Rider לחצו על **Open** ובחרו את אותו קובץ Solution. הריצו את האתר ובדקו שמופיעות הכותרת והתמונה משיעור 2.
 
 ## בוחרים נושא קטן
 

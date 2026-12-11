@@ -46,7 +46,7 @@ On a touchscreen, swipe right for the next lesson and left for the previous less
 {: .box-note}
 Continue with the website you registered in [lesson 6]({{ '/taba/en/06-git-github/' | relative_url }}). Check that the teacher has confirmed access to your personal repository (`FirstNameLastNameRazor`). If registration or sharing is incomplete, finish it with the teacher before adding the page.
 
-At the start of each session, check that your previous work is committed and that **Git Changes** or **Source Control** shows no pending changes. Run **Pull**. If Git reports a conflict, ask the teacher for help. Keep your work and avoid Force Push.
+At the start of each session, check that your previous work is committed and that the **Commit** window in Rider or **Git Changes** in Visual Studio shows no pending changes. Run **Pull**. If Git reports a conflict, ask the teacher for help. Keep your work and avoid Force Push.
 
 ## Another page, the same website
 
@@ -54,9 +54,10 @@ The `@page` line makes the page available at `/Contact`. Edit the menu once in t
 
 ## Code changes
 
-### `Pages/Contact.cshtml`
+### Create a Razor Page named `Contact`
+{: #razor-page}
 
-In the `Pages` folder, create a file named `Contact.cshtml`. If you use Visual Studio, you can use the template shown below.
+Create **one Razor Page** in `Pages`. The template creates the page and its C# file together. Follow only the instructions for your editor.
 
 <details markdown="1"><summary>How do I create the page in Visual Studio?</summary>
 
@@ -72,14 +73,21 @@ In **Add New Item**, select **Razor Page - Empty**. Enter `Contact.cshtml` in **
 
 [![The empty Razor Page template with Contact.cshtml in the Name field]({{ '/assets/img/taba/visual-studio-contact-page-name.png' | relative_url }})]({{ '/assets/img/taba/visual-studio-contact-page-name.png' | relative_url }})
 
-You may also see `Contact.cshtml.cs` nested under `Contact.cshtml`. This is the page’s C# file. Leave it as Visual Studio created it. For this step, edit only `Contact.cshtml`.
+</details>
+
+<details markdown="1"><summary>Rider — Add → Razor Page</summary>
+
+In the **Solution** window, right-click `Pages` and choose **Add → Razor Page**. Enter `Contact` and confirm. If offered a **PageModel** / **Code-behind** option, leave it enabled.
 
 </details>
 
-Open `Pages/Contact.cshtml` and replace its entire contents with the code below. It already includes the `@page` line.
+Check that one action created **both files** in `Pages`, `Contact.cshtml` and `Contact.cshtml.cs`. If only the first is visible, expand the arrow beside it to reveal the C# file.
+
+### `Pages/Contact.cshtml`
+
+Leave `Contact.cshtml.cs` as generated. Open `Contact.cshtml`, keep the `@page` and `@model` lines and replace everything below them with the following code.
 
 ````cshtml
-@page
 @{
     ViewData["Title"] = "נשארים בקשר";
 }

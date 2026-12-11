@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "03 — Making the website mine"
-subtitle: Adapt HTML content in a Razor project already running in Visual Studio or VS Code; choose a theme, add links and lists, save and check the browser
+subtitle: Adapt HTML content in a Razor project already running in Visual Studio or Rider; choose a theme, add links and lists, save and check the browser
 lang: en
 language: en
 translation_of: /taba/03-my-theme/
@@ -46,7 +46,7 @@ On a touchscreen, swipe right for the next lesson and left for the previous less
 {: .box-note}
 You can experiment with different topics until lesson 6. Today we’ll use the home page from lesson 2 to list three things visitors will find on our site.
 
-In Visual Studio, choose [the Solution file with the purple icon]({{ '/taba/en/02-development-environment/#after-setup' | relative_url }}) (`.slnx` or `.sln`). In VS Code, open the folder containing `Program.cs`. Run the website and check that you see the heading and image from lesson 2.
+In Visual Studio, choose [the Solution file with the purple icon]({{ '/taba/en/02-development-environment/#after-setup' | relative_url }}) (`.slnx` or `.sln`). In Rider, click **Open** and select the Solution file. Run the website and check that you see the heading and image from lesson 2.
 
 ## Choose a small topic
 

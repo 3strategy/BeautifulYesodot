@@ -16,7 +16,7 @@ companion_previous: 3e83e27c126c0aa3f02f2977e8923702213ecd43
 ---
 
 {: .box-note}
-ניצור ונריץ אתר ב־Visual Studio, ב־VS Code או ב־Rider, נכיר את הקבצים ונשנה את התוכן. נשמור, נריץ ונראה את התוצאה בדפדפן.
+ניצור פרויקט Razor Pages, נכיר את הקבצים שלו ונשנה את דף הבית. נריץ את האתר ונבדוק את השינוי בדפדפן.
 
 <!-- lesson-back:start -->
 [הפרק הקודם: 01 — הדף הראשון שלי]({{ '/taba/01-first-page/' | relative_url }}){: data-sequence-nav="prev"} · [הפרק הבא: 03 — האתר הופך לשלי]({{ '/taba/03-my-theme/' | relative_url }}){: data-sequence-nav="next"}
@@ -40,21 +40,16 @@ companion_previous: 3e83e27c126c0aa3f02f2977e8923702213ecd43
 
 השאירו את תיקיית `first-page` כתרגיל עצמאי. בדף הבית של הפרויקט החדש נתחיל שוב מכותרת, פסקה ותמונה; בהמשך תוסיפו אליו תוכן אישי ועיצוב. את התמונה נעתיק בהמשך השיעור, ואת ה־CSS נכתוב בקובץ נפרד במקום בתוך `style`.
 
-פתחו את המדריך של סביבת הפיתוח שלכם. כל מדריך מלווה אתכם מהיצירה ועד Welcome בדפדפן, ואפשר לחזור אליו בכל פעם שרוצים לתרגל שוב.
+{: .box-note}
+פתחו רק את המדריך שמתאים למחשב שלכם. ב־**Windows** עובדים עם **Visual Studio** וב־**Mac** עם **Rider**. בשתי הסביבות, כשתוסיפו דף Razor תקבלו יחד את הדף ואת קובץ ה־C# שלו.
 
-<details markdown="1"><summary>Visual Studio ב־Windows — יצירת Razor Pages דרך הממשק</summary>
+<details markdown="1"><summary>Windows — התקנה ויצירת פרויקט ב־Visual Studio</summary>
 
 {% include taba/setup-visual-studio.md %}
 
 </details>
 
-<details markdown="1"><summary>VS Code ב־macOS — יצירת Razor Pages בטרמינל</summary>
-
-{% include taba/setup-vscode.md %}
-
-</details>
-
-<details markdown="1"><summary>Rider ב־Windows או ב־macOS — יצירת Razor Pages דרך הממשק</summary>
+<details markdown="1"><summary>Mac — התקנה ויצירת פרויקט ב־Rider</summary>
 
 {% include taba/setup-rider.md %}
 
@@ -62,7 +57,7 @@ companion_previous: 3e83e27c126c0aa3f02f2977e8923702213ecd43
 
 ### מתרגלים יצירה נוספת
 
-1. עצרו את האתר הראשון באמצעות Stop או Ctrl+C בטרמינל.
+1. עצרו את האתר הראשון בלחיצה על **Stop**.
 2. חזרו למדריך שלכם וצרו פרויקט שני בשם אחר, למשל `RazorPractice2`, בתיקייה נפרדת לצד הראשונה.
 3. הריצו גם אותו ובדקו שמופיע Welcome. שנו כותרת כדי שתדעו איזה ניסוי פתוח.
 4. עצרו ופתחו שוב את הניסוי הראשון. בדקו שהקבצים שלו והשינוי שעשיתם עדיין קיימים.
@@ -81,16 +76,11 @@ companion_previous: 3e83e27c126c0aa3f02f2977e8923702213ecd43
 
 אם הקובץ חסר ברשימה, לחצו על **Open a project or solution** ובחרו את קובץ ה־Solution בתיקייה שבה שמרתם את האתר.
 
-- **VS Code** — בחרו **File → Open Folder** ופתחו את התיקייה שבה נמצאים `Program.cs` וקובץ ה־`.csproj`.
-- **Rider** — לחצו על **Open** ובחרו את קובץ ה־Solution.
+**Rider** — לחצו על **Open** ובחרו את קובץ ה־Solution.
 
 ### 2. עורכים את האתר שלכם
 
-השאירו את הדפדפן לצד העורך. ב־Visual Studio או ב־Rider הפעילו את פרופיל **http**. ב־VS Code פתחו טרמינל בתיקייה שמכילה את קובץ ה־`.csproj` והריצו:
-
-```shell
-dotnet watch --launch-profile http
-```
+השאירו את הדפדפן לצד העורך. ב־Visual Studio או ב־Rider הפעילו את פרופיל **http**.
 
 עכשיו נתאים את דף הבית ואת התבנית המשותפת לעברית. הנתיבים בשיעורים מתחילים בתיקיית הפרויקט, שבה נמצא קובץ ה־`.csproj`. כדי להגיע ל־`Pages/Index.cshtml` ב־Visual Studio, הרחיבו את שם הפרויקט ב־**Solution Explorer**, הרחיבו את `Pages` ולחצו פעמיים על `Index.cshtml`.
 

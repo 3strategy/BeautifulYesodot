@@ -49,7 +49,7 @@ diff alone does not establish successful publication or collaborator access. -->
 
 פתחו את האתר שעיצבתם והריצו אותו. בחרו את הפרויקט שאת התוכן והעיצוב שלו תרצו להמשיך לפתח.
 
-אם ניסוי קודם כבר אינו פועל ואתם רוצים להתחיל מחדש, צרו פרויקט Razor Pages בתיקייה חדשה בעזרת [מסלול VS Code]({{ '/taba/02-setup-vscode/' | relative_url }}) או [מסלול Visual Studio]({{ '/taba/02-setup-visual-studio/' | relative_url }}), או בעזרת [מסלול Rider]({{ '/taba/02-setup-rider/' | relative_url }}). העבירו אליו בהדרגה את הטקסטים, התמונות והעיצוב שתרצו לשמור ובדקו כל שינוי. אפשר להשאיר את תיקיות הניסוי הקודמות במחשב.
+אם ניסוי קודם כבר אינו פועל ואתם רוצים להתחיל מחדש, צרו פרויקט Razor Pages בתיקייה חדשה בעזרת [מדריך Rider ל־Mac]({{ '/taba/02-setup-rider/' | relative_url }}) או [מדריך Visual Studio ל־Windows]({{ '/taba/02-setup-visual-studio/' | relative_url }}). העבירו אליו בהדרגה את הטקסטים, התמונות והעיצוב שתרצו לשמור ובדקו כל שינוי. אפשר להשאיר את תיקיות הניסוי הקודמות במחשב.
 
 {: .box-success}
 מתחילים לשמור גרסאות כשיש אתר שנפתח, עם התוכן והעיצוב שבחרתם. ממשיכים מכאן באותו פרויקט; אין צורך לשחזר את כל הניסויים בהיסטוריה.
@@ -74,9 +74,7 @@ diff alone does not establish successful publication or collaborator access. -->
 
 ### בוחרים את תיקיית המאגר
 
-אם יצרתם את האתר ב־Rider, השתמשו בשיעור הזה במסלול **VS Code** לפעולות Git. התקינו [VS Code](https://code.visualstudio.com/) אם הוא עדיין אינו מותקן, ופתחו בו באמצעות **File → Open Folder** את תיקיית אותו מאגר לפי ההסבר הבא. אפשר להמשיך לערוך ולהריץ את האתר ב־Rider; פתיחת התיקייה ב־VS Code אינה יוצרת פרויקט חדש ואינה מחליפה את העבודה הקיימת.
-
-ב־Visual Studio פתחו את קובץ ה־Solution (`.slnx` או `.sln`). כשתיצרו את מאגר Git, בחרו כשורש המאגר את התיקייה החיצונית שמכילה את הקובץ הזה ואת תיקיית הפרויקט. ב־VS Code בחרו את התיקייה שמכילה את כל קובצי האתר. אם יש קובץ Solution, בחרו בתיקייה שמכילה אותו.
+ב־Visual Studio וב־Rider פתחו את קובץ ה־Solution (`.slnx` או `.sln`). כשתיצרו את מאגר Git, בחרו כשורש המאגר את התיקייה החיצונית שמכילה את הקובץ הזה ואת תיקיית הפרויקט.
 
 זו תיקיית האתר האחד שלכם. אל תבחרו את `source/repos` שמכילה גם פרויקטים אחרים, ואל תיצרו מאגר נוסף בתוך `Pages`.
 
@@ -89,7 +87,7 @@ diff alone does not establish successful publication or collaborator access. -->
 
 **לפני הקומיט הראשון**, הגדירו מי אתם ב־Git. התחברות ל־GitHub אינה מחליפה את ההגדרה הזאת.
 
-ב־VS Code בחרו **Terminal → New Terminal**; ב־Visual Studio בחרו **View → Terminal**. בחלון שנפתח בתחתית המסך הריצו את שתי הפקודות הבאות, כל אחת בנפרד ואחריה Enter. החליפו את השם ואת כתובת הדוא״ל בדוגמאות בפרטים שלכם, והשאירו את המירכאות:
+ב־Rider בחרו **View → Tool Windows → Terminal**. ב־Visual Studio בחרו **View → Terminal**. בחלון שנפתח בתחתית המסך הריצו את שתי הפקודות הבאות, כל אחת בנפרד ואחריה Enter. החליפו את השם ואת כתובת הדוא״ל בדוגמאות בפרטים שלכם, והשאירו את המירכאות:
 
 ```shell
 git config --global user.name "Your Name"
@@ -113,6 +111,7 @@ git config --global user.email "yourname@gmail.com"
 **/bin/
 **/obj/
 .vs/
+.idea/
 artifacts/
 *.db
 *.db-*
@@ -135,9 +134,11 @@ node_modules/
 <div class="two-columns">
 <div markdown="1" class="column box-note">
 
-#### VS Code
+#### Rider
 
-פתחו את תיקיית המאגר דרך **File → Open Folder**. ב־**Source Control** לחצו **Initialize Repository**. לחצו **+** לצד **Changes**, כתבו הודעה כמו `Save my styled website` ולחצו **Commit**.
+בחרו **VCS → Create Git Repository** ובחרו את התיקייה שמכילה את קובץ ה־Solution. אם הפרויקט כבר מנוהל ב־Git, דלגו על היצירה.
+
+פתחו את חלון **Commit**. סמנו את קובצי האתר, קובץ ה־Solution ו־`.gitignore`, כולל הקבצים החדשים תחת **Unversioned Files**. כתבו `Save my styled website` ולחצו **Commit**. בהמשך, כשנבקש לבצע Stage, סמנו כאן את הקבצים שתרצו לכלול בגרסה.
 
 </div>
 <div markdown="1" class="column box-note">
@@ -151,16 +152,16 @@ node_modules/
 </div>
 </div>
 
-לפני הקומיט בדקו שקובצי האתר ו־`.gitignore` כלולים, ושקובצי בנייה מתוך `bin` ו־`obj` אינם ברשימה. ב־Visual Studio שמרו גם את קובץ ה־Solution.
+לפני הקומיט בדקו שקובצי האתר ו־`.gitignore` כלולים, ושקובצי בנייה מתוך `bin` ו־`obj` אינם ברשימה. ב־Visual Studio וב־Rider שמרו גם את קובץ ה־Solution.
 
-[עזרה: מאגר מקומי ב־Visual Studio](https://learn.microsoft.com/en-us/visualstudio/version-control/git-create-repository?view=visualstudio) · [Stage ו־Commit ב־VS Code](https://code.visualstudio.com/docs/sourcecontrol/staging-commits)
+[עזרה: מאגר מקומי ב־Visual Studio](https://learn.microsoft.com/en-us/visualstudio/version-control/git-create-repository?view=visualstudio)
 
 ### רואים מה השתנה ושומרים גרסה נוספת
 
 1. שנו משפט בדף הבית, שמרו והריצו.
-2. פתחו **Source Control** ב־VS Code או **Git Changes** ב־Visual Studio ולחצו על הקובץ כדי לראות את ה־Diff.
+2. בדקו מה השתנה בקובץ. ב־Rider סמנו אותו בחלון **Commit** ולחצו על **Diff**. ב־Visual Studio לחצו עליו ב־**Git Changes**.
 3. הסבירו איזו שורה השתנתה. בצעו Stage ו־Commit עם הודעה שמתארת את השינוי.
-4. ב־VS Code פתחו את **Source Control Graph**; ב־Visual Studio פתחו **Git → View Branch History**. מצאו את הגרסאות ששמרתם.
+4. ב־Rider פתחו את חלון **Git** ובחרו בלשונית **Log**. ב־Visual Studio פתחו **Git → View Branch History**. מצאו את הגרסאות ששמרתם.
 5. לסיום התרגול, החזירו בעורך את המשפט לנוסח שהיה לפני הניסוי. שמרו, בצעו Stage ו־Commit עם הודעה כמו `Restore text after Git practice`. בהיסטוריה נשארות גם גרסת הניסוי וגם גרסת החזרה, ובאתר שוב מופיע התוכן שבחרתם בתחילת השיעור.
 
 ### ניסוי קטן: חוזרים לגרסה ששמרנו
@@ -170,10 +171,10 @@ node_modules/
 
 1. החליפו מילה אחת בכותרת ב־`Pages/Index.cshtml`, שמרו וראו אותה בדפדפן. הפעם **אל תבצעו Stage או Commit**.
 2. פתחו את ה־Diff של הקובץ ובדקו שהוא מכיל רק את שינוי הניסוי.
-3. ב־VS Code לחצו עליו בכפתור הימני ובחרו **Discard Changes**. ב־Visual Studio בחרו **Undo Changes** על אותו קובץ ב־Git Changes. אשרו את ביטול השינוי בקובץ הזה בלבד.
+3. ב־Rider לחצו לחיצה ימנית על קובץ הניסוי בחלון **Commit** ובחרו **Rollback**. ב־Visual Studio בחרו **Undo Changes** על אותו קובץ ב־Git Changes. אשרו את ביטול השינוי בקובץ הזה בלבד.
 4. הריצו שוב ובדקו שהכותרת חזרה לגרסה האחרונה ששמרתם ב־Commit.
 
-[עזרה: ביטול עריכה ב־VS Code](https://code.visualstudio.com/docs/sourcecontrol/staging-commits) · [ביטול שינויים ב־Visual Studio](https://learn.microsoft.com/en-us/azure/devops/repos/git/undo?view=azure-devops)
+[ביטול שינויים ב־Visual Studio](https://learn.microsoft.com/en-us/azure/devops/repos/git/undo?view=azure-devops)
 
 {: .box-success}
 יש לכם גרסאות במחשב, ואתם יודעים לבדוק שינוי ולחזור מהניסוי לגרסה האחרונה. עכשיו נעלה אותן ל־GitHub.
@@ -186,7 +187,7 @@ node_modules/
 
 פתחו [GitHub](https://github.com/) והירשמו עם כתובת ה־Gmail האישית שלכם. השלימו את אימות הדוא״ל. אם כבר יש לכם חשבון, השתמשו בו. אין צורך ליצור מאגר באתר לפני הפרסום מהעורך.
 
-ב־Visual Studio אפשר להתחבר דרך **File → Account Settings** ולהוסיף את חשבון GitHub שלכם. ב־VS Code תתבקשו להתחבר במהלך הפרסום. בדקו שאתם משתמשים בחשבון האישי הנכון.
+ב־Visual Studio אפשר להתחבר דרך **File → Account Settings** ולהוסיף את חשבון GitHub שלכם. בדקו שאתם משתמשים בחשבון האישי הנכון.
 
 ### מפרסמים מאגר פרטי — בוחרים את העורך שלכם
 
@@ -195,9 +196,9 @@ node_modules/
 <div class="two-columns">
 <div markdown="1" class="column box-note">
 
-#### VS Code
+#### Rider
 
-פתחו **View → Command Palette → Publish to GitHub**. התחברו אם תתבקשו, הקלידו את שם המאגר האישי ובחרו **Publish to GitHub private repository**. המתינו לסיום ההעלאה.
+בחרו **Git → GitHub → Share Project on GitHub**. התחברו לחשבון שלכם, הזינו את שם המאגר האישי וסמנו **Private** לפני שתלחצו על **Share**.
 
 </div>
 <div markdown="1" class="column box-note">
@@ -211,12 +212,12 @@ node_modules/
 </div>
 </div>
 
-<!-- המעבר ממאגר Local only לפרסום ב־Visual Studio דורש בדיקת ממשק במעבדה. מסלול VS Code עם Initialize ואז Publish הצליח בבדיקת המורה; בדיקות מחשבים נוספים עדיין מתוכננות. -->
+<!-- המעבר ממאגר Local only לפרסום ב־Visual Studio דורש בדיקת ממשק במעבדה. -->
 
 {: .box-warning}
 אם מופיע **Repository already exists** או שההעלאה נכשלת, הציגו למורה את ההודעה. אל תנסו שוב ליצור מאגר באותו שם ואל תמחקו את העבודה.
 
-[עזרה: פרסום מ־VS Code](https://code.visualstudio.com/docs/sourcecontrol/repos-remotes) · [העלאה מ־Visual Studio](https://learn.microsoft.com/en-us/visualstudio/version-control/git-push-remote?view=visualstudio)
+[העלאה מ־Visual Studio](https://learn.microsoft.com/en-us/visualstudio/version-control/git-push-remote?view=visualstudio)
 
 ### בודקים שהגרסאות הגיעו ומשתפים את המורה
 
@@ -233,7 +234,7 @@ node_modules/
 
 ### מעלים שינוי נוסף
 
-שנו פסקה, שמרו ובדקו בדפדפן. בדקו Diff, בצעו Stage ו־Commit. לאחר מכן בחרו **Source Control → … → Push** ב־VS Code או **Git → Push** ב־Visual Studio. רעננו את המאגר ב־GitHub וודאו שגם השינוי החדש הגיע.
+שנו פסקה, שמרו ובדקו בדפדפן. בדקו Diff, בצעו Stage ו־Commit. לאחר מכן בחרו **Git → Push**. רעננו את המאגר ב־GitHub וודאו שגם השינוי החדש הגיע.
 
 בסיום בדיקת ההעלאה, החזירו בעורך את הפסקה לנוסח שבחרתם לפני הניסוי. שמרו, בצעו Stage ו־Commit, ואז Push. בדקו ב־GitHub שגם גרסת החזרה נמצאת בהיסטוריה. כך נמשיך לשיעור הבא עם אותו תוכן ועיצוב, אחרי שהתנסינו בשמירה ובהעלאה של שינויים.
 
@@ -245,7 +246,7 @@ node_modules/
 
 אחרי שהעליתם את העבודה מהמחשב הראשון, התחברו לאותו חשבון GitHub במחשב הנוסף. **Clone** מוריד את המאגר ואת ההיסטוריה שלו לתיקייה מקומית; אין ליצור שם פרויקט חדש.
 
-- ב־VS Code: בחרו **View → Command Palette → Git: Clone**, הדביקו את כתובת המאגר הפרטי שלכם, בחרו תיקיית אב כגון `WebProjects`, ואז פתחו את התיקייה שנוצרה.
+- ב־Rider בחרו **Clone Repository** במסך הפתיחה, הדביקו את כתובת המאגר, בחרו תיקיית יעד ולחצו **Clone**. פתחו את קובץ ה־Solution.
 - ב־Visual Studio: במסך הפתיחה בחרו **Clone a repository**, הדביקו את הכתובת, בחרו מקום לשמירה ולחצו **Clone**. פתחו את קובץ ה־Solution שבמאגר.
 
 התקינו גם במחשב הזה את כלי הפיתוח מהמסלול שלכם. לאחר מכן, בכל מפגש פותחים את אותו עותק ומבצעים Pull; אין צורך ב־Clone נוסף.
@@ -254,7 +255,7 @@ node_modules/
 
 ## שגרת העבודה מהשיעור הבא
 
-- בתחילת מפגש, לאחר שהעבודה הקודמת שמורה ב־Commit: פתחו את המאגר הנכון ובצעו **Pull**. ב־VS Code: **Source Control → … → Pull**; ב־Visual Studio: **Git → Pull**.
+- בתחילת מפגש, לאחר שהעבודה הקודמת שמורה ב־Commit: פתחו את המאגר הנכון ובצעו **Git → Pull**.
 - לאחר שינוי משמעותי: שמרו, הריצו, בדקו Diff, בצעו Stage ו־Commit עם הודעה ברורה שמתארת מה השתנה.
 - בסיום: בצעו Push ובדקו ב־GitHub שהשינוי הגיע, גם כשעובדים תמיד באותו מחשב נייד.
 - אם מופיעה התנגשות או שגיאת סנכרון, פנו למורה בלי למחוק עבודה ובלי Force Push.
@@ -271,7 +272,7 @@ node_modules/
 ## בדיקת הבנה
 
 {: .box-note}
-לפני המעבר לשיעור הבא בדקו שתוכן האתר והעיצוב חזרו למצב שבחרתם בתחילת השיעור, שקובץ `.gitignore` שמור במאגר, ושאין שינויים ממתינים ב־Source Control או ב־Git Changes. ההיסטוריה נשארת ומציגה את הניסויים ואת החזרה מהם.
+לפני המעבר לשיעור הבא בדקו שתוכן האתר והעיצוב חזרו למצב שבחרתם בתחילת השיעור, שקובץ `.gitignore` שמור במאגר, ושאין שינויים ממתינים בחלון **Commit** ב־Rider או בחלון **Git Changes** ב־Visual Studio. ההיסטוריה נשארת ומציגה את הניסויים ואת החזרה מהם.
 
 הראו גרסה ששמרתם במחשב ואת אותה גרסה ב־GitHub. הסבירו מה ההבדל בין Save, Commit ו־Push, ואיזו פעולה החזירה את הכותרת אחרי הניסוי.
 

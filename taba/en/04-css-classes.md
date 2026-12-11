@@ -50,7 +50,7 @@ We’ll group the heading, list and image from lesson 3 in one section with the 
 
 Run the website and check that the home page shows the list you wrote in lesson 3.
 
-Open `wwwroot/css/site.css`. Keep the template rules and append the style rules shown below. Run dotnet watch or Hot Reload. After adding them, change only `--forest`, save and observe the result. Then change padding and restore a value that looks comfortable. `class="intro"` connects an HTML area to the `.intro` rule. A CSS class is the name of a style rule; it is not a C# class. CSS variables bring the colour palette together in one place.
+Open `wwwroot/css/site.css`. Keep the template rules and append the style rules shown below. Save and run the site. Change only `--forest`, save again and refresh the page in your browser. Then change padding and restore a value that looks comfortable. `class="intro"` connects an HTML area to the `.intro` rule. A CSS class is the name of a style rule; it is not a C# class. CSS variables bring the colour palette together in one place.
 
 ## Two ways to use style classes
 

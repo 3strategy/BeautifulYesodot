@@ -75,7 +75,7 @@ published: true
 - בסיס: 36 שעות לימוד ליבה ועוד 9 להשלמות, בדיקות אישיות ופתיחת הרחבות.
 - כ־30 שעות עבודת בית לפרויקט מתוך כ־90 שעות משותפות לפרויקט ול־C#; אין כאן דרישה ל־90 שעות פרויקט נוספות.
 - תחילת השנה: HTML, עיצוב ותוכן. לולאות Razor רק אחרי תנאים ולולאות ב־C#; Animal ו־EF רק אחרי היכרות עם מחלקות ותכונות.
-- אחרי כ־45 דקות HTML בעורך טקסט פשוט עוברים מיד ל־Visual Studio או VS Code ולפרויקט Razor רץ. עובדים בתחילה ב־HTML ו־CSS ומסבירים את תשתית Razor בהמשך.
+- אחרי כ־45 דקות HTML בעורך טקסט פשוט עוברים מיד לפרויקט Razor ב־Visual Studio ב־Windows או ב־Rider ב־Mac. עובדים בתחילה ב־HTML ו־CSS ומסבירים את תשתית Razor בהמשך.
 
 ## שלוש תחנות הצלחה
 
@@ -89,7 +89,7 @@ published: true
 
 ## סביבת העבודה
 
-הפרויקט ב־.NET 10 עם Razor Pages ו־SQLite. ב־Windows: Visual Studio עם רכיב פיתוח Web או VS Code עם C# Dev Kit. ב־macOS: VS Code עם C# Dev Kit. הפקודות מוצגות משורש המאגר. התקנות SDK וכלי עורך מתבצעות לפני המפגש ככל האפשר. המאגר נבדק בפועל ב־Windows; macOS הוא מסלול מתועד שעדיין דורש בדיקת הרצה במחשב מתאים.
+הפרויקט ב־.NET 10 עם Razor Pages ו־SQLite. לקראת שיעור 2 מתקינים ב־Windows את Visual Studio עם הרכיב **ASP.NET and web development**, וב־Mac את JetBrains Rider ואת ‎.NET 10 SDK. הקישורים למדריכי ההתקנה מופיעים כבר בשיעור 1. הפקודות מוצגות משורש המאגר. התקנות SDK וכלי עורך מתבצעות לפני המפגש ככל האפשר. המאגר נבדק בפועל ב־Windows; macOS הוא מסלול מתועד שעדיין דורש בדיקת הרצה במחשב מתאים.
 
 כל תלמיד עובד במאגר משלו. [מאגר המורה הפרטי](https://github.com/3strategy/razortaba) אינו מאגר הגשה לתלמידים. המאגר נשאר פרטי; קישורי העזר אליו נשמרים בהערות HTML בלבד ואינם מוצגים לתלמידים, גם בהרצה מקומית. בכל פרק יש קישור ל־commit מדויק ול־diff מהמצב שקדם לו. להשוואת גרסה ישנה אפשר להוריד ZIP של ה־commit לתיקייה נפרדת; אין צורך ללמד checkout או branches ואין לשנות לתלמיד את סביבת העבודה באמצע.
 
@@ -142,7 +142,7 @@ dotnet watch --project RazorTaba --launch-profile http
 
 
 
-opening_workflow: שיעור ראשון: 45 דקות HTML ב־Notepad או עורך טקסט פשוט; מיד אחריו Visual Studio ב־Windows או VS Code ב־macOS ופרויקט Razor רץ; תחילה עורכים HTML ו־CSS בלי ללמד Razor או C#
+opening_workflow: שיעור ראשון: 45 דקות HTML ב־Notepad או עורך טקסט פשוט; מיד אחריו Visual Studio ב־Windows או Rider ב־macOS ופרויקט Razor רץ; תחילה עורכים HTML ו־CSS בלי ללמד Razor או C#
 
 git_minimum_commits: 50
 

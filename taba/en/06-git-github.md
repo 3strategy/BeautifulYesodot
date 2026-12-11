@@ -58,7 +58,7 @@ Give your site its own name, content, and design. From here on, make the code ch
 
 Open the website you styled and run it. Choose the project whose content and styling you want to keep developing.
 
-If an earlier experiment no longer works and you want to start again, create a Razor Pages project in a new folder using the [VS Code guide]({{ '/taba/en/02-setup-vscode/' | relative_url }}), [Visual Studio guide]({{ '/taba/en/02-setup-visual-studio/' | relative_url }}) or [Rider guide]({{ '/taba/en/02-setup-rider/' | relative_url }}). Gradually transfer the text, images and styles you want to keep, checking each change. You can leave your previous experiment folders on the computer.
+If an earlier experiment no longer works and you want to start again, create a Razor Pages project in a new folder using the [Rider guide for Mac]({{ '/taba/en/02-setup-rider/' | relative_url }}) or the [Visual Studio guide for Windows]({{ '/taba/en/02-setup-visual-studio/' | relative_url }}). Gradually transfer the text, images and styles you want to keep, checking each change. You can leave your previous experiment folders on the computer.
 
 {: .box-success}
 Start saving versions once you have a website that opens with your chosen content and styling. Continue in that same project from here; you do not need to recreate every experiment in the history.
@@ -83,9 +83,7 @@ After registering the project, continue in the same repository and keep its hist
 
 ### Choose the repository folder
 
-If you created the website in Rider, use the **VS Code** route for Git actions in this lesson. Install [VS Code](https://code.visualstudio.com/) if it is not installed yet, and use **File → Open Folder** to open the same repository folder as explained below. You can continue editing and running the website in Rider; opening the folder in VS Code does not create a new project or replace your existing work.
-
-In Visual Studio, open the Solution file (`.slnx` or `.sln`). When creating the Git repository, use the outer folder containing that file and the project folder as the repository root. In VS Code, choose the folder containing all the website files. If you have a Solution file, use the folder containing it.
+In Visual Studio or Rider, open the Solution file (`.slnx` or `.sln`). When creating the Git repository, use the outer folder containing that file and the project folder as the repository root.
 
 This is the folder for your one website. Do not choose `source/repos`, which also contains other projects, and do not create another repository inside `Pages`.
 
@@ -98,7 +96,7 @@ If Git is not installed or the terminal does not recognise the `git` command, as
 
 **Before your first commit**, tell Git who you are. Signing in to GitHub does not replace this setting.
 
-In VS Code, choose **Terminal → New Terminal**; in Visual Studio, choose **View → Terminal**. In the window that opens at the bottom, run the following two commands separately, pressing Enter after each. Replace the example name and email address with your own, keeping the quotation marks:
+In Rider, choose **View → Tool Windows → Terminal**. In Visual Studio, choose **View → Terminal**. In the window that opens at the bottom, run the following two commands separately, pressing Enter after each. Replace the example name and email address with your own, keeping the quotation marks:
 
 ```shell
 git config --global user.name "Your Name"
@@ -122,6 +120,7 @@ In the folder you chose as the repository root, open `.gitignore` in the editor.
 **/bin/
 **/obj/
 .vs/
+.idea/
 artifacts/
 *.db
 *.db-*
@@ -144,9 +143,11 @@ Do not save passwords or keys in code. `.gitignore` helps keep local files out o
 <div class="two-columns">
 <div markdown="1" class="column box-note">
 
-#### VS Code
+#### Rider
 
-Open the repository folder using **File → Open Folder**. In **Source Control**, click **Initialize Repository**. Click **+** beside **Changes**, write a message such as `Save my styled website` and click **Commit**.
+Choose **VCS → Create Git Repository** and select the folder containing the Solution file. Skip this step if the project is already tracked by Git.
+
+Open the **Commit** tool window. Select the website files, the Solution file and `.gitignore`, including new files under **Unversioned Files**. Enter `Save my styled website` and click **Commit**. When later steps say Stage, select the files you want to include here.
 
 </div>
 <div markdown="1" class="column box-note">
@@ -160,16 +161,16 @@ Open **View → Git Changes**. If files remain in **Changes**, add them with **+
 </div>
 </div>
 
-Before committing, check that the website files and `.gitignore` are included, and that build files from `bin` and `obj` are not listed. In Visual Studio, save the solution file too.
+Before committing, check that the website files and `.gitignore` are included, and that build files from `bin` and `obj` are not listed. In Visual Studio and Rider, include the Solution file too.
 
-[Help: a local repository in Visual Studio](https://learn.microsoft.com/en-us/visualstudio/version-control/git-create-repository?view=visualstudio) · [Stage and Commit in VS Code](https://code.visualstudio.com/docs/sourcecontrol/staging-commits)
+[Help: a local repository in Visual Studio](https://learn.microsoft.com/en-us/visualstudio/version-control/git-create-repository?view=visualstudio)
 
 ### See what changed and save another version
 
 1. Change a sentence on the home page, save and run.
-2. Open **Source Control** in VS Code or **Git Changes** in Visual Studio and click the file to see its Diff.
+2. Check the file diff. In Rider, select the file in **Commit** and click **Diff**. In Visual Studio, click the file in **Git Changes**.
 3. Explain which line changed. Stage and Commit with a message describing the change.
-4. In VS Code, open the **Source Control Graph**; in Visual Studio, open **Git → View Branch History**. Find the versions you saved.
+4. In Rider, open the **Log** tab in the **Git** tool window. In Visual Studio, open **Git → View Branch History**. Find the versions you saved.
 5. To finish the practice, use the editor to restore the sentence to its wording before the experiment. Save, Stage and Commit with a message such as `Restore text after Git practice`. History keeps both the experiment version and the restored version, while the website again displays the content you chose at the start of the lesson.
 
 ### A small experiment: return to the saved version
@@ -179,10 +180,10 @@ Do this experiment only after your intended work is saved in a Commit and there 
 
 1. Replace one word in the heading in `Pages/Index.cshtml`, save and view it in the browser. This time, **do not Stage or Commit**.
 2. Open the file's Diff and check that it contains only the experimental change.
-3. In VS Code, right-click the file and choose **Discard Changes**. In Visual Studio, choose **Undo Changes** for that same file in Git Changes. Confirm undoing the change in this file only.
+3. In Rider, right-click the practice file in **Commit** and choose **Rollback**. In Visual Studio, choose **Undo Changes** for that same file in Git Changes. Confirm undoing the change in this file only.
 4. Run again and check that the heading has returned to the last version you committed.
 
-[Help: discard an edit in VS Code](https://code.visualstudio.com/docs/sourcecontrol/staging-commits) · [Undo changes in Visual Studio](https://learn.microsoft.com/en-us/azure/devops/repos/git/undo?view=azure-devops)
+[Undo changes in Visual Studio](https://learn.microsoft.com/en-us/azure/devops/repos/git/undo?view=azure-devops)
 
 {: .box-success}
 You have versions on your computer and know how to inspect a change and return from an experiment to your last version. Now we will upload them to GitHub.
@@ -195,7 +196,7 @@ You have versions on your computer and know how to inspect a change and return f
 
 Open [GitHub](https://github.com/) and sign up with your personal Gmail address. Complete email verification. If you already have an account, use it. You do not need to create a repository on the website before publishing from the editor.
 
-In Visual Studio, you can sign in through **File → Account Settings** and add your GitHub account. In VS Code, you will be asked to sign in while publishing. Check that you are using the correct personal account.
+In Visual Studio, you can sign in through **File → Account Settings** and add your GitHub account. Check that you are using the correct personal account.
 
 ### Publish a private repository — choose your editor
 
@@ -204,9 +205,9 @@ In the repository name field, enter your personal name in the `FirstNameLastName
 <div class="two-columns">
 <div markdown="1" class="column box-note">
 
-#### VS Code
+#### Rider
 
-Open **View → Command Palette → Publish to GitHub**. Sign in if prompted, enter your personal repository name and choose **Publish to GitHub private repository**. Wait for the upload to finish.
+Choose **Git → GitHub → Share Project on GitHub**. Sign in, enter your personal repository name and select **Private** before clicking **Share**.
 
 </div>
 <div markdown="1" class="column box-note">
@@ -220,12 +221,12 @@ If the repository is already connected, Push uploads versions to it; do not crea
 </div>
 </div>
 
-<!-- המעבר ממאגר Local only לפרסום ב־Visual Studio דורש בדיקת ממשק במעבדה. מסלול VS Code עם Initialize ואז Publish הצליח בבדיקת המורה; בדיקות מחשבים נוספים עדיין מתוכננות. -->
+<!-- המעבר ממאגר Local only לפרסום ב־Visual Studio דורש בדיקת ממשק במעבדה. -->
 
 {: .box-warning}
 If **Repository already exists** appears or the upload fails, show the message to the teacher. Do not try creating a repository with the same name again and do not delete your work.
 
-[Help: publish from VS Code](https://code.visualstudio.com/docs/sourcecontrol/repos-remotes) · [Push from Visual Studio](https://learn.microsoft.com/en-us/visualstudio/version-control/git-push-remote?view=visualstudio)
+[Push from Visual Studio](https://learn.microsoft.com/en-us/visualstudio/version-control/git-push-remote?view=visualstudio)
 
 ### Check that the versions arrived and share with the teacher
 
@@ -242,7 +243,7 @@ Uploading code does not run the website on the internet. Continue running it on 
 
 ### Upload another change
 
-Change a paragraph, save and check the browser. Inspect the Diff, Stage and Commit. Then choose **Source Control → … → Push** in VS Code or **Git → Push** in Visual Studio. Refresh the repository in GitHub and make sure the new change arrived too.
+Change a paragraph, save and check the browser. Inspect the Diff, Stage and Commit. Then choose **Git → Push**. Refresh the repository in GitHub and make sure the new change arrived too.
 
 After checking the upload, use the editor to restore the paragraph to your chosen wording before the experiment. Save, Stage and Commit, then Push. Check in GitHub that the restored version is also in the history. This lets us continue to the next lesson with the same content and styling, after practising saving and uploading changes.
 
@@ -254,7 +255,7 @@ After checking the upload, use the editor to restore the paragraph to your chose
 
 After uploading your work from the first computer, sign in to the same GitHub account on the other computer. **Clone** downloads the repository and its history into a local folder; do not create a new project there.
 
-- In VS Code: choose **View → Command Palette → Git: Clone**, paste your private repository address, choose a parent folder such as `WebProjects`, then open the folder created.
+- In Rider, choose **Clone Repository** on the welcome screen, paste the repository URL, select a destination and click **Clone**. Open the Solution file.
 - In Visual Studio: on the start screen, choose **Clone a repository**, paste the address, choose a save location and click **Clone**. Open the solution file in the repository.
 
 Install the development tools from your setup guide on this computer too. Afterwards, open the same copy and Pull each session; you do not need another Clone.
@@ -263,7 +264,7 @@ Install the development tools from your setup guide on this computer too. Afterw
 
 ## Your work routine from the next lesson onwards
 
-- At the start of a session, once your previous work is committed: open the correct repository and **Pull**. In VS Code: **Source Control → … → Pull**; in Visual Studio: **Git → Pull**.
+- At the start of a session, once your previous work is committed: open the correct repository and **Git → Pull**.
 - After a meaningful change: save, run, inspect the Diff, Stage and Commit with a clear message describing what changed.
 - At the end: Push and check in GitHub that the change arrived, even if you always work on the same laptop.
 - If you see a conflict or synchronisation error, ask the teacher without deleting work or using Force Push.
@@ -280,7 +281,7 @@ The teacher will look at your ongoing effort throughout the year and the clarity
 ## Understanding check
 
 {: .box-note}
-Before moving to the next lesson, check that the website's content and styling are back to your chosen state from the start of the lesson, that `.gitignore` is saved in the repository, and that there are no pending changes in Source Control or Git Changes. History remains and shows the experiments and their restoration.
+Before moving to the next lesson, check that the website's content and styling are back to your chosen state from the start of the lesson, that `.gitignore` is saved in the repository, and that there are no pending changes in the **Commit** window in Rider or **Git Changes** in Visual Studio. History remains and shows the experiments and their restoration.
 
 Show a version saved on your computer and the same version in GitHub. Explain the difference between Save, Commit and Push, and which action restored the heading after the experiment.
 

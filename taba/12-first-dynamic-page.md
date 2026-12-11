@@ -36,16 +36,49 @@ companion_previous: 2307d2e1aa18db15dd9675c618ace510fe87528c
 
 {: .box-note}
 בקטעי הקוד החליפו את `YourProject` בקידומת מרחב השמות של הפרויקט שלכם. תמצאו אותה לפני `.Pages` בשורת `namespace` שבקובץ `Pages/Index.cshtml.cs`.
+## מה מכין המודל ומה מציג הדף?
 
-## מחברים ידע שכבר יש לנו
+בשיעור הקודם `GuideModel` הכין מאמר אחד. הפעם נרצה להציג ברכה ורשימת שמות. נתחיל ב־`DiscoverModel` ונכין בו שתי תכונות שהדף יוכל לקרוא.
 
-`OnGet` רצה כשהדפדפן מבקש את הדף. היא מכינה Greeting ורשימת שמות. `List<string>` היא אוסף של מחרוזות, ו־`foreach` עוברת על המחרוזות בזו אחר זו. עקבו אחר שם אחד: מצאו אותו ברשימה ב־C# ובשורה שנוצרה בדף.
+בכל פעם שהדפדפן מבקש את `/Discover`, הפעולה `OnGet` מציבה ברכה ב־`Greeting` ויוצרת ב־`Names` רשימה חדשה של מחרוזות (`List<string>`). הרשימה נמצאת בזיכרון ונוצרת מחדש מהקוד בכל בקשה.
 
 ## השינויים בקוד
 
+### יוצרים דף Razor בשם `Discover`
+
+בתיקייה `Pages` צרו **דף Razor אחד**. ב־**Visual Studio** לחצו לחיצה ימנית על `Pages` ובחרו **Add → Razor Page… → Razor Page - Empty**, תנו לדף את השם `Discover.cshtml` ולחצו **Add**. ב־**Rider** בחרו **Add → Razor Page** עם קובץ C# נלווה והזינו `Discover`.
+
+בדקו שבתיקייה `Pages` נוצרו **שני קבצים** באותה פעולה, `Discover.cshtml` ו־`Discover.cshtml.cs`. אם רואים רק את הראשון, לחצו על החץ לידו כדי לחשוף את קובץ ה־C#.
+
+### `Pages/Discover.cshtml.cs`
+
+החליפו את כל תוכן הקובץ בקוד הבא, התאימו את `YourProject` בשורת `namespace` ושמרו.
+
+````csharp
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace YourProject.Pages;
+
+/// <summary>דוגמה ראשונה להעברת נתונים מ־C# לדף; אין כאן מסד נתונים.</summary>
+public class DiscoverModel : PageModel
+{
+    public string Greeting { get; private set; } = "";
+    public List<string> Names { get; private set; } = new();
+
+    /// <summary>מכין נתונים לכל בקשת GET.</summary>
+    public void OnGet()
+    {
+        Greeting = "יש לנו חברים חדשים להכיר";
+        Names = new List<string> { "נורי", "תום", "לונה" };
+    }
+}
+````
+
 ### `Pages/Discover.cshtml`
 
-קובץ חדש. צרו את `Pages/Discover.cshtml` והדביקו את התוכן הבא:
+עברו ל־`Discover.cshtml` שנוצר עם המודל. החליפו את כל תוכנו בקוד הבא. בשורת `@model` החליפו את `YourProject` באותו שם שכתבתם בקובץ ה־C#.
+
+נסו להקליד את הכותרת בעצמכם. אחרי שכתבתם את השורות שמעליה, הקלידו `<h1>@Model.` ועצרו אחרי הנקודה. אילו שתי תכונות מהקובץ ששמרתם אתם מזהים בהשלמה האוטומטית? בחרו ב־`Greeting`, סגרו את הכותרת ב־`</h1>` והשלימו את הדף לפי הדוגמה.
 
 ````cshtml
 @page
@@ -69,29 +102,7 @@ else
 }
 ````
 
-### `Pages/Discover.cshtml.cs`
-
-קובץ חדש. צרו את `Pages/Discover.cshtml.cs` והדביקו את התוכן הבא:
-
-````csharp
-using Microsoft.AspNetCore.Mvc.RazorPages;
-
-namespace YourProject.Pages;
-
-/// <summary>דוגמה ראשונה להעברת נתונים מ־C# לדף; אין כאן מסד נתונים.</summary>
-public class DiscoverModel : PageModel
-{
-    public string Greeting { get; private set; } = "";
-    public List<string> Names { get; private set; } = new();
-
-    /// <summary>מכין נתונים לכל בקשת GET.</summary>
-    public void OnGet()
-    {
-        Greeting = "יש לנו חברים חדשים להכיר";
-        Names = new List<string> { "נורי", "תום", "לונה" };
-    }
-}
-````
+שימו לב לאות הראשונה. `@model` באות קטנה קובע שהדף עובד עם `DiscoverModel`. דרך `Model` באות גדולה קוראים את הערכים שהכינה `OnGet`. אם `Names` ריקה, מוצגת הודעה. אחרת `foreach` יוצרת פריט `<li>` לכל שם.
 
 ### `Pages/Shared/_Layout.cshtml`
 
@@ -111,13 +122,13 @@ public class DiscoverModel : PageModel
 
 ## מריצים ובודקים
 
-1. ב־/Discover מופיעים שלושת השמות.
-2. הוסיפו שם ברשימה: מופיעה שורה נוספת בלי להעתיק li.
-3. רוקנו זמנית את הרשימה וראו את הודעת המצב הריק. החזירו את הנתונים.
+1. לחצו על **מגלים** בתפריט. בדקו שהברכה מופיעה בכותרת ושהשם השני ב־`Names` מופיע בשורה השנייה ברשימה.
+2. הוסיפו שם ל־`Names` בתוך `OnGet` ב־`Discover.cshtml.cs`. שמרו, הריצו שוב ופתחו את `/Discover`. כמה שורות נוספו בלי ששיניתם את ה־HTML?
+3. מחקו זמנית את כל השמות מתוך הסוגריים המסולסלים, כך שיישאר `Names = new List<string> { };`. הריצו שוב ובדקו שמופיעה ההודעה במקום הרשימה. החזירו את השמות.
 
 ## משימה אישית ובדיקת הבנה
 
-הוסיפו שם והסבירו כמה פעמים גוף הלולאה פועל. הסבירו מדוע שינוי ברשימה זו אינו טופס לשמירת מידע.
+כשהוספתם שם, כמה פעמים רץ גוף הלולאה? וכשהרשימה הייתה ריקה, איזו שורה בקוד קבעה מה יוצג במקומה? הסבירו מאיפה מגיעים השמות בכל רענון של הדף.
 
 {: .box-success}
 בסיום שינוי משמעותי: בדקו את ה־diff, בצעו Stage, כתבו הודעת commit שמתארת מה שיניתם, ובצעו Push. ודאו ב־GitHub שהשינוי הגיע. נדרשים לפחות 50 commits משמעותיים לאורך השנה, גם למי שעובד תמיד באותו מחשב נייד.

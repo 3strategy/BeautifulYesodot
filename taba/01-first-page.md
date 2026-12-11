@@ -17,13 +17,16 @@ menu_set: taba
 ---
 
 {: .box-note}
-ניצור דף עם כותרות, פסקאות, תמונה, קישור ורשימה, ונעצב אותו באמצעות CSS. נעבוד בקובץ HTML רגיל ונפתח אותו בדפדפן, לפני יצירת פרויקט ב־Visual Studio או ב־VS Code.
+ניצור דף עם כותרות, פסקאות, תמונה, קישור ורשימה, ונעצב אותו באמצעות CSS. נעבוד בקובץ HTML רגיל ונפתח אותו בדפדפן, לפני שניצור פרויקט בשיעור הבא.
 
 <!-- lesson-back:start -->
 [הפרק הקודם: מפת הדרך: האתר שלי]({{ '/taba/00-student-roadmap/' | relative_url }}){: data-sequence-nav="prev"} · [הפרק הבא: 02 — סביבת הפיתוח: מריצים ומשנים אתר]({{ '/taba/02-development-environment/' | relative_url }}){: data-sequence-nav="next"}
 
 במסך מגע אפשר להחליק ימינה לפרק הבא ושמאלה לפרק הקודם.
 <!-- lesson-back:end -->
+
+{: .box-note}
+היום מספיק עורך טקסט פשוט. **לקראת שיעור 2** התקינו ב־Windows את [Visual Studio]({{ '/taba/02-setup-visual-studio/' | relative_url }}), וב־Mac את [JetBrains Rider ואת ‎.NET 10 SDK]({{ '/taba/02-setup-rider/' | relative_url }}).
 
 <!--
 [קוד השלב](https://github.com/3strategy/razortaba/tree/d73b40cf58979e57680e965fcd86ad9b62590593) · [השינוי מהשלב הקודם](https://github.com/3strategy/razortaba/compare/f4c81264dc3b00dc56e2d424bef1183b8bc79dab...d73b40cf58979e57680e965fcd86ad9b62590593)
@@ -96,7 +99,9 @@ p {
 
 ## 1. יוצרים קובץ אמיתי
 
-ב־Windows פתחו Notepad ושמרו בתוך התיקייה `first-page` בשם `index.html` בקידוד UTF-8, עם סוג קובץ All files. ודאו שלא נוצר `index.html.txt`. ב־macOS אפשר להשתמש ב־VS Code כעורך טקסט פשוט.
+ב־Windows פתחו Notepad ושמרו בתוך התיקייה `first-page` בשם `index.html` בקידוד UTF-8, עם סוג קובץ All files. ודאו שלא נוצר `index.html.txt`.
+
+ב־Mac פתחו את **TextEdit**, בחרו **File → New** ואז **Format → Make Plain Text**. שמרו בתיקייה `first-page` בשם `index.html`. אם מופיעה שאלה על הסיומת, בחרו **Use .html**.
 
 ## 2. מכינים תמונה ופותחים בדפדפן
 

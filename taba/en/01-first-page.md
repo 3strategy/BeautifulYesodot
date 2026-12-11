@@ -18,7 +18,7 @@ companion_previous: f4c81264dc3b00dc56e2d424bef1183b8bc79dab
 ---
 
 {: .box-note}
-We will create a page with headings, paragraphs, an image, a link and a list, and style it with CSS. We will work in an ordinary HTML file and open it in the browser before creating a project in Visual Studio or VS Code.
+We will create a page with headings, paragraphs, an image, a link and a list, and style it with CSS. We will work in an ordinary HTML file and open it in the browser before creating a project in the next lesson.
 
 <style>
 main {
@@ -32,6 +32,9 @@ main {
 
 On a touchscreen, swipe right for the next lesson and left for the previous lesson.
 <!-- lesson-back:end -->
+
+{: .box-note}
+Today you only need a plain text editor. **Before lesson 2**, install [Visual Studio]({{ '/taba/en/02-setup-visual-studio/' | relative_url }}) on Windows or [JetBrains Rider and the .NET 10 SDK]({{ '/taba/en/02-setup-rider/' | relative_url }}) on Mac.
 
 <!--
 [קוד השלב](https://github.com/3strategy/razortaba/tree/d73b40cf58979e57680e965fcd86ad9b62590593) · [השינוי מהשלב הקודם](https://github.com/3strategy/razortaba/compare/f4c81264dc3b00dc56e2d424bef1183b8bc79dab...d73b40cf58979e57680e965fcd86ad9b62590593)
@@ -104,7 +107,9 @@ Open File Explorer in Windows or Finder in macOS. Inside **Documents**, create a
 
 ## 1. Create an actual HTML file
 
-In Windows, open Notepad and save the file in `first-page` as `index.html`, using UTF-8 encoding and the All files file type. Make sure it was not saved as `index.html.txt`. In macOS, you can use VS Code as a simple text editor.
+In Windows, open Notepad and save the file in `first-page` as `index.html`, using UTF-8 encoding and the All files file type. Make sure it was not saved as `index.html.txt`.
+
+On a Mac, open **TextEdit**, choose **File → New**, then **Format → Make Plain Text**. Save as `index.html` in `first-page`. If asked which extension to use, choose **Use .html**.
 
 ## 2. Prepare an image and open the page in the browser
 

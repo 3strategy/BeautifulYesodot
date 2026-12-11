@@ -31,7 +31,7 @@ companion_previous: 29e43eb541435c0b2bed9bd14841af47bc246b4f
 
 ## אותו דפוס, כלל עסקי נוסף
 
-צרו את דפי Keepers לפי הקוד. נסו תחילה לזהות בעצמכם מה דומה לדפי Animals. לפני מחיקה שואלים אם קיימת חיה שמפנה למטפל. אם כן, מציגים הסבר ומשאירים את הנתונים. גם המסד מגן על הקשר באמצעות Restrict.
+לפני שתתחילו, חפשו מה דומה בין דפי `Keepers` לדפי `Animals`. לפני מחיקה שואלים אם קיימת חיה שמפנה למטפל. אם כן, מציגים הסבר ומשאירים את הנתונים. גם המסד מגן על הקשר באמצעות Restrict.
 
 הוסיפו מטפל משלכם ובחרו בו בטופס החיה. בדקו שהשם החדש מופיע ברשימת החיות.
 
@@ -40,27 +40,13 @@ companion_previous: 29e43eb541435c0b2bed9bd14841af47bc246b4f
 {: .box-note}
 בקטעי הקוד החליפו את `YourProject` בקידומת מרחב השמות של הפרויקט שלכם. תמצאו אותה לפני `.Pages` בשורת `namespace` שבקובץ `Pages/Index.cshtml.cs`.
 
-### `Pages/Keepers/Create.cshtml`
+### יוצרים דפי Razor בתיקייה `Pages/Keepers`
 
-קובץ חדש. צרו את `Pages/Keepers/Create.cshtml` והדביקו את התוכן הבא:
-
-````cshtml
-@page
-@model YourProject.Pages.Keepers.CreateModel
-@{ ViewData["Title"] = "הוספת מטפל"; }
-<h1>הוספת מטפל</h1>
-<form method="post" class="card p-4 col-lg-7">
-    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
-    <label asp-for="Keeper.Name" class="form-label"></label>
-    <input asp-for="Keeper.Name" class="form-control mb-3" />
-    <button class="btn btn-primary">שמירה</button>
-    <a asp-page="Index">ביטול</a>
-</form>
-````
+לחצו לחיצה ימנית על `Pages` וצרו בתוכה תיקייה בשם `Keepers`. ב־Visual Studio בחרו **Add → New Folder**. בתיקייה `Keepers` צרו **Razor Page** נפרד לכל אחד מהשמות `Create`, `Delete`, `Edit` ו־`Index` [כמו בשיעור 8]({{ '/taba/08-pages-and-forms/' | relative_url }}#razor-page). לכל דף נוצרים יחד `.cshtml` ו־`.cshtml.cs`. התחילו בעריכת קובץ ה־C#.
 
 ### `Pages/Keepers/Create.cshtml.cs`
 
-קובץ חדש. צרו את `Pages/Keepers/Create.cshtml.cs` והדביקו את התוכן הבא:
+החליפו את תוכן הקובץ שנוצר בקוד הבא ושמרו.
 
 ````csharp
 using Microsoft.AspNetCore.Mvc;
@@ -87,25 +73,27 @@ public class CreateModel(AppDbContext db) : PageModel
 }
 ````
 
-### `Pages/Keepers/Delete.cshtml`
+### `Pages/Keepers/Create.cshtml`
 
-קובץ חדש. צרו את `Pages/Keepers/Delete.cshtml` והדביקו את התוכן הבא:
+עברו לקובץ התצוגה של אותו דף והחליפו את תוכנו בקוד הבא.
 
 ````cshtml
-@page "{id:int}"
-@model YourProject.Pages.Keepers.DeleteModel
-@{ ViewData["Title"] = "מחיקת מטפל"; }
-<h1>למחוק את @Model.Keeper.Name?</h1>
-<div asp-validation-summary="All" class="text-danger" role="alert"></div>
-<form method="post">
-    <button class="btn btn-danger">אישור מחיקה</button>
-    <a class="btn btn-outline-secondary" asp-page="Index">ביטול</a>
+@page
+@model YourProject.Pages.Keepers.CreateModel
+@{ ViewData["Title"] = "הוספת מטפל"; }
+<h1>הוספת מטפל</h1>
+<form method="post" class="card p-4 col-lg-7">
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    <label asp-for="Keeper.Name" class="form-label"></label>
+    <input asp-for="Keeper.Name" class="form-control mb-3" />
+    <button class="btn btn-primary">שמירה</button>
+    <a asp-page="Index">ביטול</a>
 </form>
 ````
 
 ### `Pages/Keepers/Delete.cshtml.cs`
 
-קובץ חדש. צרו את `Pages/Keepers/Delete.cshtml.cs` והדביקו את התוכן הבא:
+החליפו את תוכן הקובץ שנוצר בקוד הבא ושמרו.
 
 ````csharp
 using Microsoft.AspNetCore.Mvc;
@@ -150,27 +138,25 @@ public class DeleteModel(AppDbContext db) : PageModel
 }
 ````
 
-### `Pages/Keepers/Edit.cshtml`
+### `Pages/Keepers/Delete.cshtml`
 
-קובץ חדש. צרו את `Pages/Keepers/Edit.cshtml` והדביקו את התוכן הבא:
+עברו לקובץ התצוגה של אותו דף והחליפו את תוכנו בקוד הבא.
 
 ````cshtml
 @page "{id:int}"
-@model YourProject.Pages.Keepers.EditModel
-@{ ViewData["Title"] = "עריכת מטפל"; }
-<h1>עריכת מטפל</h1>
-<form method="post" class="card p-4 col-lg-7">
-    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
-    <label asp-for="Keeper.Name" class="form-label"></label>
-    <input asp-for="Keeper.Name" class="form-control mb-3" />
-    <button class="btn btn-primary">שמירה</button>
-    <a asp-page="Index">ביטול</a>
+@model YourProject.Pages.Keepers.DeleteModel
+@{ ViewData["Title"] = "מחיקת מטפל"; }
+<h1>למחוק את @Model.Keeper.Name?</h1>
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+<form method="post">
+    <button class="btn btn-danger">אישור מחיקה</button>
+    <a class="btn btn-outline-secondary" asp-page="Index">ביטול</a>
 </form>
 ````
 
 ### `Pages/Keepers/Edit.cshtml.cs`
 
-קובץ חדש. צרו את `Pages/Keepers/Edit.cshtml.cs` והדביקו את התוכן הבא:
+החליפו את תוכן הקובץ שנוצר בקוד הבא ושמרו.
 
 ````csharp
 using Microsoft.AspNetCore.Mvc;
@@ -205,9 +191,47 @@ public class EditModel(AppDbContext db) : PageModel
 }
 ````
 
+### `Pages/Keepers/Edit.cshtml`
+
+עברו לקובץ התצוגה של אותו דף והחליפו את תוכנו בקוד הבא.
+
+````cshtml
+@page "{id:int}"
+@model YourProject.Pages.Keepers.EditModel
+@{ ViewData["Title"] = "עריכת מטפל"; }
+<h1>עריכת מטפל</h1>
+<form method="post" class="card p-4 col-lg-7">
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    <label asp-for="Keeper.Name" class="form-label"></label>
+    <input asp-for="Keeper.Name" class="form-control mb-3" />
+    <button class="btn btn-primary">שמירה</button>
+    <a asp-page="Index">ביטול</a>
+</form>
+````
+
+### `Pages/Keepers/Index.cshtml.cs`
+
+החליפו את תוכן הקובץ שנוצר בקוד הבא ושמרו.
+
+````csharp
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using YourProject.Data;
+using YourProject.Models;
+
+namespace YourProject.Pages.Keepers;
+
+/// <summary>רשימת המטפלים העסקיים.</summary>
+public class IndexModel(AppDbContext db) : PageModel
+{
+    public List<Keeper> Keepers { get; private set; } = new();
+    public async Task OnGetAsync() => Keepers = await db.Keepers.AsNoTracking().OrderBy(k => k.Name).ToListAsync();
+}
+````
+
 ### `Pages/Keepers/Index.cshtml`
 
-קובץ חדש. צרו את `Pages/Keepers/Index.cshtml` והדביקו את התוכן הבא:
+עברו לקובץ התצוגה של אותו דף והחליפו את תוכנו בקוד הבא.
 
 ````cshtml
 @page
@@ -225,26 +249,6 @@ public class EditModel(AppDbContext db) : PageModel
     </li>
 }
 </ul>
-````
-
-### `Pages/Keepers/Index.cshtml.cs`
-
-קובץ חדש. צרו את `Pages/Keepers/Index.cshtml.cs` והדביקו את התוכן הבא:
-
-````csharp
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
-using YourProject.Data;
-using YourProject.Models;
-
-namespace YourProject.Pages.Keepers;
-
-/// <summary>רשימת המטפלים העסקיים.</summary>
-public class IndexModel(AppDbContext db) : PageModel
-{
-    public List<Keeper> Keepers { get; private set; } = new();
-    public async Task OnGetAsync() => Keepers = await db.Keepers.AsNoTracking().OrderBy(k => k.Name).ToListAsync();
-}
 ````
 
 ### `Pages/Shared/_Layout.cshtml`

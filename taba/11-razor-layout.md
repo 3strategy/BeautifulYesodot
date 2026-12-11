@@ -46,7 +46,7 @@ Mermaid היא ספרייה מוכנה שמציירת תרשימים בדפדפ�
 1. הורידו את <a href="{{ '/assets/downloads/taba/mermaid-11.17.2.zip' | relative_url }}" download>קובצי Mermaid לשיעור — גרסה 11.17.2 (ZIP)</a>.
 2. חלצו את קובץ ה־ZIP: ב־Windows לחצו עליו בכפתור הימני ובחרו **Extract All / חלץ הכול**; ב־macOS לחצו עליו פעמיים. בתוך התיקייה שחולצה תמצאו תיקייה בשם `mermaid`.
 
-ב־**VS Code** אפשר לגרור את התיקייה `mermaid` שחילצתם ישירות אל `lib` שבתוך `wwwroot` בעץ הקבצים. ב־macOS אפשר גם להעתיק ולהדביק ב־Finder בעזרת **⌘C** ו־**⌘V**.
+ב־**Mac** פתחו ב־Finder את התיקייה שחילצתם. סמנו את התיקייה הפנימית `mermaid` ולחצו **⌘C**. בתיקיית הפרויקט שמכילה את `Program.cs` פתחו את `wwwroot` ואז את `lib` ולחצו **⌘V**. חזרו ל־Rider ובדקו את המבנה שמופיע מתחת לצילומים.
 
 **העתקה דרך Visual Studio**
 
@@ -87,94 +87,11 @@ dotnet add package HtmlSanitizer --version 9.2.1039
 
 ## השינויים בקוד
 
-### `Pages/Shared/_Layout.cshtml`
-
-בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
-
-````diff
-                         <li class="nav-item">
-                             <a class="nav-link text-dark" asp-area="" asp-page="/Contact">קשר</a>
-                         </li>
-+                        <li class="nav-item">
-+                            <a class="nav-link text-dark" asp-area="" asp-page="/Guide">מדריך</a>
-+                        </li>
-                     </ul>
-                 </div>
-             </div>
- ⁞
-
-     <script src="~/lib/jquery/dist/jquery.min.js"></script>
-     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-+    <script src="~/lib/mermaid/mermaid.min.js"></script>
-+    <script src="~/js/markdown.js" defer></script>
-     <script src="~/js/site.js" asp-append-version="true"></script>
-
-     @await RenderSectionAsync("Scripts", required: false)
-````
-
-### יוצרים את דף המדריך
-
-ב־**Visual Studio** לחצו לחיצה ימנית על `Pages` ובחרו **Add → Razor Page…**. בחרו **Razor Page - Empty** כמו ב[שיעור 8]({{ '/taba/08-pages-and-forms/' | relative_url }}), תנו לדף את השם `Guide.cshtml` ולחצו **Add**. הרחיבו את החץ ליד `Guide.cshtml` ותראו גם את `Guide.cshtml.cs`. שני הקבצים מוכנים לעריכה.
-
-<details markdown="1"><summary>יוצרים את הדף ידנית? כך מתחילים את שני הקבצים</summary>
-
-בתיקייה `Pages` צרו קובץ בשם `Guide.cshtml` וכתבו בו את שתי השורות הבאות.
-
-````cshtml
-@page
-@model GuideModel
-````
-
-באותה תיקייה צרו קובץ ריק בשם `Guide.cshtml.cs`. את הקוד המלא נוסיף בהמשך.
-
-</details>
-
-### `Pages/Guide.cshtml`
-
-השאירו את השורות `@page` ו־`@model` בראש הקובץ. הדביקו את הקטע הבא מיד אחריהן במקום כל מה שמופיע מתחתיהן.
-
-````cshtml
-@{
-    ViewData["Title"] = "מדריך הטיפול";
-}
-<article class="markdown-content card p-4 p-md-5">
-    @* מציגים רק את התוצאה שעברה ניקוי ב־MarkdownRenderer. *@
-    @Html.Raw(Model.ArticleHtml)
-</article>
-````
-
-### `Pages/Guide.cshtml.cs`
-
-השורה `@model` בדף מחברת אותו למחלקה `GuideModel` שבקובץ הזה. כשהדפדפן מבקש את `/Guide`, הפעולה `OnGet` קוראת את המאמר מתוך `Content/care.md` ומכינה אותו להצגה.
+### `Services/MarkdownRenderer.cs`
 
 פתחו את `Pages/Index.cshtml.cs` ובדקו מה כתוב בין `namespace` ל־`.Pages`. בדוגמה שלנו זה `GuysRazor1`.
 
-החליפו את **כל התוכן של `Pages/Guide.cshtml.cs`** בקוד הבא. בשתי השורות המסומנות בהערה החליפו רק את `GuysRazor1` בשם שמצאתם. את `MarkdownRenderer` נוסיף בצעד הבא.
-
-````csharp
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using GuysRazor1.Services;  // Use your project name here
-
-namespace GuysRazor1.Pages  // Use the same name here
-{
-    /// <summary>טוען מאמר מקובץ ידוע. כתובת הבקשה אינה בוחרת נתיב במחשב.</summary>
-    public class GuideModel(IWebHostEnvironment environment, MarkdownRenderer renderer) : PageModel
-    {
-        public string ArticleHtml { get; private set; } = "";
-
-        /// <summary>מכין את התוכן כאשר הדפדפן מבקש את הדף.</summary>
-        public void OnGet()
-        {
-            string path = Path.Combine(environment.ContentRootPath, "Content", "care.md");
-            ArticleHtml = renderer.Render(System.IO.File.ReadAllText(path));
-        }
-    }
-}
-````
-
-### `Services/MarkdownRenderer.cs`
-
-צרו את התיקייה `Services` לצד `Pages` ו־`Content` אם היא עדיין חסרה. בתוכה צרו את `MarkdownRenderer.cs` והדביקו בו את הקוד הבא. במקום `YourProject` כתבו את אותו שם שהשתמשתם בו ב־`Guide.cshtml.cs`, למשל `GuysRazor1`.
+צרו תיקייה בשם `Services` לצד `Pages` ו־`Content` אם היא עדיין חסרה. בתוכה צרו את `MarkdownRenderer.cs` והדביקו בו את הקוד הבא. בשורת `namespace` החליפו את `YourProject` בשם שמצאתם.
 
 ````csharp
 using Ganss.Xss;
@@ -210,7 +127,7 @@ public class MarkdownRenderer
 
 ### `Program.cs`
 
-מיד אחרי `builder.Services.AddRazorPages();` הוסיפו את השורה המסומנת ב־`+`, בלי הסימן עצמו. החליפו גם כאן את `YourProject` באותו שם שבחרתם בשורת ה־`namespace` של `MarkdownRenderer.cs`.
+נרשום את `MarkdownRenderer` כדי שהאתר יוכל לספק אותו למודל של דף המדריך. מיד אחרי `builder.Services.AddRazorPages();` הוסיפו את השורה המסומנת ב־`+`, בלי הסימן עצמו. החליפו גם כאן את `YourProject` באותו שם שבחרתם בשורת ה־`namespace` של `MarkdownRenderer.cs`.
 
 ````diff
 
@@ -220,6 +137,69 @@ public class MarkdownRenderer
 
  var app = builder.Build();
 
+````
+
+### יוצרים את דף המדריך
+
+צרו ב־`Pages` דף **Razor Page** בשם `Guide`. בחרו דרך אחת לפי העורך שלכם.
+
+<details markdown="1"><summary>Visual Studio — Add → Razor Page…</summary>
+
+1. ב־**Solution Explorer** לחצו לחיצה ימנית על `Pages` ובחרו **Add → Razor Page…**.
+2. בחלון **Add New Scaffolded Item** בחרו **Razor Pages → Razor Page - Empty** ולחצו **Add**.
+3. בחלון **Add New Item** בחרו **Razor Page - Empty**, הזינו `Guide.cshtml` ולחצו **Add**. ב[צילומים משיעור 8]({{ '/taba/08-pages-and-forms/' | relative_url }}#razor-page) מוצג אותו תהליך עם השם `Contact`.
+
+</details>
+
+<details markdown="1"><summary>Rider — Add → Razor Page</summary>
+
+בחלון **Solution** לחצו לחיצה ימנית על `Pages` ובחרו **Add → Razor Page**. הזינו `Guide` ואשרו. אם מוצגת אפשרות ליצירת **PageModel** / **Code-behind**, השאירו אותה מסומנת.
+
+</details>
+
+בדקו שבתיקייה `Pages` נוצרו **שני קבצים** באותה פעולה, `Guide.cshtml` ו־`Guide.cshtml.cs`. אם רואים רק את הראשון, לחצו על החץ לידו כדי לחשוף את קובץ ה־C#. פתחו קודם את `Guide.cshtml.cs`.
+
+### `Pages/Guide.cshtml.cs`
+
+קודם נכין את המאמר ב־C#. כשהדפדפן מבקש את `/Guide`, הפעולה `OnGet` קוראת את `Content/care.md`. הרכיב `MarkdownRenderer` ממיר את הטקסט ל־HTML ומנקה אותו. המודל שומר את התוצאה בתכונה `ArticleHtml` כדי שהדף יוכל להציג אותה.
+
+החליפו את **כל התוכן של `Guide.cshtml.cs`** בקוד הבא. בשתי השורות המסומנות בהערה החליפו את `GuysRazor1` בשם שבו השתמשתם ב־`MarkdownRenderer.cs`. שמרו את הקובץ.
+
+````csharp
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using GuysRazor1.Services;  // Use your project name here
+
+namespace GuysRazor1.Pages  // Use the same name here
+{
+    /// <summary>טוען מאמר מקובץ ידוע. כתובת הבקשה אינה בוחרת נתיב במחשב.</summary>
+    public class GuideModel(IWebHostEnvironment environment, MarkdownRenderer renderer) : PageModel
+    {
+        public string ArticleHtml { get; private set; } = "";
+
+        /// <summary>מכין את התוכן כאשר הדפדפן מבקש את הדף.</summary>
+        public void OnGet()
+        {
+            string path = Path.Combine(environment.ContentRootPath, "Content", "care.md");
+            ArticleHtml = renderer.Render(System.IO.File.ReadAllText(path));
+        }
+    }
+}
+````
+
+### `Pages/Guide.cshtml`
+
+השאירו בראש הקובץ את `@page` ואת `@model`. השורה `@model` קובעת שהמודל של הדף הוא `GuideModel`. החליפו את מה שמתחת לשתי השורות בקטע הבא.
+
+נסו להקליד את השורה האחרונה בתוך `<article>` בעצמכם. עצרו אחרי הנקודה ב־`@Html.Raw(Model.` וחפשו בהשלמה האוטומטית את `ArticleHtml` שהגדרתם זה עתה. השלימו את השורה כמו בדוגמה.
+
+````cshtml
+@{
+    ViewData["Title"] = "מדריך הטיפול";
+}
+<article class="markdown-content card p-4 p-md-5">
+    @* מציגים רק את התוצאה שעברה ניקוי ב־MarkdownRenderer. *@
+    @Html.Raw(Model.ArticleHtml)
+</article>
 ````
 
 ### `wwwroot/js/markdown.js`
@@ -269,6 +249,31 @@ document.addEventListener("DOMContentLoaded", async () => {
 +pre { direction: ltr; text-align: left; background: #eef1e9; padding: 1rem; overflow: auto; }
 +.mermaid-diagram { overflow-x: auto; text-align: center; margin-block: 1.5rem; }
 +.mermaid-diagram svg { max-width: 100%; height: auto; }
+````
+
+### `Pages/Shared/_Layout.cshtml`
+
+בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
+
+````diff
+                         <li class="nav-item">
+                             <a class="nav-link text-dark" asp-area="" asp-page="/Contact">קשר</a>
+                         </li>
++                        <li class="nav-item">
++                            <a class="nav-link text-dark" asp-area="" asp-page="/Guide">מדריך</a>
++                        </li>
+                     </ul>
+                 </div>
+             </div>
+ ⁞
+
+     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
++    <script src="~/lib/mermaid/mermaid.min.js"></script>
++    <script src="~/js/markdown.js" defer></script>
+     <script src="~/js/site.js" asp-append-version="true"></script>
+
+     @await RenderSectionAsync("Scripts", required: false)
 ````
 
 ### קובץ ה־`.csproj` שלכם

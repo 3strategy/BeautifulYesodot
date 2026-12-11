@@ -37,7 +37,7 @@ companion_previous: fd6683d2c183607a7a808b053c0887256179d66e
 {: .box-note}
 מכאן ממשיכים לעבוד באותו אתר שרשמתם ב[שיעור 6]({{ '/taba/06-git-github/' | relative_url }}). ודאו שהמורה אישר גישה למאגר האישי שלכם (`FirstNameLastNameRazor`). אם חסר רישום או שיתוף, השלימו אותו עם המורה לפני שתוסיפו את הדף.
 
-בתחילת כל מפגש ודאו שהעבודה הקודמת שמורה ב־Commit ושאין שינויים ממתינים ב־**Git Changes** או ב־**Source Control**. בצעו **Pull**. אם יש התנגשות, פנו למורה בלי למחוק עבודה ובלי לבצע Force Push.
+בתחילת כל מפגש ודאו שהעבודה הקודמת שמורה ב־Commit ושאין שינויים ממתינים בחלון **Commit** ב־Rider או ב־**Git Changes** ב־Visual Studio. בצעו **Pull**. אם יש התנגשות, פנו למורה בלי למחוק עבודה ובלי לבצע Force Push.
 
 ## דף נוסף, אותו אתר
 
@@ -45,9 +45,10 @@ companion_previous: fd6683d2c183607a7a808b053c0887256179d66e
 
 ## השינויים בקוד
 
-### `Pages/Contact.cshtml`
+### יוצרים דף Razor בשם `Contact`
+{: #razor-page}
 
-בתיקייה `Pages` צרו קובץ בשם `Contact.cshtml`. אם אתם עובדים ב־Visual Studio, אפשר ליצור אותו בעזרת התבנית שבמדריך הבא.
+צרו **דף Razor אחד** בתיקייה `Pages`. התבנית יוצרת יחד את הדף ואת קובץ ה־C# שלו. בחרו רק את המסלול של העורך שלכם.
 
 <details markdown="1"><summary>איך יוצרים את הדף ב־Visual Studio?</summary>
 
@@ -63,14 +64,21 @@ companion_previous: fd6683d2c183607a7a808b053c0887256179d66e
 
 [![בחירת התבנית הריקה והקלדת Contact.cshtml בשדה Name]({{ '/assets/img/taba/visual-studio-contact-page-name.png' | relative_url }})]({{ '/assets/img/taba/visual-studio-contact-page-name.png' | relative_url }})
 
-ייתכן שמתחת ל־`Contact.cshtml` יופיע גם `Contact.cshtml.cs`. זהו קובץ ה־C# של הדף. אפשר להשאיר אותו כפי שנוצר. בשלב הזה עורכים רק את `Contact.cshtml`.
+</details>
+
+<details markdown="1"><summary>Rider — Add → Razor Page</summary>
+
+בחלון **Solution** לחצו לחיצה ימנית על `Pages` ובחרו **Add → Razor Page**. הזינו `Contact` ואשרו. אם מוצגת אפשרות ליצירת **PageModel** / **Code-behind**, השאירו אותה מסומנת.
 
 </details>
 
-פתחו את `Pages/Contact.cshtml` והחליפו את כל תוכנו בקוד הבא. הקוד כבר כולל את השורה `@page`.
+בדקו שבתיקייה `Pages` נוצרו **שני קבצים** באותה פעולה, `Contact.cshtml` ו־`Contact.cshtml.cs`. אם רואים רק את הראשון, לחצו על החץ לידו כדי לחשוף את קובץ ה־C#.
+
+### `Pages/Contact.cshtml`
+
+השאירו את `Contact.cshtml.cs` כפי שנוצר. פתחו את `Contact.cshtml`, שמרו את שתי השורות `@page` ו־`@model` והחליפו את כל מה שמתחתיהן בקוד הבא.
 
 ````cshtml
-@page
 @{
     ViewData["Title"] = "נשארים בקשר";
 }

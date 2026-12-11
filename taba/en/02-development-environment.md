@@ -18,7 +18,7 @@ companion_previous: 3e83e27c126c0aa3f02f2977e8923702213ecd43
 ---
 
 {: .box-note}
-We will create and run a website in Visual Studio, VS Code or Rider, get to know its files and change its content. We will save, run and see the result in the browser.
+We will create a Razor Pages project, explore its files and edit the home page. We will run the site and check the result in the browser.
 
 <style>
 main {
@@ -51,21 +51,16 @@ So far, you have practised HTML tags and CSS rules in an ordinary file, without 
 
 Keep the `first-page` folder as a separate exercise. The new project's home page will start again with a heading, a paragraph and an image; later you will add your own content and styling. We will copy the image later in this lesson and write CSS in a separate file instead of inside `style`.
 
-Open the guide for your development environment. Each guide takes you from creating the project to seeing Welcome in the browser, and you can return to it whenever you want to practise again.
+{: .box-note}
+Open only the guide for your computer. Use **Visual Studio** on **Windows** and **Rider** on **Mac**. Both create the Razor Page and its C# file together when you add a page.
 
-<details markdown="1"><summary>Visual Studio in Windows — create Razor Pages through the interface</summary>
+<details markdown="1"><summary>Windows — install Visual Studio and create a project</summary>
 
 {% include taba/en/setup-visual-studio.md %}
 
 </details>
 
-<details markdown="1"><summary>VS Code in macOS — create Razor Pages in the terminal</summary>
-
-{% include taba/en/setup-vscode.md %}
-
-</details>
-
-<details markdown="1"><summary>Rider in Windows or macOS — create Razor Pages through the interface</summary>
+<details markdown="1"><summary>Mac — install Rider and create a project</summary>
 
 {% include taba/en/setup-rider.md %}
 
@@ -73,7 +68,7 @@ Open the guide for your development environment. Each guide takes you from creat
 
 ### Practise creating another project
 
-1. Stop the first website using Stop or Ctrl+C in the terminal.
+1. Click **Stop** to stop the first website.
 2. Return to your guide and create a second project with another name, such as `RazorPractice2`, in a separate folder alongside the first.
 3. Run it too and check that Welcome appears. Change a heading so you can tell which experiment is open.
 4. Stop it and reopen the first experiment. Check that its files and your change are still there.
@@ -92,16 +87,11 @@ In **Visual Studio**, find your **Solution file** on the start screen. The scree
 
 If the file is missing from the list, click **Open a project or solution** and select the Solution file where you saved your website.
 
-- **VS Code** — Choose **File → Open Folder** and open the folder containing `Program.cs` and the `.csproj` file.
-- **Rider** — Click **Open** and select the Solution file.
+**Rider** — Click **Open** and select the Solution file.
 
 ### 2. Edit your website
 
-Keep the browser beside your editor. In Visual Studio or Rider, run the **http** profile. In VS Code, open a terminal in the folder containing the `.csproj` file and run:
-
-```shell
-dotnet watch --launch-profile http
-```
+Keep the browser beside your editor. In Visual Studio or Rider, run the **http** profile.
 
 Now adapt the home page and shared layout for Hebrew. Paths in these lessons start in the project folder containing the `.csproj` file. To reach `Pages/Index.cshtml` in Visual Studio, expand your project in **Solution Explorer**, expand `Pages` and double-click `Index.cshtml`.
 

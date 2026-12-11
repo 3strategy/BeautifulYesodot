@@ -191,9 +191,13 @@ public class AppUser : IdentityUser
      {
 {% endcode_diff %}
 
+### יוצרים דף Razor בתיקייה `Pages/Account`
+
+בתיקייה `Account` צרו **Razor Page** בשם `Profile` [כמו בשיעור 8]({{ '/taba/08-pages-and-forms/' | relative_url }}#razor-page). פתחו קודם את `Profile.cshtml.cs` שנוצר עם הדף.
+
 ### `Pages/Account/Profile.cshtml.cs`
 
-קובץ חדש. צרו את `Pages/Account/Profile.cshtml.cs` והדביקו את התוכן הבא:
+החליפו את תוכן הקובץ שנוצר בקוד הבא ושמרו.
 
 ````csharp
 using System.ComponentModel.DataAnnotations;
@@ -250,7 +254,7 @@ public class ProfileModel(UserManager<AppUser> users) : PageModel
 
 ### `Pages/Account/Profile.cshtml`
 
-קובץ חדש. צרו את `Pages/Account/Profile.cshtml` והדביקו את התוכן הבא:
+עברו לקובץ התצוגה של אותו דף והחליפו את תוכנו בקוד הבא.
 
 ````cshtml
 @page

@@ -81,12 +81,11 @@ Open the instructions for your editor. If `Content` already exists alongside `Pa
 
 </details>
 
-<details markdown="1"><summary>VS Code — create the folder and file</summary>
+<details markdown="1"><summary>Rider — create the folder and file</summary>
 
-1. Choose **View → Explorer**. Find the folder that directly contains `Program.cs`, `Pages` and `wwwroot`.
-2. Right-click **the folder that contains `Program.cs`**. If you already opened that folder as the root in VS Code and its name is the heading above the file list, right-click the empty space below the files in **Explorer**.
-3. Choose **New Folder…**, type `Content` and press **Enter**.
-4. Right-click `Content` and choose **New File…**. Type `care.md` and press **Enter**.
+1. In **Explorer**, find the project containing `Program.cs` and `Pages`.
+2. Right-click the **project name**. In **Add**, choose the option to create a folder and name it `Content`.
+3. Right-click `Content`. In **Add**, choose the option to create a text file and name it `care.md`, including the extension.
 
 </details>
 
@@ -110,7 +109,7 @@ Check that `Content` is at the same level as `Pages` and that `care.md` is insid
 
 The shared Hebrew article is about learning before adopting an animal. Its questions ask whether we have time for daily care, what the animal needs to eat and who can help when we are away. Its table lists a safe environment and a responsible regular keeper. Keep this example or write the personal article requested below.
 
-Open the `care.md` file you just created. Paste in the example and save with **Ctrl+S**. Start a main heading with `#`, a subheading with `##` and a numbered list with `1.`. Leave a space after each marker. A blank line separates paragraphs, so you can write them without `<div>` tags.
+Open the `care.md` file you just created. Paste in the example and save with **Ctrl+S** (**⌘S** on Mac). Start a main heading with `#`, a subheading with `##` and a numbered list with `1.`. Leave a space after each marker. A blank line separates paragraphs, so you can write them without `<div>` tags.
 
 ````markdown
 # לפני שמאמצים, לומדים
@@ -135,11 +134,11 @@ Open the `care.md` file you just created. Paste in the example and save with **C
 
 ## Preview the article beside the source text
 
-- **Visual Studio** — With `care.md` open, look for **Split preview** in the editor toolbar. If the preview is already beside your text, start checking it. If the option is missing, open the same file in VS Code.
+- **Visual Studio** — With `care.md` open, look for **Split preview** in the editor toolbar. If the preview is already beside your text, start checking it.
 
   ![Split preview button for care.md in Visual Studio]({{ '/assets/img/taba/visual-studio-split-preview.png' | relative_url }})
 
-- **VS Code** — With `care.md` open, press **Ctrl+Shift+P**, type **Markdown: Open Preview to the Side** and press **Enter**.
+- **Rider** — Open `care.md` and click **Editor and Preview** in the editor toolbar to see the article beside its source.
 
 Change a word in the first heading and save. Look for the change in the preview.
 
