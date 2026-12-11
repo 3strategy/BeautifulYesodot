@@ -91,7 +91,22 @@ dotnet add package HtmlSanitizer --version 9.2.1039
 
 פתחו את `Pages/Index.cshtml.cs` ובדקו מה כתוב בין `namespace` ל־`.Pages`. בדוגמה שלנו זה `GuysRazor1`.
 
-צרו תיקייה בשם `Services` לצד `Pages` ו־`Content` אם היא עדיין חסרה. בתוכה צרו את `MarkdownRenderer.cs` והדביקו בו את הקוד הבא. בשורת `namespace` החליפו את `YourProject` בשם שמצאתם.
+אם התיקייה `Services` עדיין חסרה, לחצו לחיצה ימנית על **שם הפרויקט** וצרו אותה **לצד** `Pages` ו־`Content`. ב־Visual Studio בחרו **Add → New Folder**.
+
+כך ייראו שני הקבצים שתוסיפו בשיעור הזה בעץ הפרויקט.
+
+```text
+YourProject/
+├── Content/
+├── Pages/
+├── Services/
+│   └── MarkdownRenderer.cs
+└── wwwroot/
+    └── js/
+        └── markdown.js
+```
+
+בתוך `Services` צרו מחלקת C# בשם `MarkdownRenderer` והחליפו את תוכן הקובץ בקוד הבא. בשורת `namespace` החליפו את `YourProject` בשם שמצאתם.
 
 ````csharp
 using Ganss.Xss;
@@ -204,7 +219,7 @@ namespace GuysRazor1.Pages  // Use the same name here
 
 ### `wwwroot/js/markdown.js`
 
-קובץ חדש. צרו את `wwwroot/js/markdown.js` והדביקו את התוכן הבא:
+פתחו את `wwwroot` ומצאו בתוכה את `js`. אם `js` חסרה, צרו אותה בתוך `wwwroot` לפי העץ שלמעלה. בתוך `js` צרו קובץ בשם `markdown.js` והדביקו בו את הקוד הבא.
 
 ````javascript
 // תשתית מוכנה: שומרים את מקור התרשים כטקסט ומציגים שגיאה מקומית במקרה הצורך.

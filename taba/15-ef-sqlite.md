@@ -57,6 +57,10 @@ Animal מתארת רשומה. AppDbContext מחבר את EF לטבלאות. DbSe
 
 ב־**Rider** בחרו **View → Tool Windows → Terminal**. הקלידו את הפקודות בחלון שנפתח ולחצו **Enter** אחרי כל פקודה.
 
+![סמל Terminal בתחתית הסרגל השמאלי של Rider, עם הקיצור Alt+F12]({{ '/assets/img/taba/rider-terminal-shortcut.png' | relative_url }})
+
+אפשר גם ללחוץ על סמל **Terminal** בתחתית סרגל הכלים השמאלי, או להקיש **Alt+F12** ב־Windows.
+
 ### מוצאים את תיקיית הפרויקט
 
 1. ב־Windows הקלידו `dir` וב־Mac הקלידו `ls` (שתי אותיות קטנות באנגלית, L ואז S). לחצו **Enter**. הפקודה מציגה את הקבצים והתיקיות במקום שבו אתם נמצאים כרגע.
@@ -90,9 +94,27 @@ dotnet tool install dotnet-ef --version 10.0.10
 {: .box-note}
 בקטעי הקוד החליפו את `YourProject` בקידומת מרחב השמות של הפרויקט שלכם. תמצאו אותה לפני `.Pages` בשורת `namespace` שבקובץ `Pages/Index.cshtml.cs`.
 
-### `Data/AppDbContext.cs`
+### איפה יוצרים את התיקייה `Data`?
 
-קובץ חדש. צרו את `Data/AppDbContext.cs` והדביקו את התוכן הבא:
+לחצו לחיצה ימנית על **שם הפרויקט** בעץ הפרויקט וצרו תיקייה בשם `Data`. ב־Visual Studio בחרו **Add → New Folder**. התיקייה `Data` צריכה להופיע **לצד** `Models` ו־`Pages`, באותה רמה.
+
+כך ייראה החלק הרלוונטי בעץ הפרויקט אחרי שתוסיפו את המחלקה בשלב הבא.
+
+```text
+YourProject/
+├── Data/
+│   └── AppDbContext.cs
+├── Models/
+│   └── Animal.cs
+├── Pages/
+│   └── Animals/
+│       └── Index.cshtml.cs
+└── Program.cs
+```
+
+### יוצרים מחלקת C# בתיקייה `Data`
+
+לחצו לחיצה ימנית על `Data`, בחרו **Add → Class** ותנו למחלקה את השם `AppDbContext`. פתחו את `Data/AppDbContext.cs` שנוצר והחליפו את תוכנו בקוד הבא.
 
 ````csharp
 using Microsoft.EntityFrameworkCore;
@@ -148,14 +170,16 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
  {
      public List<Animal> Animals { get; private set; } = new();
 
--    /// <summary>יוצר אובייקט לדוגמה לכל בקשה, ללא שמירה.</summary>
+-    /// <summary>יוצר רשימה של חיות לדוגמה בכל בקשה, ללא שמירה.</summary>
 -    public void OnGet()
 +    /// <summary>טוען את הרשומות לפי שם לצורך תצוגה.</summary>
 +    public async Task OnGetAsync()
      {
 -        Animals = new List<Animal>
 -        {
--            new Animal { Id = 1, Name = "נורי", Description = "שועל סקרן שאוהב ללמוד." }
+-            new Animal { Id = 1, Name = "נורי", Description = "שועל סקרן שאוהב ללמוד." },
+-            new Animal { Id = 2, Name = "לונה", Description = "שועלה שאוהבת לטייל בלילה." },
+-            new Animal { Id = 3, Name = "פז", Description = "שועל שאוהב לשחק בעלים." }
 -        };
 +        Animals = await db.Animals.AsNoTracking().OrderBy(a => a.Name).ToListAsync();
      }
@@ -203,14 +227,25 @@ dotnet ef database update
 {: .box-note}
 הפקודה `migrations add InitialAnimals` יוצרת בתיקיית `Migrations` שני קבצים ששמותיהם מתחילים בתאריך ובשעה ומסתיימים ב־`_InitialAnimals.cs` וב־`_InitialAnimals.Designer.cs`. המספר בתחילת השם יהיה שונה בכל יצירה — זה תקין. השאירו את השמות ואת מזהה המיגרציה כפי שנוצרו אצלכם; אין לשנות אותם כדי להתאים לצילום או לדוגמה. בנוסף נוצר `AppDbContextModelSnapshot.cs`, שמתאר את מבנה המודל הנוכחי.
 
-לאחר `database update`, בדקו שנוצר `App.db` בתיקיית הפרויקט. שמרו ב־Git את קובצי `Migrations`; מסד הנתונים המקומי נשאר מחוץ למאגר, לפי `.gitignore`.
+לאחר `database update`, בדקו שנוצר `App.db` בתיקיית הפרויקט, לצד `Program.cs`. בזמן שהאתר פועל עשויים להופיע לצדו גם `App.db-shm` ו־`App.db-wal`. שלושת הקבצים שייכים למסד הנתונים המקומי.
+
+<div markdown="1" class="box-note">
+
+פתחו את `.gitignore` בשורש המאגר, ליד קובץ ה־Solution. הוסיפו בסוף הקובץ את שתי השורות המסומנות ב־`+`, בלי סימני ה־`+` עצמם, ושמרו.
+
+```diff
++*.db
++*.db-*
+```
+
+</div>
 
 ## מריצים ובודקים
 
 1. הפקודה database update מסתיימת ללא שגיאה.
 2. ב־/Animals מופיע מצב ריק ולא שגיאת שרת.
-3. נוצר `App.db` בתיקיית הפרויקט שלכם והוא אינו מופיע לשמירה ב־Git.
-4. שמרו את קובצי המיגרציה ב־commit.
+3. ודאו ש־`App.db`,‏ `App.db-shm` ו־`App.db-wal` אינם מופיעים בחלון **Commit** ב־Rider או **Git Changes** ב־Visual Studio.
+4. לקומיט הוסיפו את קובצי ה־C# שבתיקייה `Migrations`, את `.config/dotnet-tools.json` ואת `.gitignore`.
 
 ## משימה אישית ובדיקת הבנה
 

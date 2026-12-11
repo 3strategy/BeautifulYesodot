@@ -105,6 +105,15 @@ p {
 
 Откройте Проводник в Windows или Finder в macOS. В **Documents / Документы** создайте папку `first-page`. В ней сохраним `index.html` и `fox.svg`. Git и учётная запись GitHub пока не нужны; к сохранению версий перейдём после урока Bootstrap.
 
+После сохранения обоих файлов папка с упражнением будет выглядеть так.
+
+```text
+Documents/
+└── first-page/
+    ├── index.html
+    └── fox.svg
+```
+
 ## 1. Создаём настоящий файл
 
 В Windows откройте Notepad и сохраните файл в папке `first-page` под именем `index.html`, в кодировке UTF-8, выбрав тип файла All files. Убедитесь, что не получился `index.html.txt`.

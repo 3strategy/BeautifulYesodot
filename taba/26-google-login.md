@@ -145,7 +145,25 @@ dotnet run --launch-profile https
 
 ### `Areas/Identity/Pages/_ViewStart.cshtml`
 
-קובץ חדש. צרו את `Areas/Identity/Pages/_ViewStart.cshtml` והדביקו את התוכן הבא:
+בעץ הפרויקט צרו את התיקיות לפי הסדר. אם אחת מהן כבר קיימת במקום הנכון, פתחו אותה והמשיכו לתיקייה הבאה. ב־Visual Studio בוחרים **Add → New Folder** אחרי לחיצה ימנית על הפריט שבו רוצים ליצור את התיקייה.
+
+1. לחצו על **שם הפרויקט** וצרו את `Areas` לצד `Pages` הקיימת.
+2. בתוך `Areas` צרו את `Identity`.
+3. בתוך `Identity` צרו תיקייה בשם `Pages`.
+
+```text
+YourProject/
+├── Areas/
+│   └── Identity/
+│       └── Pages/
+│           └── _ViewStart.cshtml
+├── Pages/
+│   └── Shared/
+│       └── _Layout.cshtml
+└── Program.cs
+```
+
+בתוך `Areas/Identity/Pages` צרו קובץ יחיד בשם `_ViewStart.cshtml` והדביקו בו את הקוד הבא.
 
 ````cshtml
 @{

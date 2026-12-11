@@ -128,7 +128,27 @@ public class AuthDbContext(DbContextOptions<AuthDbContext> options) : IdentityDb
 
 ### יוצרים דפי Razor בתיקייה `Pages/Account`
 
-לחצו לחיצה ימנית על `Pages` וצרו בתוכה תיקייה בשם `Account`. ב־Visual Studio בחרו **Add → New Folder**. בתיקייה `Account` צרו **Razor Page** נפרד לכל אחד מהשמות `Register`, `Login`, `Logout` ו־`Denied` [כמו בשיעור 8]({{ '/taba/08-pages-and-forms/' | relative_url }}#razor-page). לכל דף נוצרים יחד `.cshtml` ו־`.cshtml.cs`. התחילו בקובץ ה־C# של כל דף. בדף `Denied` נשאיר אותו כפי שנוצר.
+לחצו לחיצה ימנית על `Pages` וצרו בתוכה תיקייה בשם `Account`. ב־Visual Studio בחרו **Add → New Folder**. `Account` תופיע **לצד** `Animals` ו־`Shared` בתוך `Pages`.
+
+כך ייראה החלק הרלוונטי בעץ הפרויקט אחרי שתוסיפו את ארבעת הדפים.
+
+```text
+YourProject/
+└── Pages/
+    ├── Account/
+    │   ├── Denied.cshtml
+    │   ├── Denied.cshtml.cs
+    │   ├── Login.cshtml
+    │   ├── Login.cshtml.cs
+    │   ├── Logout.cshtml
+    │   ├── Logout.cshtml.cs
+    │   ├── Register.cshtml
+    │   └── Register.cshtml.cs
+    ├── Animals/
+    └── Shared/
+```
+
+בתיקייה `Account` צרו **Razor Page** נפרד לכל אחד מהשמות `Register`, `Login`, `Logout` ו־`Denied` [כמו בשיעור 8]({{ '/taba/08-pages-and-forms/' | relative_url }}#razor-page). לכל דף נוצרים יחד `.cshtml` ו־`.cshtml.cs`. התחילו בקובץ ה־C# של כל דף. בדף `Denied` נשאיר אותו כפי שנוצר.
 
 ### `Pages/Account/Register.cshtml.cs`
 

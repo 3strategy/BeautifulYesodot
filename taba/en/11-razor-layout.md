@@ -99,7 +99,22 @@ dotnet add package HtmlSanitizer --version 9.2.1039
 
 Open `Pages/Index.cshtml.cs` and look between `namespace` and `.Pages`. In our example, that name is `GuysRazor1`.
 
-If needed, create the `Services` folder alongside `Pages` and `Content`. Create `MarkdownRenderer.cs` inside it and paste in the code below. On the `namespace` line, replace `YourProject` with the name you found.
+If `Services` is missing, right-click the **project name** and create the folder **alongside** `Pages` and `Content`. In Visual Studio, choose **Add → New Folder**.
+
+This is where the two new files will appear in the project tree.
+
+```text
+YourProject/
+├── Content/
+├── Pages/
+├── Services/
+│   └── MarkdownRenderer.cs
+└── wwwroot/
+    └── js/
+        └── markdown.js
+```
+
+In `Services`, create a C# class named `MarkdownRenderer` and replace the file contents with the code below. On the `namespace` line, replace `YourProject` with the name you found.
 
 ````csharp
 using Ganss.Xss;
@@ -212,7 +227,7 @@ Try typing the last line inside `<article>` yourself. Pause after the dot in `@H
 
 ### `wwwroot/js/markdown.js`
 
-New file. Create `wwwroot/js/markdown.js` and paste in the following content:
+Open `wwwroot` and look for `js` inside it. If `js` is missing, create it inside `wwwroot` as shown in the tree above. In `js`, create a file named `markdown.js` and paste in the code below.
 
 ````javascript
 // תשתית מוכנה: שומרים את מקור התרשים כטקסט ומציגים שגיאה מקומית במקרה הצורך.

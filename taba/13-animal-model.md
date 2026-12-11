@@ -36,19 +36,45 @@ companion_previous: 98ed9acb039c2d584629f2f45eeb1b0660e931f2
 
 ## מה שייך לחיה אחת?
 
-שם, תיאור ונתיב תמונה שייכים לאותה חיה. Id מזהה רשומה, ואינו המיקום שלה בלולאה. התכונות עם get ו־set מאפשרות לקרוא ולעדכן ערכים. הערכים ההתחלתיים מונעים null במחרוזות. כרגע OnGet יוצרת דוגמה בכל בקשה: זו עדיין אינה שמירה.
+שם, תיאור ונתיב תמונה שייכים לאותה חיה. Id מזהה רשומה, ואינו המיקום שלה בלולאה. התכונות עם get ו־set מאפשרות לקרוא ולעדכן ערכים. הערכים ההתחלתיים מונעים null במחרוזות. בכל בקשה `OnGet` יוצרת את רשימת החיות מחדש. הנתונים עדיין אינם נשמרים.
+
+## איפה יוצרים את התיקיות והקבצים?
+
+צרו שתי תיקיות. לחצו לחיצה ימנית על הפריט המתאים בעץ הפרויקט ובחרו באפשרות להוספת תיקייה חדשה (ב־Visual Studio בחרו **Add → New Folder**).
+
+1. לחצו על **שם הפרויקט** וצרו תיקייה בשם `Models`. היא צריכה להופיע **לצד** `Pages`, באותה רמה.
+2. לחצו על **`Pages`** וצרו **בתוכה** תיקייה בשם `Animals`.
+
+כך ייראה החלק הרלוונטי בעץ הפרויקט אחרי שתוסיפו את הקבצים בשלבים הבאים.
+
+```text
+YourProject/
+├── Models/
+│   └── Animal.cs
+└── Pages/
+    ├── Animals/
+    │   ├── Index.cshtml
+    │   └── Index.cshtml.cs
+    ├── Shared/
+    │   └── _Layout.cshtml
+    ├── Index.cshtml
+    └── Index.cshtml.cs
+```
+
+{: .box-warning}
+שימו לב לשני זוגות הקבצים בשם `Index`. ערכו רק את הזוג שבתוך `Pages/Animals`. שני הקבצים שנמצאים ישירות תחת `Pages` שייכים לדף הבית. השאירו אותם ללא שינוי.
 
 ## השינויים בקוד
 
 {: .box-note}
 בקטעי הקוד החליפו את `YourProject` בקידומת מרחב השמות של הפרויקט שלכם. תמצאו אותה לפני `.Pages` בשורת `namespace` שבקובץ `Pages/Index.cshtml.cs`.
 
-### `Models/Animal.cs`
+### יוצרים מחלקת C# רגילה בתיקייה `Models`
 
-{: .box-note .object-lab-note}
+{: .box-success .object-lab-note}
 רוצים לראות מה קורה בתוך עצם לפני שממשיכים? פתחו את [מעבדת האובייקטים — עצמים, `gs` ותכונות]({{ '/labs/object-lab/' | relative_url }}#objects). תרגלו פעולות מלאות ואז גלו מה מסתתר מאחורי `get` ו־`set`.
 
-קובץ חדש. צרו את `Models/Animal.cs` והדביקו את התוכן הבא:
+לחצו לחיצה ימנית על `Models`, בחרו **Add** ואז **Class** ובחרו בשם `Animal` (ביחיד). כאן מגדירים את הנתונים של חיה אחת, ולכן **אין לבחור Razor Page**. נוצר קובץ אחד בלבד, `Models/Animal.cs`. החליפו את תוכנו בקוד הבא.
 
 ````csharp
 namespace YourProject.Models;
@@ -63,11 +89,11 @@ public class Animal
 }
 ````
 
-### יוצרים דף Razor בתיקייה `Pages/Animals`
+### יוצרים דף Razor בשם Index בתיקייה `Pages/Animals`
 
-לחצו לחיצה ימנית על `Pages` וצרו בתוכה תיקייה בשם `Animals`. ב־Visual Studio בחרו **Add → New Folder**. הפעם יוצרים את `Index` **בתוך `Animals`**. דף הבית `Pages/Index.cshtml` נשאר במקומו.
+כעת ניצור דף שמציג את החיות באתר. בחרו בתיקייה `Animals` (ברבים) שיצרתם בתוך `Pages`.
 
-בתיקייה `Animals` צרו **Razor Page** בשם `Index` [כמו בשיעור 8]({{ '/taba/08-pages-and-forms/' | relative_url }}#razor-page). ב־Visual Studio וב־Rider לחצו לחיצה ימנית על `Animals` ובחרו **Add → Razor Page**. ב־Visual Studio בחרו **Razor Page - Empty**. פתחו קודם את `Index.cshtml.cs` שנוצר עם הדף.
+בתיקייה `Animals` צרו **Razor Page** בשם `Index` [כמו בשיעור 8]({{ '/taba/08-pages-and-forms/' | relative_url }}#razor-page). ב־Visual Studio וב־Rider לחצו לחיצה ימנית על `Animals` ובחרו **Add → Razor Page**. ב־Visual Studio בחרו **Razor Page - Empty**. יצירת הדף מוסיפה שני קבצים יחד. אין צורך ליצור מחלקה נוספת. פתחו תחילה את `Index.cshtml.cs`.
 
 ### `Pages/Animals/Index.cshtml.cs`
 
@@ -84,16 +110,21 @@ public class IndexModel : PageModel
 {
     public List<Animal> Animals { get; private set; } = new();
 
-    /// <summary>יוצר אובייקט לדוגמה לכל בקשה, ללא שמירה.</summary>
+    /// <summary>יוצר רשימה של חיות לדוגמה בכל בקשה, ללא שמירה.</summary>
     public void OnGet()
     {
         Animals = new List<Animal>
         {
-            new Animal { Id = 1, Name = "נורי", Description = "שועל סקרן שאוהב ללמוד." }
+            new Animal { Id = 1, Name = "נורי", Description = "שועל סקרן שאוהב ללמוד." },
+            new Animal { Id = 2, Name = "לונה", Description = "שועלה שאוהבת לטייל בלילה." },
+            new Animal { Id = 3, Name = "פז", Description = "שועל שאוהב לשחק בעלים." }
         };
     }
 }
 ````
+
+{: .box-note}
+כל `new Animal` יוצר אובייקט נפרד עם מזהה, שם ותיאור משלו. לשלוש החיות יש אותה תמונה כי בכולן השארנו את ערך ברירת המחדל של `ImagePath`. כמה פעמים ירוץ גוף הלולאה `foreach` בדף התצוגה?
 
 ### `Pages/Animals/Index.cshtml`
 
@@ -128,7 +159,7 @@ public class IndexModel : PageModel
 
 ### `Pages/Shared/_Layout.cshtml`
 
-בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
+פתחו את קובץ הפריסה הקיים. בתפריט הניווט, מיד אחרי פריט **מגלים**, הוסיפו קישור לדף **החיות**. הוסיפו רק את שלוש השורות המסומנות ב־`+`, בלי סימני ה־`+` עצמם.
 
 ````diff
                          <li class="nav-item">
@@ -144,9 +175,10 @@ public class IndexModel : PageModel
 
 ## מריצים ובודקים
 
-1. ב־/Animals מופיע כרטיס נורי.
-2. הוסיפו אובייקט שני וקבלו כרטיס שני.
-3. הסבירו מה ההבדל בין Animal לבין animal שב־foreach.
+1. הריצו את האתר ולחצו על **החיות** בתפריט. ודאו שבכתובת `/Animals` מופיעים שלושה כרטיסים — נורי, לונה ופז.
+2. שנו רק את התיאור של לונה ב־`OnGet`. הריצו שוב ובדקו איזה כרטיס השתנה.
+3. הוסיפו לרשימה חיה רביעית עם `Id` חדש. בדקו שמופיע כרטיס נוסף בלי ששיניתם את ה־HTML.
+4. הסבירו מה ההבדל בין Animal לבין animal שב־foreach.
 
 ## משימה אישית ובדיקת הבנה
 

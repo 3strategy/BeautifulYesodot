@@ -105,6 +105,15 @@ In our first page, CSS rules go inside a `style` tag in `head`. Later we will al
 
 Open File Explorer in Windows or Finder in macOS. Inside **Documents**, create a folder named `first-page`. We will save `index.html` and `fox.svg` there. You do not need Git or a GitHub account yet; we will start saving versions after the Bootstrap lesson.
 
+Your exercise folder will look like this after you save both files.
+
+```text
+Documents/
+└── first-page/
+    ├── index.html
+    └── fox.svg
+```
+
 ## 1. Create an actual HTML file
 
 In Windows, open Notepad and save the file in `first-page` as `index.html`, using UTF-8 encoding and the All files file type. Make sure it was not saved as `index.html.txt`.

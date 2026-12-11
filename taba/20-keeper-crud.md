@@ -42,7 +42,26 @@ companion_previous: 29e43eb541435c0b2bed9bd14841af47bc246b4f
 
 ### יוצרים דפי Razor בתיקייה `Pages/Keepers`
 
-לחצו לחיצה ימנית על `Pages` וצרו בתוכה תיקייה בשם `Keepers`. ב־Visual Studio בחרו **Add → New Folder**. בתיקייה `Keepers` צרו **Razor Page** נפרד לכל אחד מהשמות `Create`, `Delete`, `Edit` ו־`Index` [כמו בשיעור 8]({{ '/taba/08-pages-and-forms/' | relative_url }}#razor-page). לכל דף נוצרים יחד `.cshtml` ו־`.cshtml.cs`. התחילו בעריכת קובץ ה־C#.
+לחצו לחיצה ימנית על `Pages` וצרו בתוכה תיקייה בשם `Keepers`. ב־Visual Studio בחרו **Add → New Folder**. `Keepers` תופיע **לצד** `Animals` בתוך `Pages`.
+
+כך ייראה החלק הרלוונטי בעץ הפרויקט אחרי שתוסיפו את ארבעת הדפים.
+
+```text
+YourProject/
+└── Pages/
+    ├── Animals/
+    └── Keepers/
+        ├── Create.cshtml
+        ├── Create.cshtml.cs
+        ├── Delete.cshtml
+        ├── Delete.cshtml.cs
+        ├── Edit.cshtml
+        ├── Edit.cshtml.cs
+        ├── Index.cshtml
+        └── Index.cshtml.cs
+```
+
+בתיקייה `Keepers` צרו **Razor Page** נפרד לכל אחד מהשמות `Create`, `Delete`, `Edit` ו־`Index` [כמו בשיעור 8]({{ '/taba/08-pages-and-forms/' | relative_url }}#razor-page). לכל דף נוצרים יחד `.cshtml` ו־`.cshtml.cs`. התחילו בעריכת קובץ ה־C#.
 
 ### `Pages/Keepers/Create.cshtml.cs`
 

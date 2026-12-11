@@ -97,6 +97,17 @@ Now adapt the home page and shared layout for Hebrew. Paths in these lessons sta
 
 In your project's `wwwroot` folder, create an `images` folder and copy in the `fox.svg` file you saved in `first-page` in the previous lesson. The image will be at `wwwroot/images/fox.svg`.
 
+Check that the image appears here in your project tree.
+
+```text
+YourProject/
+├── Pages/
+├── wwwroot/
+│   └── images/
+│       └── fox.svg
+└── Program.cs
+```
+
 ### 3. Save and check
 
 Make the code changes below, save the files and check the website. Try changing a heading or paragraph, save again and see what changed. If an experiment fails, read the error and compare the section you changed with the example.

@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n');
 const sources = fs.readdirSync(path.join(root, 'taba'))
-  .filter(name => /^(0[1-9]|1[0-2])-.*\.md$/.test(name)).sort();
+  .filter(name => /^(0[1-9]|1[0-3])-.*\.md$/.test(name)).sort();
 const lessons = sources.filter(name => !name.startsWith('02-setup-'));
 const includes = ['setup-rider.md', 'setup-visual-studio.md'];
 const metadata = (text, key) => text.match(new RegExp(`^${key}:\\s*(.+)$`, 'm'))?.[1].replace(/^["']|["']$/g, '');
@@ -36,9 +36,17 @@ test('setup guides match the two course environments', () => {
   assert.deepEqual(sources.filter(name => name.startsWith('02-setup-')), includes.map(name => '02-' + name));
 });
 
+test('lesson 13 highlights the object lab in every edition', () => {
+  for (const prefix of ['', 'en/', 'ru/']) {
+    const lesson = read(`taba/${prefix}13-animal-model.md`);
+    const note = lesson.split('{: .box-success .object-lab-note}\n')[1]?.split('\n')[0];
+    assert.ok(note?.includes("{{ '/labs/object-lab/' | relative_url }}#objects"), prefix || 'he');
+  }
+});
+
 for (const language of ['en', 'ru']) {
   test(`${language}: complete bounded edition, metadata and unchanged copyable code`, () => {
-    assert.equal(lessons.length, 12);
+    assert.equal(lessons.length, 13);
     assert.deepEqual(fs.readdirSync(path.join(root, 'taba', language)).filter(name => name.endsWith('.md')).sort(), sources);
     for (const name of sources) {
       const original = read(`taba/${name}`), translated = read(`taba/${language}/${name}`);
@@ -81,14 +89,14 @@ for (const language of ['en', 'ru']) {
       if (index < 0) continue; // Setup guides are alternatives, not swipe steps.
       for (const [direction, neighbor] of [['prev', lessons[index - 1]], ['next', lessons[index + 1]]]) {
         const target = neighbor ? `/taba/${language}/${neighbor.slice(0, -3)}/` :
-          direction === 'prev' ? '/taba/00-student-roadmap/' : '/taba/13-animal-model/';
+          direction === 'prev' ? '/taba/00-student-roadmap/' : '/taba/14-reserved/';
         const links = [...main.matchAll(/<a\b([^>]*data-sequence-nav="(?:prev|next)"[^>]*)>/g)]
           .map(match => match[1]).filter(attributes => attributes.includes(`data-sequence-nav="${direction}"`));
         assert.equal(links.length, 1, `${name}: ${direction} count`);
         assert.ok(links[0].includes(`href="${target}"`), `${name}: ${direction} should lead to ${target}`);
       }
     }
-    for (const stem of ['00-student-roadmap', '13-animal-model']) {
+    for (const stem of ['00-student-roadmap', '14-reserved']) {
       const html = read(`_site/taba/${stem}/index.html`);
       const data = JSON.parse(html.match(/<script id="lesson-language-data"[^>]*>([\s\S]*?)<\/script>/)[1]);
       assert.deepEqual(data.versions, {}, `${stem}: outside translation scope`);

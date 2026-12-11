@@ -54,7 +54,11 @@ for (const language of ['en', 'ru']) {
     await comparison.screenshot({ path: testInfo.outputPath(`${language}-code-comparison.png`) });
     await page.goto(`${base}/taba/${language}/12-first-dynamic-page/`);
     await page.locator('main [data-sequence-nav="next"]').click();
-    await page.waitForURL(`${base}/taba/13-animal-model/`);
+    await page.waitForURL(`${base}/taba/${language}/13-animal-model/`);
+    await expect(page.locator('html')).toHaveAttribute('lang', language);
+    await expect(page.locator('main .box-success.object-lab-note a[href*="/labs/object-lab/#objects"]')).toBeVisible();
+    await page.locator('main [data-sequence-nav="next"]').click();
+    await page.waitForURL(`${base}/taba/14-reserved/`);
     await expect(page.locator('html')).toHaveAttribute('lang', 'he');
     expect(await page.evaluate(() => localStorage.getItem('lesson-language-preference'))).toBe(language);
     // A canonical menu destination must pick the saved edition again.

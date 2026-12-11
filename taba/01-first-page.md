@@ -97,6 +97,15 @@ p {
 
 פתחו את סייר הקבצים ב־Windows או את Finder ב־macOS. בתוך **Documents / מסמכים** צרו תיקייה בשם `first-page`. בתוכה נשמור את `index.html` ואת `fox.svg`. עדיין אין צורך ב־Git או בחשבון GitHub; נגיע לשמירת גרסאות אחרי שיעור Bootstrap.
 
+כך תיקיית התרגיל תיראה לאחר שתשמרו בה את שני הקבצים.
+
+```text
+Documents/
+└── first-page/
+    ├── index.html
+    └── fox.svg
+```
+
 ## 1. יוצרים קובץ אמיתי
 
 ב־Windows פתחו Notepad ושמרו בתוך התיקייה `first-page` בשם `index.html` בקידוד UTF-8, עם סוג קובץ All files. ודאו שלא נוצר `index.html.txt`.

@@ -28,7 +28,7 @@ main {
 </style>
 
 <!-- lesson-back:start -->
-[Предыдущий урок: 11 — Разбираемся с Razor Pages и общим макетом]({{ '/taba/ru/11-razor-layout/' | relative_url }}){: data-sequence-nav="prev"} · [Следующий урок: 13 — От HTML-карточки к объекту Animal (на иврите)]({{ '/taba/13-animal-model/' | relative_url }}){: data-sequence-nav="next"}
+[Предыдущий урок: 11 — Разбираемся с Razor Pages и общим макетом]({{ '/taba/ru/11-razor-layout/' | relative_url }}){: data-sequence-nav="prev"} · [Следующий урок: 13 — От HTML-карточки к объекту Animal]({{ '/taba/ru/13-animal-model/' | relative_url }}){: data-sequence-nav="next"}
 
 На сенсорном экране проведите вправо для перехода к следующему уроку, влево — к предыдущему.
 <!-- lesson-back:end -->
@@ -156,5 +156,5 @@ teacher-notes:end -->
 
 ## Дальше
 
-- [Дальше: 13 — От HTML-карточки к объекту Animal (на иврите)]({{ '/taba/13-animal-model/' | relative_url }})
+- [Дальше: 13 — От HTML-карточки к объекту Animal]({{ '/taba/ru/13-animal-model/' | relative_url }})
 <!-- lesson-next:end -->
