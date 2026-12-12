@@ -26,7 +26,8 @@
     frame.title = title
     frame.setAttribute('sandbox', 'allow-scripts')
     frame.allowFullscreen = true
-    frame.style.cssText = 'display:block;width:100%;aspect-ratio:16/10;min-height:25rem;border:0;border-radius:1rem'
+    // Leave room for wrapped captions and both language selectors on narrow screens.
+    frame.style.cssText = 'display:block;width:100%;aspect-ratio:16/10;min-height:clamp(29rem,85vw,33rem);border:0;border-radius:1rem'
     frame.srcdoc = html.replace('__LANG__', lang).replace('__DIR__', lang === 'he' ? 'rtl' : 'ltr').replace('__ID__', id)
     return frame
   }

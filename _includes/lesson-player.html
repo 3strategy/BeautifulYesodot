@@ -13,11 +13,11 @@
 <div class="lesson-player" data-swipe-ignore>
   <iframe src="{{ player_url | escape }}" title="{{ page.title | escape }}"
     loading="lazy" allow="fullscreen" allowfullscreen
-    style="display:block; width:100%; aspect-ratio:16/10; min-height:25rem; border:0; border-radius:1rem;"></iframe>
+    style="display:block; width:100%; aspect-ratio:16/10; min-height:clamp(29rem,85vw,33rem); border:0; border-radius:1rem;"></iframe>
   <a href="{{ player_url | escape }}" target="_blank" rel="noopener">{{ player_link }}</a>
 </div>
 {%- elsif player.review contains include.id -%}
 <div hidden data-lesson-review="{{ include.id | escape }}" data-lang="{{ language | escape }}"
      data-title="{{ page.title | escape }}" data-swipe-ignore></div>
-<script defer src="{{ '/assets/js/lesson-review.js' | relative_url }}?v=2"></script>
+<script defer src="{{ '/assets/js/lesson-review.js' | relative_url }}?v=3"></script>
 {%- endif -%}
