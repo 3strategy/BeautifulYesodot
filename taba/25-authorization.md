@@ -431,4 +431,5 @@ AI יכול לעזור להבין הודעת שגיאה ולנפות תקלה. �
 ## המשך
 
 - [המשך: 26 — כניסה עם Google — הרחבת רשות]({{ '/taba/26-google-login/' | relative_url }})
+- [דילוג על Google לשיעור 27 — חוזרים ל־Railway עם שני מסדי נתונים]({{ '/taba/27-reserved/' | relative_url }})
 <!-- lesson-next:end -->

@@ -9,8 +9,9 @@ Taba: student roadmap → 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 �
 10 → 11 → 12 → 13 → 14 → 15 → 16 → 17 → 18 → 19 → 20 → 21 → 22 →
 23 → 24 → 25 → 26 → 27. There are 28 enabled pages.
 
-Lesson 14 opens the interactive Object Lab. Lessons 07, 21 and 27 are reserved slots. They include ordinary and swipe
-navigation so future content can replace the note without changing the route.
+Lesson 14 opens the interactive Object Lab. Lesson 21 is the optional Railway walkthrough and keeps its original URL.
+Lesson 27 resumes Railway deployment with both databases at its original URL.
+Lesson 07 remains reserved with ordinary and swipe navigation.
 The teacher plan and alternative IDE setup guides under lesson 02 are not swipe
 steps. The student roadmap has no previous swipe, and lesson 27 has no next
 swipe; its manual return-to-roadmap link stays usable.

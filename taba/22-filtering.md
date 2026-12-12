@@ -19,12 +19,14 @@ companion_previous: b0ae1207de6baa0a51421c8458f8f4b3c87acee3
 נוסיף חיפוש לפי שם וסינון לפי מטפל. נשלב תנאים בשאילתת LINQ ונציג את החיות שמתאימות לבחירה שלנו.
 
 <!-- lesson-back:start -->
-[הפרק הקודם: 21 — מקום לשיעור נוסף]({{ '/taba/21-reserved/' | relative_url }}){: data-sequence-nav="prev"} · [הפרק הבא: 23 — הרשמה וכניסה עם Microsoft Identity]({{ '/taba/23-local-identity/' | relative_url }}){: data-sequence-nav="next"}
+[הפרק הקודם: 21 — מפרסמים את האתר ב־Railway]({{ '/taba/21-reserved/' | relative_url }}){: data-sequence-nav="prev"} · [הפרק הבא: 23 — הרשמה וכניסה עם Microsoft Identity]({{ '/taba/23-local-identity/' | relative_url }}){: data-sequence-nav="next"}
 <!-- lesson-back:end -->
 
 <!--
 [קוד השלב](https://github.com/3strategy/razortaba/tree/5558a52e9c7eda905a0d375f9b8dc6ab135d0df3) · [השינוי מהשלב הקודם](https://github.com/3strategy/razortaba/compare/b0ae1207de6baa0a51421c8458f8f4b3c87acee3...5558a52e9c7eda905a0d375f9b8dc6ab135d0df3)
 -->
+
+מתחילים מרשימת החיות של [שיעור 20]({{ '/taba/20-keeper-crud/' | relative_url }}). גם אם דילגתם על Railway, תוכלו לבצע את כל שלבי החיפוש במחשב. נשנה רק את שני הקבצים של דף החיות ונשאיר את `Program.cs` כפי שהוא.
 
 ## מה נלמד
 
@@ -43,33 +45,9 @@ companion_previous: b0ae1207de6baa0a51421c8458f8f4b3c87acee3
 {: .box-note}
 בקטעי הקוד החליפו את `YourProject` בקידומת מרחב השמות של הפרויקט שלכם. תמצאו אותה לפני `.Pages` בשורת `namespace` שבקובץ `Pages/Index.cshtml.cs`.
 
-### `Pages/Animals/Index.cshtml`
-
-בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
-
-````diff
-     ViewData["Title"] = "החיות";
- }
- <h1>החיות שלנו</h1>
- <a asp-page="Create" class="btn btn-primary mb-4">הוספת חיה</a>
-+<form method="get" class="row g-3 mb-4">
-+    <div class="col-md-5"><label asp-for="Search" class="form-label">חיפוש לפי שם</label><input asp-for="Search" class="form-control" /></div>
-+    <div class="col-md-4"><label asp-for="KeeperId" class="form-label">מטפל</label><select asp-for="KeeperId" asp-items="Model.KeeperOptions" class="form-select"><option value="">כל המטפלים</option></select></div>
-+    <div class="col-md-3 align-self-end"><button class="btn btn-primary">סינון</button> <a asp-page="Index">ניקוי</a></div>
-+</form>
- @if (Model.Animals.Count == 0)
- {
--    <p class="alert alert-info">עוד אין חיות. הוסיפו את הראשונה באמצעות הכפתור.</p>
-+    <p class="alert alert-info">אין חיות להצגה. אפשר לנקות את הסינון או להוסיף חיה.</p>
- }
- <div class="row g-4">
- @foreach (var animal in Model.Animals)
- {
-````
-
 ### `Pages/Animals/Index.cshtml.cs`
 
-בקובץ הקיים בצעו את השינוי הבא. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
+התחילו בקובץ ה־C#. נגדיר את `Search` ואת `KeeperId` ונכין את רשימת המטפלים `KeeperOptions` עבור הטופס. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
 
 ````diff
 +using Microsoft.AspNetCore.Mvc;
@@ -108,16 +86,77 @@ companion_previous: b0ae1207de6baa0a51421c8458f8f4b3c87acee3
  }
 ````
 
+### `Pages/Animals/Index.cshtml`
+
+שמרו את קובץ ה־C# ועברו לקובץ התצוגה. הוסיפו את הטופס מתחת לקישור להוספת חיה ועדכנו את ההודעה שמופיעה כשהרשימה ריקה. סימני `+` ו־`-` מציינים שינוי ואינם חלק מהקוד:
+
+````diff
+     ViewData["Title"] = "החיות";
+ }
+ <h1>החיות שלנו</h1>
+ <a asp-page="Create" class="btn btn-primary mb-4">הוספת חיה</a>
++<form method="get" class="row g-3 mb-4">
++    <div class="col-md-5"><label asp-for="Search" class="form-label">חיפוש לפי שם</label><input asp-for="Search" class="form-control" /></div>
++    <div class="col-md-4"><label asp-for="KeeperId" class="form-label">מטפל</label><select asp-for="KeeperId" asp-items="Model.KeeperOptions" class="form-select"><option value="">כל המטפלים</option></select></div>
++    <div class="col-md-3 align-self-end"><button class="btn btn-primary">סינון</button> <a asp-page="Index">ניקוי</a></div>
++</form>
+ @if (Model.Animals.Count == 0)
+ {
+-    <p class="alert alert-info">עוד אין חיות. הוסיפו את הראשונה באמצעות הכפתור.</p>
++    <p class="alert alert-info">אין חיות להצגה. אפשר לנקות את הסינון או להוסיף חיה.</p>
+ }
+ <div class="row g-4">
+ @foreach (var animal in Model.Animals)
+ {
+````
+
 ## מריצים ובודקים
 
-1. חיפוש חלק משם מציג רק התאמות.
-2. בחירת מטפל מצמצמת את הרשימה.
-3. שם שאינו קיים מציג מצב ריק.
-4. ניקוי חוזר לרשימה המלאה בלי למחוק נתונים.
+פתחו את `/Animals` במחשב. לצורך הבדיקה הוסיפו שתי חיות בשם ״לונה״ ו״לוטם״ ושייכו כל אחת למטפל אחר.
+
+1. הקלידו ״לו״ ולחצו על **סינון**. שתי החיות צריכות להופיע.
+2. השאירו את הטקסט ובחרו במטפל של לונה. לחצו שוב על **סינון**. למה לוטם נעלמה?
+3. העתיקו את הכתובת ללשונית חדשה. בדקו שהשם והמטפל נשמרו בטופס ושהתוצאות זהות.
+4. חפשו שם שאינו קיים ובדקו שמופיעה הודעה. לחצו על **ניקוי** וודאו ששתי החיות חזרו לרשימה.
 
 ## משימה אישית ובדיקת הבנה
 
 בדקו שלושה חיפושים ותעדו תוצאה צפויה. הסבירו מדוע סינון אינו מחיקה.
+
+<div markdown="1" class="box-warning" id="railway-autodeploy">
+
+### פרסמתם ב־Railway בשיעור 21? בדקו מה עומד לעלות לשרת
+
+- **אם הוספתם רק את החיפוש**, בצעו Commit ו־Push לענף המחובר. המתינו שהפריסה תסומן **Active** ופתחו בטלפון את `/Animals` בכתובת הציבורית. חפשו חיה שמופיעה בשרת, כי הנתונים מהמחשב נשארים במחשב. אם הרשימה ריקה, הוסיפו מטפל וחיית תרגול ובדקו את הסינון. **כעת כבו את הפריסה האוטומטית.**
+- **אם כבר הוספתם את קוד החשבונות משיעור 23**, כבו את הפריסה האוטומטית **לפני ה־Push הבא** ובדקו את החיפוש ב־`localhost`. אפשר להשלים את שיעור 22 גם אחרי יצירת מסד החשבונות. הסינון משנה רק את שני הקבצים של דף החיות ואין צורך לבטל מיגרציות.
+
+<div class="two-columns">
+<div markdown="1" class="column">
+
+1. ב־Railway פתחו את כרטיס השירות ובחרו **Settings → Source**.
+2. תחת **Branch connected to production** מצאו את השורה **Auto deploys when pushed to GitHub**.
+3. לחצו על **Disable** בשורה התחתונה. השאירו את הענף מחובר. הכפתור **Disconnect** בשורה שמעל מנתק את הענף.
+
+</div>
+<div markdown="1" class="column">
+
+![הכפתור Disable נמצא מימין בשורה התחתונה, מתחת ל־Disconnect]({{ '/assets/img/taba/railway-disable-autodeploy.jpg' | relative_url }})
+
+</div>
+</div>
+
+**מה יקרה אם נשאיר את [הפריסה האוטומטית](https://docs.railway.com/deployments/github-autodeploys) פעילה?** כל Push לענף המחובר יפעיל פריסה, גם כשהקוד של שיעור 23 עדיין מיועד לתרגול במחשב. דף הבית עשוי להיפתח כרגיל, אבל בהרשמה או בכניסה עלולות להופיע שגיאות.
+
+- **טבלאות חסרות.** בשיעור 21 הגדרנו את `Migrate()` בשרת רק עבור `AppDbContext`, שמנהל את `App.db`. המיגרציה של `AuthDbContext` שנריץ במחשב תיצור את טבלאות החשבונות רק במחשב. גם עריכת הפרופיל בשיעור 24 תלויה בטבלאות האלה.
+- **חשבונות עלולים להיעלם.** גם אם ניצור בשרת את טבלאות החשבונות, הקוד של שיעור 23 שומר את `Accounts.db` מחוץ לתיקיית ה־Volume. בפריסה הבאה הקובץ עלול להימחק יחד עם החשבונות והפרופילים.
+
+**אחרי הכיבוי** המשיכו לבצע Commit ו־Push ל־GitHub. בדקו שהשינוי הבא מופיע ב־GitHub ושב־**Deployments** לא התחילה פריסה חדשה. את החשבונות תרגלו ב־`localhost` בלבד.
+
+**כבר ביצעתם Push עם קוד החשבונות?** בדקו ב־**Deployments** איזה Commit מסומן **Active**. הכיבוי מונע פריסות אוטומטיות עתידיות ומשאיר את הגרסה הפעילה באתר. אם גרסת החשבונות כבר עלתה, הימנעו מהרשמה באתר הציבורי.
+
+**מתי חוזרים לפרסם?** ב[שיעור 27]({{ '/taba/27-reserved/' | relative_url }}) נכין את שני המסדים לפריסה ונראה איך לחדש את הפרסום גם אם ניתקתם את הענף.
+
+</div>
 
 {: .box-success}
 בסיום שינוי משמעותי: בדקו את ה־diff, בצעו Stage, כתבו הודעת commit שמתארת מה שיניתם, ובצעו Push. ודאו ב־GitHub שהשינוי הגיע. נדרשים לפחות 50 commits משמעותיים לאורך השנה, גם למי שעובד תמיד באותו מחשב נייד.

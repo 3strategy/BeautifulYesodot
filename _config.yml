@@ -306,13 +306,13 @@ navbar-links:
   תב״א — הרחבות:
     - "19 — מטפל וחיות: קשר אחד־לרבים": "/taba/19-keepers-animals/"
     - "20 — מנהלים מטפלים: CRUD וקשר קיים": "/taba/20-keeper-crud/"
-    - "21 — מקום לשיעור נוסף": "/taba/21-reserved/"
+    - "21 — מפרסמים את האתר ב־Railway": "/taba/21-reserved/"
     - "22 — מחפשים ומסננים נתונים": "/taba/22-filtering/"
     - "23 — הרשמה וכניסה עם Microsoft Identity": "/taba/23-local-identity/"
     - "24 — מרחיבים את פרופיל המשתמש": "/taba/24-user-profile/"
     - "25 — מי רשאי לערוך? בעלות והרשאות": "/taba/25-authorization/"
     - "26 — כניסה עם Google — הרחבת רשות": "/taba/26-google-login/"
-    - "27 — מקום לשיעור נוסף": "/taba/27-reserved/"
+    - "27 — חוזרים ל־Railway עם שני מסדי נתונים": "/taba/27-reserved/"
 
   חיצוני:
     - CodeClassroom: *codeclassroom_link

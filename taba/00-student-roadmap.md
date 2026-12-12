@@ -83,13 +83,13 @@ flowchart LR
 | [18 — ביקורת עמיתים ולמידה משותפת]({{ '/taba/18-core-project' | relative_url }}) | ליבה |
 | [19 — מטפל וחיות: קשר אחד־לרבים]({{ '/taba/19-keepers-animals' | relative_url }}) | הרחבה |
 | [20 — מנהלים מטפלים: CRUD וקשר קיים]({{ '/taba/20-keeper-crud' | relative_url }}) | הרחבה |
-| [21 — מקום לשיעור נוסף]({{ '/taba/21-reserved/' | relative_url }}) | מקום לשיעור נוסף |
+| [21 — מפרסמים את האתר ב־Railway]({{ '/taba/21-reserved/' | relative_url }}) | רשות מגיל 16 |
 | [22 — מחפשים ומסננים נתונים]({{ '/taba/22-filtering' | relative_url }}) | הרחבה |
 | [23 — הרשמה וכניסה עם Microsoft Identity]({{ '/taba/23-local-identity' | relative_url }}) | הרחבה |
 | [24 — מרחיבים את פרופיל המשתמש]({{ '/taba/24-user-profile' | relative_url }}) | הרחבה |
 | [25 — מי רשאי לערוך? בעלות והרשאות]({{ '/taba/25-authorization' | relative_url }}) | הרחבה |
 | [26 — כניסה עם Google — הרחבת רשות]({{ '/taba/26-google-login' | relative_url }}) | הרחבה |
-| [27 — מקום לשיעור נוסף]({{ '/taba/27-reserved/' | relative_url }}) | מקום לשיעור נוסף |
+| [27 — חוזרים ל־Railway עם שני מסדי נתונים]({{ '/taba/27-reserved/' | relative_url }}) | רשות מגיל 16 |
 
 ## נקודת הסיום הבסיסית
 
