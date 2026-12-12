@@ -21,7 +21,8 @@
     if (!targetLanguage) return;
     const target = new URL(versions[targetLanguage], location.origin);
     target.search = location.search;
-    target.hash = location.hash;
+    // A private review link may have cleared its fragment after the page loaded.
+    target.hash = new URL(window.location.href).hash;
     // A selector change cancels a one-page override. In browsers that cannot
     // persist preference, keep the choice for this navigation via the URL.
     if (manual) {

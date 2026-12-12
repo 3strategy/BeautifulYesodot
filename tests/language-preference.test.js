@@ -20,10 +20,11 @@ function load({ preference = null, url = 'https://example.test/lesson/',
     'lesson-language-preference': selector,
     'lesson-language-fallback': note
   };
+  const browserLocation = { href: url, replace: next => redirects.push(next) };
   vm.runInNewContext(script, {
     URL,
     window: {
-      location: { href: url, replace: next => redirects.push(next) },
+      location: browserLocation,
       localStorage: {
         getItem: key => { if (blocked) throw new Error('blocked'); return storage.get(key); },
         setItem: (key, value) => { if (blocked) throw new Error('blocked'); storage.set(key, value); }
@@ -35,8 +36,16 @@ function load({ preference = null, url = 'https://example.test/lesson/',
     }
   });
   events.DOMContentLoaded();
-  return { redirects, storage, selector, item, note };
+  return { redirects, storage, selector, item, note, browserLocation };
 }
+
+test('changing language never restores a cleared review fragment', () => {
+  const result = load({ url: 'https://example.test/lesson/?lang=he&menu=taba#review=example' });
+  result.browserLocation.href = 'https://example.test/lesson/?lang=he&menu=taba';
+  result.selector.value = 'en';
+  result.selector.change();
+  assert.deepEqual(result.redirects, ['https://example.test/en/lesson/?menu=taba']);
+});
 
 test('Russian selects Russian, then English, then Hebrew', () => {
   for (const [versions, expected] of [[all, '/ru/lesson/'],
