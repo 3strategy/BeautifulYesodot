@@ -22,6 +22,8 @@ companion_previous: fa36fed1fc7b6642eae874a816cf782b2577e68f
 [הפרק הקודם: 14 — מעבדת האובייקטים]({{ '/taba/14-reserved/' | relative_url }}){: data-sequence-nav="prev"} · [הפרק הבא: 16 — מוסיפים חיה ובודקים קלט]({{ '/taba/16-create-validation/' | relative_url }}){: data-sequence-nav="next"}
 <!-- lesson-back:end -->
 
+{% include lesson-player.html id="taba/ef" lang=page.lang %}
+
 <!--
 [קוד השלב](https://github.com/3strategy/razortaba/tree/b5f18f08235b92724f86fba55cff23d9749b2818) · [השינוי מהשלב הקודם](https://github.com/3strategy/razortaba/compare/fa36fed1fc7b6642eae874a816cf782b2577e68f...b5f18f08235b92724f86fba55cff23d9749b2818)
 -->

@@ -22,6 +22,8 @@ companion_previous: 2307d2e1aa18db15dd9675c618ace510fe87528c
 [הפרק הקודם: 11 — מבינים את Razor Pages ואת התבנית המשותפת]({{ '/taba/11-razor-layout/' | relative_url }}){: data-sequence-nav="prev"} · [הפרק הבא: 13 — מכרטיס HTML לאובייקט Animal]({{ '/taba/13-animal-model/' | relative_url }}){: data-sequence-nav="next"}
 <!-- lesson-back:end -->
 
+{% include lesson-player.html id="taba/razor" lang=page.lang %}
+
 <!--
 [קוד השלב](https://github.com/3strategy/razortaba/tree/98ed9acb039c2d584629f2f45eeb1b0660e931f2) · [השינוי מהשלב הקודם](https://github.com/3strategy/razortaba/compare/2307d2e1aa18db15dd9675c618ace510fe87528c...98ed9acb039c2d584629f2f45eeb1b0660e931f2)
 -->
