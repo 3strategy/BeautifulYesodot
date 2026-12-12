@@ -16,7 +16,7 @@ title: יסודות עם גיא
 lesson_player:
   base_url: "https://lessonstudio-3strategy.onrender.com"
   published: []
-  # Encrypted, caption-only review for the teacher. Normal visits load no player.
+  # Encrypted review with English AI narration. Normal visits load no player.
   review: [taba/razor, taba/ef]
 
 # Your name to show in the footer

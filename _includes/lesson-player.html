@@ -19,5 +19,5 @@
 {%- elsif player.review contains include.id -%}
 <div hidden data-lesson-review="{{ include.id | escape }}" data-lang="{{ language | escape }}"
      data-title="{{ page.title | escape }}" data-swipe-ignore></div>
-<script defer src="{{ '/assets/js/lesson-review.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/lesson-review.js' | relative_url }}?v=2"></script>
 {%- endif -%}

@@ -1,11 +1,15 @@
-// Private caption rehearsal. The link fragment stays in the browser.
+// Private rehearsal. The link fragment stays in the browser.
 // For an approved release the include switches to the independent Render player.
 ;(() => {
   const host = document.querySelector('[data-lesson-review]')
   if (!host) return
   const { lessonReview: id, lang, title } = host.dataset
-  if (!['taba/razor', 'taba/ef'].includes(id) || !['he', 'en', 'ru'].includes(lang)) return
-  const url = new URL('../lesson-review-2f7a06a6.bin', document.currentScript.src)
+  const files = {
+    'taba/razor': 'lesson-review-razor-b46be665b127.bin',
+    'taba/ef': 'lesson-review-ef-684660ed7b3c.bin'
+  }
+  if (!Object.hasOwn(files, id) || !['he', 'en', 'ru'].includes(lang)) return
+  const url = new URL('../' + files[id], document.currentScript.src)
 
   async function unlock(token) {
     const bytes = Uint8Array.from(atob(token.replace(/-/g, '+').replace(/_/g, '/') + '='), c => c.charCodeAt(0))
@@ -30,6 +34,12 @@
   async function openReview() {
     const token = new URLSearchParams(location.hash.slice(1)).get('review')
     if (!/^[A-Za-z0-9_-]{43}$/.test(token || '')) return
+    host.hidden = false
+    host.textContent = {
+      he: 'טוענים את ההנפשה והקריינות באנגלית…',
+      en: 'Loading the animation and English narration…',
+      ru: 'Загрузка анимации и английской озвучки…'
+    }[lang]
     try {
       const frame = await unlock(token)
       host.className = 'lesson-player'
@@ -41,7 +51,6 @@
         ru: 'Не удалось открыть анимацию. Откройте полную ссылку для просмотра в современном браузере.'
       }[lang]
     }
-    host.hidden = false
     host.scrollIntoView({ block: 'center' })
   }
 
