@@ -16,12 +16,26 @@
     return (fallbacks[language] || []).find(candidate => versions[candidate]);
   }
 
+  // A translated film can be available even when the written lesson has one version.
+  function setPlayerLanguage(players, language) {
+    players.forEach(function (player) {
+      const frame = player.querySelector('iframe');
+      const link = player.querySelector('a');
+      const url = new URL(frame.src);
+      if (url.searchParams.get('lang') !== language) {
+        url.searchParams.set('lang', language);
+        frame.src = url.href;
+      }
+      if (link && link.href !== url.href) link.href = url.href;
+    });
+  }
+
   function navigate(language, manual) {
     const targetLanguage = resolve(language);
     if (!targetLanguage) return;
     const target = new URL(versions[targetLanguage], location.origin);
     target.search = location.search;
-    // A private review link may have cleared its fragment after the page loaded.
+    // Preserve the current fragment if another script or the reader changed it.
     target.hash = new URL(window.location.href).hash;
     // A selector change cancels a one-page override. In browsers that cannot
     // persist preference, keep the choice for this navigation via the URL.
@@ -37,13 +51,22 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     const selector = document.getElementById('lesson-language-preference');
+    const players = document.querySelectorAll('.lesson-player');
+    if (players.length) setPlayerLanguage(players, explicit || preference || data.language);
     if (selector) {
       selector.closest('li').hidden = false;
-      selector.value = preference || data.language;
+      selector.value = (players.length && explicit) || preference || data.language;
       selector.addEventListener('change', function () {
         preference = selector.value;
         // Store even on untranslated pages so later lessons can use the choice.
         try { window.localStorage.setItem(key, preference); } catch (_) { /* URL fallback below. */ }
+        if (players.length) {
+          setPlayerLanguage(players, preference);
+          if (!resolve(preference) && location.searchParams.has('lang')) {
+            location.searchParams.delete('lang');
+            window.history.replaceState(window.history.state, '', location.href);
+          }
+        }
         navigate(preference, true);
         showFallback();
       });
