@@ -242,4 +242,15 @@ A[Class] --> B[Object 1]
 A --> C[Object 2]
 ```
 
+{% if site.lesson_player.published contains 'yesodot/objects' %}
+## Один класс, два объекта {#student-objects}
+
+Дане и Ноаму по 16 лет. Сегодня у Даны день рождения. Перед тем как увидеть ответ, запишите по порядку значения `before`, `s1.GetAge()` и `s2.GetAge()`.
+
+{% include lesson-player.html id="yesodot/objects" lang=page.lang %}
+
+{: .box-note .object-lab-note}
+В [лаборатории объектов]({{ '/labs/object-lab/' | relative_url }}#objects) выберите `alias` и вызовите `SetAge(7)`. Сначала предскажите возраст Нури и Луны, затем проверьте ответ по шагам. На [второй станции]({{ '/labs/object-lab/' | relative_url }}#gs) допишите оба метода вручную и только потом попробуйте `gs`.
+{% endif %}
+
 [Следующая глава — 11.2. Описываем класс и создаём объекты]({{ '/cs3e/ru/Objects_02_BuildingClasses/' | relative_url }}){: data-sequence-nav="next"}

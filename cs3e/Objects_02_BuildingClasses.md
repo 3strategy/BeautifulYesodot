@@ -13,6 +13,10 @@ full-width: true
 
 [הפרק הקודם — פרק 11.1 – למה לחשוב במונחים של עצמים?]({{ '/cs3e/Objects_01_WhyWhatPrinciples/' | relative_url }}){: data-sequence-nav="prev"}
 
+{% if site.lesson_player.published contains 'yesodot/objects' %}
+לחזרה על הקריאה והעדכון של הגיל, צפו ב[דוגמה של דנה ונועם]({{ '/cs3e/Objects_01_WhyWhatPrinciples/' | relative_url }}#student-objects).
+{% endif %}
+
 <details markdown="1"><summary>אחרי תרגול gs: איך משתנה הקריאה כשעוברים לתכונה?</summary>
 
 פעולות `GetName` ו־`SetName` הן הממשק בצורת המתודות. במימוש עם תכונת C# בשם `Name`, משתמשים בקריאה ובהשמה לתכונה. לפני החלפת הקריאות יש לשנות גם את הגדרת המחלקה, כפי שתתרגלו במעבדה.

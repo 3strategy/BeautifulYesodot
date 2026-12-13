@@ -12,6 +12,10 @@ translation_of: /cs3e/Objects_02_BuildingClasses/
 
 [Предыдущая глава — 11.1. Зачем нужны объекты?]({{ '/cs3e/ru/Objects_01_WhyWhatPrinciples/' | relative_url }}){: data-sequence-nav="prev"}
 
+{% if site.lesson_player.published contains 'yesodot/objects' %}
+Вернитесь к [примеру с Даной и Ноамом]({{ '/cs3e/ru/Objects_01_WhyWhatPrinciples/' | relative_url }}#student-objects).
+{% endif %}
+
 <details markdown="1"><summary>После практики gs: как меняется вызов при переходе к свойству?</summary>
 
 Методы `GetName` и `SetName` представляют собой интерфейс в виде методов. При реализации с использованием свойства C# под названием `Name`, используются операции чтения и присваивания для свойства. Перед изменением значений свойства необходимо также изменить определение класса, как вы будете практиковать в лаборатории.

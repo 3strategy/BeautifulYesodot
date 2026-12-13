@@ -241,4 +241,15 @@ A[Class] --> B[Object 1]
 A --> C[Object 2]
 ```
 
+{% if site.lesson_player.published contains 'yesodot/objects' %}
+## מחלקה אחת, שני עצמים {#student-objects}
+
+דנה ונועם בני 16. היום יש לדנה יום הולדת. עצרו לפני גילוי התשובה ורשמו לפי הסדר מה הערך של `before`, מה תחזיר הקריאה `s1.GetAge()` ומה תחזיר הקריאה `s2.GetAge()`.
+
+{% include lesson-player.html id="yesodot/objects" lang=page.lang %}
+
+{: .box-note .object-lab-note}
+ב[מעבדת האובייקטים]({{ '/labs/object-lab/' | relative_url }}#objects) בחרו ב־`alias` ובפעולה `SetAge(7)`. נבאו מה יהיו הגילים של נורי ושל לונה ובדקו צעד אחר צעד. ב[תחנה השנייה]({{ '/labs/object-lab/' | relative_url }}#gs) השלימו את שתי הפעולות בעצמכם לפני שתנסו את הקיצור `gs`.
+{% endif %}
+
 [הפרק הבא — פרק 11.2 – בניית מחלקה ויצירת עצמים]({{ '/cs3e/Objects_02_BuildingClasses/' | relative_url }}){: data-sequence-nav="next"}
