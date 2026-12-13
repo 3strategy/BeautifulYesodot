@@ -15,7 +15,7 @@ title: יסודות עם גיא
 # Enable individual animations only after their approved audio is live on Render.
 lesson_player:
   base_url: "https://lessonstudio-3strategy.onrender.com"
-  published: [taba/razor, taba/ef]
+  published: [taba/razor, taba/ef, yesodot/objects]
 
 # Your name to show in the footer
 author: גיא סידס
