@@ -18,7 +18,7 @@ lang: he
 
 **פינבול בחלל** · עקבו אחרי החוט שמחבר את מטרה 4 לתא `counts[4]`. כשהכדור פוגע במטרה הזאת בפעם השנייה, מה נשאר קבוע ומה משתנה? מה הערך בתא עכשיו?
 
-{% include lesson-player.html id="yesodot/counters" lang=page.lang %}
+{% include lesson-player.html id="yesodot/counters" lang=page.lang cinematic=true %}
 
 ### שאלה לדוגמה
 

@@ -17,7 +17,7 @@ translation_of: /cs2/Chapter9c/
 
 **Космический пинбол** · Проследите за проводом от мишени 4 к ячейке `counts[4]`. Что остаётся прежним, а что меняется, когда шар попадает в эту мишень во второй раз? Какое значение теперь хранится в ячейке?
 
-{% include lesson-player.html id="yesodot/counters" lang=page.lang %}
+{% include lesson-player.html id="yesodot/counters" lang=page.lang cinematic=true %}
 
 ### Пример вопроса
 
