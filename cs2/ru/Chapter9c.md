@@ -15,6 +15,8 @@ translation_of: /cs2/Chapter9c/
 
 ## Массив счётчиков {#id9counters}
 
+{% include lesson-player.html id="yesodot/counters" lang=page.lang %}
+
 ### Пример вопроса
 
 Дан массив чисел от 0 до 100. Напишите метод, который возвращает массив счётчиков: по индексу i должно стоять число появлений i.

@@ -16,6 +16,8 @@ lang: he
 
 ## מערך מונים {#id9counters}
 
+{% include lesson-player.html id="yesodot/counters" lang=page.lang %}
+
 ### שאלה לדוגמה
 
 **הבעיה:** נתון מערך של מספרים בתחום 0–100. כתבו פונקציה המחזירה מערך מונים המצביע על כמות ההופעות של כל מספר.
