@@ -5,10 +5,12 @@ subtitle: "Dont Ask Tell with a tiny console Sprite class"
 chapter: 11.3b
 tags: [OOP, C#, Sprite, Console,Game, DontAskTell]
 lang: en
+direction: ltr
+menu_set: part-c-en
 ---
 
 
-[הפרק הקודם — Don't Ask – Tell: חשיבה נכונה ב־OOP]({{ '/cs3e/Objects_03_DontAskTell/' | relative_url }}){: data-sequence-nav="prev"}
+[11.3. Tell, Don’t Ask](/cs3e/en/Objects_03_DontAskTell/){: data-sequence-nav="prev"}
 
 <style>
 html {
@@ -463,4 +465,4 @@ Console.SetCursorPosition(0, Console.WindowHeight - 1);
 
 </details>
 
-[הפרק הבא — פרק 11.3ג – סיכום שיעור 19.2.26]({{ '/cs3e/Objects_03c_19.2.26/' | relative_url }}){: data-sequence-nav="next"}
+[11.3c. February 19 review](/cs3e/en/Objects_03c_19.2.26/){: data-sequence-nav="next"}

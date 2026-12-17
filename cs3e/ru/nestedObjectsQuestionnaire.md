@@ -132,7 +132,7 @@ window.QUIZ_QUESTIONS = [
     title: "Вопрос 5: Почему не нужно реализовывать `Before` и `Diff`?",
     promptHe: "Какой правильный способ доступа в такой ситуации?",
     codeLang: "csharp",
-    code: `// במחלקה MyTime כבר קיימות:
+    code: `// В классе MyTime уже есть:
 // public bool Before(MyTime other)
 // public int Diff(MyTime other)`,
     choicesDir: "ltr",
@@ -163,7 +163,7 @@ window.QUIZ_QUESTIONS = [
 
 Lesson firstLesson = lessons[0];
 
-// בתוך לולאה על lessons[i]
+// В цикле по lessons[i]
 if ( ____ )
     firstLesson = lessons[i];`,
     choicesDir: "ltr",

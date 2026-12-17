@@ -1,5 +1,8 @@
 (function () {
-    const local = (original, russian) => document.documentElement.lang === "ru" ? russian : original;
+    const local = (original, russian, english = original) => {
+        const lang = document.documentElement.lang;
+        return lang === "ru" ? russian : lang === "en" ? english : original;
+    };
     const GRID_ROWS = 5;
     const GRID_COLS = 5;
     const MAX_TOTAL_ITERATIONS = 2000;
@@ -73,7 +76,7 @@ for (int i = 0; i < mat.GetLength(0); i++)
         },
         {
             title: local('Level 4: below main diagonal', "Уровень 4. Ниже главной диагонали"),
-            prompt: local('סימון כל התאים מתחת לאלכסון הראשי.', "Отметьте все ячейки ниже главной диагонали."),
+            prompt: local('סימון כל התאים מתחת לאלכסון הראשי.', "Отметьте все ячейки ниже главной диагонали.", "Mark every cell below the main diagonal."),
             target: (r, c) => r > c,
             starterCode: `for (int i = 0; i < mat.GetLength(0); i++)
   for (int j = 0; j < mat.GetLength(1); j++)
@@ -82,7 +85,7 @@ for (int i = 0; i < mat.GetLength(0); i++)
         },
         {
             title: local('Level 5: above secondary diagonal', "Уровень 5. Выше побочной диагонали"),
-            prompt: local('סימון כל התאים מעל לאלכסון המשני.', "Отметьте все ячейки выше побочной диагонали."),
+            prompt: local('סימון כל התאים מעל לאלכסון המשני.', "Отметьте все ячейки выше побочной диагонали.", "Mark every cell above the secondary diagonal."),
             target: (r, c) => r + c < GRID_COLS - 1,
             starterCode: `for (int i = 0; i < mat.GetLength(0); i++)
 {

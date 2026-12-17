@@ -50,6 +50,16 @@
   if (explicit || preference) navigate(explicit || preference, false);
 
   document.addEventListener('DOMContentLoaded', function () {
+    // Selecting a course edition should also work with a different saved preference.
+    document.querySelectorAll('[data-course-menu][hreflang]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const language = link.hreflang;
+        if (preference && preference !== language && Object.hasOwn(fallbacks, language)) {
+          try { window.localStorage.setItem(key, language); } catch (_) { /* Storage disabled. */ }
+        }
+      });
+    });
     const selector = document.getElementById('lesson-language-preference');
     const players = document.querySelectorAll('.lesson-player');
     if (players.length) setPlayerLanguage(players, explicit || preference || data.language);

@@ -4,7 +4,7 @@
   </button>
   <div class="dropdown-menu dropdown-menu-right" id="course-menu" aria-labelledby="course-selector">
     {% for menu_set in site.navbar-menu-sets %}
-      <a class="dropdown-item" href="{{ menu_set[1].url | relative_url }}" data-course-menu="{{ menu_set[0] }}"{% if include.current == menu_set[0] %} aria-current="true"{% endif %}>{{ menu_set[1].label }}</a>
+      <a class="dropdown-item" href="{{ menu_set[1].url | relative_url }}" data-course-menu="{{ menu_set[0] }}"{% if menu_set[1].language %} hreflang="{{ menu_set[1].language }}"{% endif %}{% if include.current == menu_set[0] %} aria-current="true"{% endif %}>{{ menu_set[1].label }}</a>
     {% endfor %}
   </div>
 </div>

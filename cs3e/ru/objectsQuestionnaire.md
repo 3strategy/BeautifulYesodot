@@ -26,9 +26,9 @@ window.QUIZ_QUESTIONS = [
     private int score;
 }
 
-// בקלאס אחר (Main):
+// В другом классе (Main):
 Player p1 = new Player();
-p1.score = 100; // <--- שורה זו`,
+p1.score = 100; // <--- эта строка`,
     choicesDir: "ltr",
     choices: [
       { key: "A", text: "Код будет выполнен, и результат будет 100" },

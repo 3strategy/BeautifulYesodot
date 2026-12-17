@@ -1,5 +1,8 @@
 (function () {
-    const local = (original, russian) => document.documentElement.lang === "ru" ? russian : original;
+    const local = (original, russian, english = original) => {
+        const lang = document.documentElement.lang;
+        return lang === "ru" ? russian : lang === "en" ? english : original;
+    };
     const levels = [
         {
             text: 'if (row == 2)',
@@ -141,7 +144,7 @@
 
             if (allCorrect) {
                 message.style.color = '#98c379';
-                message.innerText = local('מעולה! כל הכבוד!', "Верно! Отличная работа.");
+                message.innerText = local('מעולה! כל הכבוד!', "Верно! Отличная работа.", "Excellent work!");
                 showToast(local('Great job!', "Отлично!"));
                 setTimeout(() => {
                     currentLevel++;
@@ -149,17 +152,17 @@
                         initLevel();
                         scrollToTop();
                     } else {
-                        codeDisplay.innerHTML = local("סיימת את כל השלבים!", "Все этапы пройдены!");
-                        grid.innerHTML = '<h2 style="grid-column: span 5; color: #61dafb; text-align:center; align-self:center; font-size:2em;">'+local("ניצחון!", "Победа!")+'</h2>';
+                        codeDisplay.innerHTML = local("סיימת את כל השלבים!", "Все этапы пройдены!", "You completed every level!");
+                        grid.innerHTML = '<h2 style="grid-column: span 5; color: #61dafb; text-align:center; align-self:center; font-size:2em;">'+local("ניצחון!", "Победа!", "You win!")+'</h2>';
                         document.querySelector('.interactive-container .btn').style.display = 'none';
                     }
                 }, 1500);
             } else {
                 message.style.color = '#e06c75';
                 if (!anySelected) {
-                    message.innerText = local('לא סימנת כלום...', "Вы пока не выбрали ни одной ячейки.");
+                    message.innerText = local('לא סימנת כלום...', "Вы пока не выбрали ни одной ячейки.", "Select at least one cell.");
                 } else {
-                    message.innerText = local('טעות! בדקי את המשבצות האדומות.', "Проверьте ячейки, выделенные красным.");
+                    message.innerText = local('טעות! בדקי את המשבצות האדומות.', "Проверьте ячейки, выделенные красным.", "Check the cells marked in red.");
                 }
             }
         };

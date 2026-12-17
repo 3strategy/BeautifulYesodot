@@ -9,7 +9,7 @@ translation_of: /cs3e/Objects_09_Links/
 {: .box-note}
 Набор ссылок на страницы глав и вложенных страниц
 
-- **11.1 О объектах**
+- **11.1 Об объектах**
   - [Проблема процедурного кода](/cs3e/ru/Objects_01_WhyWhatPrinciples/#id-why-procedural)
   - [Человеческое мышление](/cs3e/ru/Objects_01_WhyWhatPrinciples/#id-human-thinking)
 
@@ -19,7 +19,7 @@ translation_of: /cs3e/Objects_09_Links/
 
 - **11.1 Принципы**
   - [Абстракция](/cs3e/ru/Objects_01_WhyWhatPrinciples/#id-abstraction)
-  - [Оптимизация](/cs3e/ru/Objects_01_WhyWhatPrinciples/#id-encapsulation)
+  - [Инкапсуляция](/cs3e/ru/Objects_01_WhyWhatPrinciples/#id-encapsulation)
 
 - **11.1 Тип против объекта**
   - [Class](/cs3e/ru/Objects_01_WhyWhatPrinciples/#id-class)

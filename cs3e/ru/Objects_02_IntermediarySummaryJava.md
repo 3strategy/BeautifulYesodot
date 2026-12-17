@@ -105,7 +105,7 @@ public class Main
   }
 
   /**
-   * פעולה חיצונית המקבלת מערך תלמידים ומחזירה את שם התלמיד המבוגר ביותר
+   * Возвращает имя самого старшего ученика в массиве.
    * + null checks
    */
   public static String maxStdName1(Student[] students)

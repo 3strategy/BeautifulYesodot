@@ -21,8 +21,8 @@ translation_of: /cs3e/Objects_02_BuildingClasses/
 Методы `GetName` и `SetName` представляют собой интерфейс в виде методов. При реализации с использованием свойства C# под названием `Name`, используются операции чтения и присваивания для свойства. Перед изменением значений свойства необходимо также изменить определение класса, как вы будете практиковать в лаборатории.
 
 {% code_diff %}
--animal.SetName("נורי");
-+animal.Name = "נורי";
+-animal.SetName("Нури");
++animal.Name = "Нури";
 -Console.WriteLine(animal.GetName());
 +Console.WriteLine(animal.Name);
 {% endcode_diff %}
@@ -63,7 +63,7 @@ public class Student
 | private       | Доступен только внутри класса |
 | public        | Доступно из любого места       |
 
-## Конструктор
+## Конструктор {#id-constructor}
 
 > **При создании экземпляра конструктор:**
 >

@@ -170,6 +170,42 @@ navbar-links:
     - "Справочник по синтаксису части B — C#": "/cs2/ru/ChapterSyntaxSummaryToPrint/"
     - "Справочник по синтаксису части B — Java": "/cs2/ru/ChapterSyntaxSummaryToPrintJava/"
 
+  "EN · Part C":
+    - "C# Programming Fundamentals — Part C": "/cs3e/en/"
+    - "Review of Parts A and B": "/cs3e/en/ChapterGimelOpening/"
+    - "Group activity": "/cs4/team_work/"
+
+  "EN · 10. Matrices":
+    - "10. Two-dimensional arrays": "/cs3e/en/Chapter10/"
+    - "10.1.1. Rows and columns": "/cs3e/en/Chapter10BidiInteractive/"
+    - "10.1.2. Matrix diagonals": "/cs3e/en/Chapter10BidiInteractiveDiag/"
+    - "10.1. Matrix exercises": "/cs3e/en/Ex/Ex10.1/"
+    - "10.2. Exam practice with matrices": "/cs3e/en/Ex/Ex10.2/"
+
+  "EN · 11. Objects":
+    - "11.1. Why use objects?": "/cs3e/en/Objects_01_WhyWhatPrinciples/"
+    - "Download the class files": "/cs3e/en/ClassesAndDownloads/"
+    - "11y1. Using existing classes": "/cs3e/en/Ex/Ex11y1UsingOurClasses/"
+    - "Objects in memory": "/cs3e/en/objects-array-challenge/"
+    - "11.2. Building classes": "/cs3e/en/Objects_02_BuildingClasses/"
+    - "Practice with Time": "/cs3e/en/Ex/Ex11.2time_class_exercise_1_2/"
+    - "11.2b. Arrays of objects": "/cs3e/en/Objects_02b_Arrays/"
+    - "C# object reference": "/cs3e/en/Objects_02_IntermediarySummary/"
+    - "Java object reference": "/cs3e/en/Objects_02_IntermediarySummaryJava/"
+    - "11.2c. Arrays, null and static": "/cs3e/en/Objects_02c_12.2.26/"
+    - "11.3. Tell, Don’t Ask": "/cs3e/en/Objects_03_DontAskTell/"
+    - "11.3b. A console sprite": "/cs3e/Objects_03bSpriteDemo/"
+    - "11.3c. February 19 review": "/cs3e/en/Objects_03c_19.2.26/"
+    - "11.4. Fields and properties in C#": "/cs3e/en/Objects_04_in_csharp/"
+    - "Encapsulation quiz": "/cs3e/en/objectsQuestionnaire/"
+    - "Inheritance quiz": "/cs3e/en/inheritenceQuestionnaire/"
+    - "Nested objects quiz": "/cs3e/en/nestedObjectsQuestionnaire/"
+    - "2020 exam — Hostel and rooms": "/cs3e/en/02questionnaire2020.6q3/"
+    - "2018 exam — Airport and flights": "/cs3e/en/02questionnaire2018.6q3/"
+    - "2023 exam — Cars and cameras": "/cs3e/en/02questionnaire2023.6q3/"
+    - "11.9. Object topics": "/cs3e/en/Objects_09_Links/"
+    - "Repair SQL Server LocalDB": "/cs3e/fixLocalDB/"
+
   "RU · Начало части C":
     - "Основы программирования на C# — часть C": "/cs3e/ru/"
     - "Повторение частей A и B": "/cs3e/ru/ChapterGimelOpening/"
@@ -184,11 +220,14 @@ navbar-links:
 
   "RU · 11. Объекты":
     - "11.1. Зачем нужны объекты?": "/cs3e/ru/Objects_01_WhyWhatPrinciples/"
+    - "Файлы классов": "/cs3e/ru/ClassesAndDownloads/"
     - "11y1. Используем готовые классы": "/cs3e/ru/Ex/Ex11y1UsingOurClasses/"
     - "Игра — объекты в памяти": "/cs3e/ru/objects-array-challenge/"
     - "11.2. Описываем класс и создаём объекты": "/cs3e/ru/Objects_02_BuildingClasses/"
+    - "Практика с классом Time": "/cs3e/ru/Ex/Ex11.2time_class_exercise_1_2/"
     - "11.2б. Массивы объектов и циклы": "/cs3e/ru/Objects_02b_Arrays/"
     - "Справочник по объектам — C#": "/cs3e/ru/Objects_02_IntermediarySummary/"
+    - "Справочник по объектам — Java": "/cs3e/ru/Objects_02_IntermediarySummaryJava/"
     - "11.2в. Массивы объектов, null и static": "/cs3e/ru/Objects_02c_12.2.26/"
     - "11.3. Поручайте действия объекту": "/cs3e/ru/Objects_03_DontAskTell/"
     - "11.3в. Разбор урока 19 февраля": "/cs3e/ru/Objects_03c_19.2.26/"
@@ -388,6 +427,7 @@ navbar-menu-sets:
       - "RU · 8. Строки"
       - "RU · 9. Массивы"
   part-c:
+    language: he
     label: חלק ג
     url: /cs3e/
     items:
@@ -395,12 +435,21 @@ navbar-menu-sets:
       - פרק 10 מערך דו ממדי
       - פרק 11 עצמים
   part-c-ru:
+    language: ru
     label: חלק ג ברוסית
     url: /cs3e/ru/
     items:
       - "RU · Начало части C"
       - "RU · 10. Матрицы"
       - "RU · 11. Объекты"
+  part-c-en:
+    language: en
+    label: חלק ג באנגלית
+    url: /cs3e/en/
+    items:
+      - "EN · Part C"
+      - "EN · 10. Matrices"
+      - "EN · 11. Objects"
   taba:
     label: תב״א
     url: /taba/00-student-roadmap/
@@ -757,6 +806,14 @@ defaults:
       direction: ltr
       css:
         - "/assets/css/russian-course.css"
+  -
+    scope:
+      path: "cs3e/en"
+    values:
+      menu_set: part-c-en
+      lang: en
+      language: en
+      direction: ltr
   -
     scope:
       path: "cs3e/ru"

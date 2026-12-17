@@ -4,6 +4,8 @@ title: "Fix SQL Server LocalDB Startup Failures"
 subtitle: "SQL Server 2025 LocalDB on NVMe – Registry & Instance Recovery"
 tags: [SQL Server, LocalDB, NVMe, troubleshooting, Windows, registry, database]
 lang: en
+direction: ltr
+menu_set: part-c-en
 ---
 
 # Fix SQL Server LocalDB Startup Failures (SQL Server 2025 LocalDB on NVMe)

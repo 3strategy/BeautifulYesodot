@@ -1,10 +1,12 @@
 ---
 layout: page
-title: "פעילות קבוצתית במדעי המחשב"
-subtitle: "עבודה בקבוצות"
+title: "Group activity in computer science"
+subtitle: "Reading and discussing code"
 author: גיא סידס
 tags: [מדעי המחשב, עבודה בקבוצות, פענוח וביקורת קוד, קריאת קוד, חשיבה אלגוריתמית]
 lang: en
+direction: ltr
+menu_set: part-c-en
 ---
 
 {: .box-note}

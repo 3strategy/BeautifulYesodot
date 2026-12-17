@@ -48,3 +48,28 @@ ru:
   of: из
   level: Уровень
   language: Язык игры
+en:
+  late: Both t2 and t3 have more than 30 minutes. Their hours add up to 10 + 11 = 21.
+  title: Objects in memory — Daphna L. R.’s challenge
+  reference: arr[1] refers to t1, whose hour is 8.
+  intro: Read the code and predict its output.
+  first_half: Only the first half of the array counts. The sum is 25 + 40 = 65.
+  minimum: The smallest hour is 9, in t3.
+  incorrect: 'Correct answer:'
+  maximum: The largest hour is 10.
+  on_hour: Both t1 and t3 have zero minutes.
+  eight: The hour is 8 in both t1 and t3.
+  memory: Objects in memory
+  enter: Enter an answer first.
+  placeholder: Your answer
+  check: Check answer
+  final_score: Final score
+  question: What will the code print?
+  output: What will the program print?
+  mistakes: Mistakes
+  won: You completed every level!
+  score: Score
+  correct: Correct!
+  of: of
+  level: Level
+  language: Game language
