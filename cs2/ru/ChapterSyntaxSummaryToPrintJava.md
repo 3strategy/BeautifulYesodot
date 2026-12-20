@@ -6,7 +6,7 @@ lang: ru
 translation_of: /cs2/ChapterSyntaxSummaryToPrintJava/
 ---
 
-#### 1. Встроенные функции для работы со строками
+#### 1. Работа со строками
 
 ```java
 String s = "Example String";
@@ -16,17 +16,21 @@ boolean has = s.contains("Exam"); // Проверяет наличие подс�
 int len = s.length(); // Возвращает длину строки
 ```
 
-#### 2. Синтаксис массивов
+#### 2. Объявление и инициализация массивов
+
 ```java
-String[] cars = new String[5]; // Инициализация размером 5, массив инициализируется значениями null
-String[] cars2 = { "BMW", "Ford", "Kia" }; // Прямое инициализация при объявлении
+String[] cars = new String[5]; // Все пять элементов равны null
+String[] cars2 = { "BMW", "Ford", "Kia" }; // Задаём значения при объявлении
 ```
 
-#### 3. Определение и вычисление функции, принимающей массив целых чисел и возвращающей целое число.
+#### 3. Объявление и вызов метода
+
+Метод принимает массив целых чисел и индекс элемента, а возвращает целое число.
+
 ```java
-int result = multiplyAtIndex(new int[] { 1, 2, 3 }, 2); // Вызов функции
+int result = multiplyAtIndex(new int[] { 1, 2, 3 }, 2); // Вызов метода
 int[] nums = { 1, 2, 3 };
-int res2 = multiplyAtIndex(nums, 2); // Также можно сохранить в переменной, а затем отправить
+int res2 = multiplyAtIndex(nums, 2); // Передаём массив через переменную nums
 
 public static int multiplyAtIndex(int[] arr, int index)
 {
@@ -35,11 +39,13 @@ public static int multiplyAtIndex(int[] arr, int index)
 ```
 
 {: .page-break-before}
-#### 4. Поиск последнего элемента, удовлетворяющего условию, в 3 способах
-В данном примере: поиск последнего **четного** числа в массиве.
+#### 4. Три способа найти последний элемент, удовлетворяющий условию
+
+Найдём **последнее чётное число** в массиве.
 
 {: .subq}
-1. Обычный синтаксис с циклом `for` в обратном порядке и оператором `break`
+А. Перебираем элементы с конца в цикле `for` и выходим из цикла с помощью `break`.
+
 ```java
 public static int lastEven(int[] arr)
 {
@@ -49,7 +55,7 @@ public static int lastEven(int[] arr)
         if (arr[i] % 2 == 0)
         {
             lastEven = arr[i];
-            break; // Мы не хотим продолжать поиск
+            break; // Нашли последнее чётное число
         }
     }
     return lastEven;
@@ -57,7 +63,8 @@ public static int lastEven(int[] arr)
 ```
 
 {: .subq}
-В. Цикл `for` в обратном направлении с вычислением индекса с конца
+Б. В цикле `for` увеличиваем `i` и вычисляем индекс с конца массива по формуле `arr.length - i`.
+
 ```java
 public static int lastEvenFromEnd(int[] arr)
 {
@@ -76,7 +83,8 @@ public static int lastEvenFromEnd(int[] arr)
 ```
 
 {: .subq}
-Г. Синтаксис цикла «foreach» без использования оператора «break».
+В. Перебираем элементы от начала до конца в расширенном цикле `for` без `break`.
+
 
 ```java
 public static int lastEvenForeach(int[] arr)
@@ -92,7 +100,9 @@ public static int lastEvenForeach(int[] arr)
 ```
 
 #### 5. Массив счётчиков
-Дан массив чисел от 0 до 100. Напишите метод, который возвращает массив счётчиков: по индексу i должно стоять число появлений i.
+
+**Задача.** Дан массив целых чисел от 0 до 100 включительно. Напишите метод, который возвращает массив счётчиков. Элемент с индексом `i` должен показывать, сколько раз число `i` встречается в исходном массиве.
+
 ```java
 public static int[] countOccurrences(int[] arr)
 {
