@@ -75,16 +75,12 @@ def parse_markdown_exclusion(md_text: str) -> set[tuple[str, int]]:
     """
     ex: set[tuple[str, int]] = set()
     for m in re.finditer(
-        r"\[(?P<q>\d+[אב]?)\]\(/bagruyot/(?P<folder>\d{4}\.\d+\.\d+)/full\.pdf#page=\d+\)",
+        r"\[(?P<q>\d+)[אב]?\]\((?:https?://[^/()\s]+)?"
+        r"/bagruyot/(?P<folder>\d{4}\.\d+\.\d+)/"
+        r"(?:full\.pdf#page=\d+|q\d+(?:java)?\.pdf(?:#page=\d+)?)\)",
         md_text,
     ):
-        q_text = m.group("q")
-        q_num_text = re.sub(r"[אב]$", "", q_text)
-        try:
-            q_num = int(q_num_text)
-        except ValueError:
-            continue
-        ex.add((m.group("folder"), q_num))
+        ex.add((m.group("folder"), int(m.group("q"))))
     return ex
 
 
@@ -125,7 +121,7 @@ class Row:
 
     @property
     def link(self) -> str:
-        return f"/bagruyot/{self.folder}/full.pdf#page={self.start_page}"
+        return f"/bagruyot/{self.folder}/{self.q_file}"
 
 
 def classify_special(text: str) -> bool:
@@ -484,8 +480,8 @@ def build_rows(year_filter: int | None = None) -> list[Row]:
         code = m.group("code")
 
         qpdfs = sorted(
-            folder.glob("q*.pdf"),
-            key=lambda p: int(QFILE_RE.match(p.name).group(1)),  # type: ignore[union-attr]
+            (pdf for pdf in folder.glob("q*.pdf") if QFILE_RE.fullmatch(pdf.name)),
+            key=lambda pdf: int(pdf.stem[1:]),
         )
         for qpdf in qpdfs:
             qinfo = qmap.get(qpdf.name)
@@ -719,7 +715,7 @@ def build_markdown(rows: list[Row]) -> str:
 
     note_lines = [
         "{: .box-note}",
-        "טבלת שאלות בגרות לפי נושא לתרגול מערכים/מחלקות (CS101), עם קישורים לעמוד השאלה בתוך `full.pdf`.",
+        "טבלת שאלות בגרות לפי נושא לתרגול מערכים/מחלקות (CS101), עם קישור ל־PDF של כל שאלה.",
         "",
         "- שאלות שמופיעות כבר בטבלת **מבני נתונים** הושמטו.",
         "- שאלות ממסלולי **אלגוריתמים בגרפים / מודלים חישוביים / אסמבלי / תמ\"ע** הושמטו.",

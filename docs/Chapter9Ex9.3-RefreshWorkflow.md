@@ -87,7 +87,7 @@ Run the full command (without `--year`) before commit so the page is regenerated
 
 High-level flow in `scripts/chapter9ex93_refresh.py`:
 
-- Reads all `bagruyot/*/manifest.json` folders and extracts exact `full.pdf#page=` start pages.
+- Reads split filenames and original exam page numbers from the manifests. The original page numbers are used in the review outputs.
 - Extracts text from each `q*.pdf` using `pypdf`.
 - Builds exclusion sets by parsing the two sibling `BeautifulMivney` markdown tables.
 - Filters out DS / graphs / models / assembly / OOP-track questions.
@@ -157,7 +157,7 @@ This avoids false positives from generic `public static int` helper functions in
 - `cs2/Chapter9Ex9.3.md` updated and renders the general arrays + classes tables.
 - The manually curated תשפ״ז objects focus tables and two-dimensional array table are preserved verbatim between `BEGIN TASHPAZ OBJECTS FOCUS` / `END TASHPAZ OBJECTS FOCUS`. They are reviewed at subsection level and are not regenerated from keyword classification. See [the 2017–2026 source review](Chapter9Ex9.3-TashpazReview.md).
 - The navigation block between `BEGIN TABLE NAVIGATION` / `END TABLE NAVIGATION` is preserved, and its six links resolve to all six tables. Preserve the resolved human decisions (include `MyString` 2021/381/3 in full; exclude 2024/381/2) and the factual note about duplicated sample values directly in the 2017/222/10 matrix-table row, without action advice or a separate human verification table.
-- New rows use `full.pdf#page=` links (not `q*.pdf` links).
+- New rows link to the split question PDFs. Copy approved row additions and removals to `cs2/ru/Chapter9Ex9.3.md` and translate the labels. Use the same question paths in both sources. The Russian page switches to `RUS/` where the published PDF index lists a matching split.
 - DS/OOP questions are not duplicated from `BeautifulMivney`.
 - Graphs/models/assembly/OOP track questions are excluded.
 - `static` note is still accurate.
