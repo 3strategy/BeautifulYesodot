@@ -875,6 +875,9 @@ exclude:
   - README.md
   - screenshot.png
   - docs/
+  # Keep full Russian and Arabic exams in the repository for question extraction.
+  - 'bagruyot/**/RUS/full.pdf'
+  - 'bagruyot/**/ARB/full.pdf'
   # Internal Taba audit records (also covered by the docs/ directory exclusion).
   - docs/taba-audit-repair-log.md
   - docs/taba-reference-checkpoints.json

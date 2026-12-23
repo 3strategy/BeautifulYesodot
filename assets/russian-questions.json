@@ -1,0 +1,7 @@
+---
+layout: null
+permalink: /bagruyot/russian-questions.json
+sitemap: false
+---
+{%- assign questions = site.static_files | map: "path" | where_exp: "path", "path contains '/bagruyot/'" | where_exp: "path", "path contains '/RUS/q'" | where_exp: "path", "path contains '.pdf'" -%}
+{{ questions | jsonify }}

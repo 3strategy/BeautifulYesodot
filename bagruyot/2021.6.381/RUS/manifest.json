@@ -1,0 +1,573 @@
+{
+  "source_pdf": "/home/stra/repos/BeautifulYesodot/bagruyot/2021.6.381/RUS/full.pdf",
+  "source_hash_sha256": "8d08fd8fb95f112002cfcf574bbd566b6775198abe5b4848d4b29446692bd830",
+  "tool_version": "0.1.0",
+  "question_count": 20,
+  "detected_marker_count": 17,
+  "warnings": [
+    "mixed language variants detected in questions: 2, 3, 6",
+    "language variant splits applied to questions: 2, 3, 6"
+  ],
+  "questions": [
+    {
+      "output_name": "q1.pdf",
+      "output_number": 1,
+      "original_number": 1,
+      "detection_method": "marker_regex",
+      "segments": [
+        {
+          "page": 3,
+          "rect": [
+            22.67716535433071,
+            296.7815246582031,
+            572.5988356222318,
+            632.2570954570621
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        3
+      ]
+    },
+    {
+      "output_name": "q2Java.pdf",
+      "output_number": 2,
+      "original_number": 2,
+      "detection_method": "marker_regex+language_variant_split",
+      "segments": [
+        {
+          "page": 4,
+          "rect": [
+            22.67716535433071,
+            58.405128479003906,
+            572.5988356222318,
+            689.9629060039371
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 0.0
+        },
+        {
+          "page": 5,
+          "rect": [
+            22.67716535433071,
+            53.29133858267717,
+            572.5988356222318,
+            246.05667126272607
+          ],
+          "pad_top_pt": 0.0,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        4,
+        5
+      ]
+    },
+    {
+      "output_name": "q2.pdf",
+      "output_number": 2,
+      "original_number": 2,
+      "detection_method": "marker_regex+language_variant_split",
+      "segments": [
+        {
+          "page": 6,
+          "rect": [
+            22.67716535433071,
+            53.29133858267717,
+            572.5988356222318,
+            643.6715852031558
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 0.0
+        },
+        {
+          "page": 7,
+          "rect": [
+            22.67716535433071,
+            53.29133858267717,
+            572.5988356222318,
+            247.47409069631982
+          ],
+          "pad_top_pt": 0.0,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        6,
+        7
+      ]
+    },
+    {
+      "output_name": "q3Java.pdf",
+      "output_number": 3,
+      "original_number": 3,
+      "detection_method": "marker_regex+language_variant_split",
+      "segments": [
+        {
+          "page": 8,
+          "rect": [
+            22.67716535433071,
+            56.987831115722656,
+            572.5988356222318,
+            580.7376862773746
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 0.0
+        },
+        {
+          "page": 9,
+          "rect": [
+            22.67716535433071,
+            53.29133858267717,
+            572.5988356222318,
+            505.29167187307763
+          ],
+          "pad_top_pt": 0.0,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        8,
+        9
+      ]
+    },
+    {
+      "output_name": "q3.pdf",
+      "output_number": 3,
+      "original_number": 3,
+      "detection_method": "marker_regex+language_variant_split",
+      "segments": [
+        {
+          "page": 10,
+          "rect": [
+            22.67716535433071,
+            54.693176149383305,
+            572.5988356222318,
+            578.4069978008121
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 0.0
+        },
+        {
+          "page": 11,
+          "rect": [
+            22.67716535433071,
+            53.29133858267717,
+            572.5988356222318,
+            503.8743745097964
+          ],
+          "pad_top_pt": 0.0,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        10,
+        11
+      ]
+    },
+    {
+      "output_name": "q4.pdf",
+      "output_number": 4,
+      "original_number": 4,
+      "detection_method": "marker_regex",
+      "segments": [
+        {
+          "page": 12,
+          "rect": [
+            22.67716535433071,
+            155.2272186279297,
+            572.5988356222318,
+            669.2313996562808
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 0.0
+        },
+        {
+          "page": 13,
+          "rect": [
+            22.67716535433071,
+            53.29133858267717,
+            572.5988356222318,
+            544.7653962383121
+          ],
+          "pad_top_pt": 0.0,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        12,
+        13
+      ]
+    },
+    {
+      "output_name": "q5.pdf",
+      "output_number": 5,
+      "original_number": 5,
+      "detection_method": "marker_regex",
+      "segments": [
+        {
+          "page": 14,
+          "rect": [
+            22.67716535433071,
+            56.420143127441406,
+            572.5988356222318,
+            413.748062253937
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        14
+      ]
+    },
+    {
+      "output_name": "q6Java.pdf",
+      "output_number": 6,
+      "original_number": 6,
+      "detection_method": "marker_regex+language_variant_split",
+      "segments": [
+        {
+          "page": 15,
+          "rect": [
+            22.67716535433071,
+            57.27583312988281,
+            572.5988356222318,
+            757.0149689922183
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        15
+      ]
+    },
+    {
+      "output_name": "q6.pdf",
+      "output_number": 6,
+      "original_number": 6,
+      "detection_method": "marker_regex+language_variant_split",
+      "segments": [
+        {
+          "page": 16,
+          "rect": [
+            22.67716535433071,
+            53.29133858267717,
+            572.5988356222318,
+            721.0150910625308
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        16
+      ]
+    },
+    {
+      "output_name": "q7.pdf",
+      "output_number": 7,
+      "original_number": 7,
+      "detection_method": "marker_regex",
+      "segments": [
+        {
+          "page": 17,
+          "rect": [
+            22.67716535433071,
+            62.089393615722656,
+            572.5988356222318,
+            813.4952546367496
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        17
+      ]
+    },
+    {
+      "output_name": "q8.pdf",
+      "output_number": 8,
+      "original_number": 8,
+      "detection_method": "marker_regex",
+      "segments": [
+        {
+          "page": 18,
+          "rect": [
+            22.67716535433071,
+            219.7594451904297,
+            572.5988356222318,
+            794.6873933086246
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        18
+      ]
+    },
+    {
+      "output_name": "q9.pdf",
+      "output_number": 9,
+      "original_number": 9,
+      "detection_method": "marker_regex",
+      "segments": [
+        {
+          "page": 19,
+          "rect": [
+            22.67716535433071,
+            55.570533752441406,
+            572.5988356222318,
+            399.3543854961245
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        19
+      ]
+    },
+    {
+      "output_name": "q10.pdf",
+      "output_number": 10,
+      "original_number": 10,
+      "detection_method": "marker_regex",
+      "segments": [
+        {
+          "page": 20,
+          "rect": [
+            22.67716535433071,
+            90.9560317993164,
+            572.5988356222318,
+            751.5413972148746
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 0.0
+        },
+        {
+          "page": 21,
+          "rect": [
+            22.67716535433071,
+            53.29133858267717,
+            572.5988356222318,
+            688.9707795390933
+          ],
+          "pad_top_pt": 0.0,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        20,
+        21
+      ]
+    },
+    {
+      "output_name": "q11.pdf",
+      "output_number": 11,
+      "original_number": 11,
+      "detection_method": "marker_regex",
+      "segments": [
+        {
+          "page": 22,
+          "rect": [
+            22.67716535433071,
+            63.506690979003906,
+            572.5988356222318,
+            728.2211457500308
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        22
+      ]
+    },
+    {
+      "output_name": "q12.pdf",
+      "output_number": 12,
+      "original_number": 12,
+      "detection_method": "marker_regex",
+      "segments": [
+        {
+          "page": 23,
+          "rect": [
+            22.67716535433071,
+            98.2547378540039,
+            572.5988356222318,
+            308.18269360159326
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        23
+      ]
+    },
+    {
+      "output_name": "q13.pdf",
+      "output_number": 13,
+      "original_number": 13,
+      "detection_method": "marker_regex",
+      "segments": [
+        {
+          "page": 23,
+          "rect": [
+            22.67716535433071,
+            343.6546936035156,
+            572.5988356222318,
+            546.9826813945621
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        23
+      ]
+    },
+    {
+      "output_name": "q14.pdf",
+      "output_number": 14,
+      "original_number": 14,
+      "detection_method": "marker_regex",
+      "segments": [
+        {
+          "page": 24,
+          "rect": [
+            22.67716535433071,
+            110.89249420166016,
+            572.5988356222318,
+            680.8204499492496
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 0.0
+        },
+        {
+          "page": 25,
+          "rect": [
+            22.67716535433071,
+            53.29133858267717,
+            572.5988356222318,
+            795.9157868633121
+          ],
+          "pad_top_pt": 0.0,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        24,
+        25
+      ]
+    },
+    {
+      "output_name": "q15.pdf",
+      "output_number": 15,
+      "original_number": 15,
+      "detection_method": "marker_regex",
+      "segments": [
+        {
+          "page": 26,
+          "rect": [
+            22.67716535433071,
+            59.350013732910156,
+            572.5988356222318,
+            679.8499909648746
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 0.0
+        },
+        {
+          "page": 27,
+          "rect": [
+            22.67716535433071,
+            53.29133858267717,
+            572.5988356222318,
+            569.0829011211246
+          ],
+          "pad_top_pt": 0.0,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        26,
+        27
+      ]
+    },
+    {
+      "output_name": "q16.pdf",
+      "output_number": 16,
+      "original_number": 16,
+      "detection_method": "marker_regex",
+      "segments": [
+        {
+          "page": 28,
+          "rect": [
+            22.67716535433071,
+            110.89249420166016,
+            572.5988356222318,
+            680.8204499492496
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 0.0
+        },
+        {
+          "page": 29,
+          "rect": [
+            22.67716535433071,
+            53.29133858267717,
+            572.5988356222318,
+            796.4984895000308
+          ],
+          "pad_top_pt": 0.0,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        28,
+        29
+      ]
+    },
+    {
+      "output_name": "q17.pdf",
+      "output_number": 17,
+      "original_number": 17,
+      "detection_method": "marker_regex",
+      "segments": [
+        {
+          "page": 30,
+          "rect": [
+            22.67716535433071,
+            58.597999572753906,
+            572.5988356222318,
+            681.0979768047183
+          ],
+          "pad_top_pt": 19.84251968503937,
+          "pad_bottom_pt": 0.0
+        },
+        {
+          "page": 31,
+          "rect": [
+            22.67716535433071,
+            55.484924196258305,
+            572.5988356222318,
+            574.1267243633121
+          ],
+          "pad_top_pt": 0.0,
+          "pad_bottom_pt": 19.84251968503937
+        }
+      ],
+      "pages_used": [
+        30,
+        31
+      ]
+    }
+  ]
+}
