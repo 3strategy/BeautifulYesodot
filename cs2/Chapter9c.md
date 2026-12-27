@@ -20,6 +20,9 @@ lang: he
 
 {% include lesson-player.html id="yesodot/counters" lang=page.lang cinematic=true %}
 
+[שחקו בפינבול בחלל]({{ site.lesson_player.base_url }}/play/yesodot/pinball/?lang=he){: target="_blank" rel="noopener"} ונסו להדליק את כל חמש המטרות תוך 30 שניות. הטו את הטלפון, גררו על הלוח או השתמשו במקשי החצים. בכל פגיעה במטרה מספר `i`, מה קורה לתא `counts[i]`?
+{: .box-note}
+
 ### שאלה לדוגמה
 
 **הבעיה:** נתון מערך של מספרים בתחום 0–100. כתבו פונקציה המחזירה מערך מונים המצביע על כמות ההופעות של כל מספר.
