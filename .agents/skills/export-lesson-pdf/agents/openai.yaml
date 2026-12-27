@@ -1,0 +1,4 @@
+interface:
+  display_name: "Export Lesson PDF"
+  short_description: "Export a BeautifulYesodot lesson to printable A4 PDF"
+  default_prompt: "Use $export-lesson-pdf to regenerate the PDF beside the BeautifulYesodot lesson I specify."
